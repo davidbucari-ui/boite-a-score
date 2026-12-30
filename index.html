@@ -50,6 +50,14 @@ iframe{flex:1;width:100%;border:0;min-height:0}
 .modes{display:flex;gap:8px;align-self:stretch;margin-top:10px}
 .modes a{flex:1;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:10px 6px;min-height:44px;border-radius:14px;background:#ffffff24;border:1px solid #ffffff55;color:#fff;text-decoration:none;font-weight:800;font-size:.95rem}
 .modes a:active{background:#ffffff40}.modes a:focus-visible{outline:3px solid #fff}.modes small{font-weight:400;font-size:.75rem}
+.main-jeu{display:flex;justify-content:center;align-items:center;align-self:stretch;height:84px;margin-bottom:8px}
+.main-jeu i{position:relative;flex:none;width:40px;height:60px;margin:0 -4px;border:2px solid #fff;border-radius:8px;background:var(--k,#fff);color:var(--t,#fff);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;font-size:1.25rem;line-height:1;box-shadow:0 3px 8px #0007;transform:translateY(var(--y,0)) rotate(var(--a,0deg))}
+.main-jeu i::after{content:attr(data-c);position:absolute;top:2px;left:3px;font-size:.55rem;font-weight:800}
+.boeufs img{width:30px;display:block;margin-top:2px}.boeufs i{flex-direction:column;--t:#7c1d17;width:42px;font-size:1.05rem}
+.damier{display:grid;grid-template-columns:repeat(4,23px);grid-auto-rows:25px;gap:3px;justify-content:center;align-content:center;height:84px;margin-bottom:8px;transform:rotate(-4deg)}
+.damier i{display:flex;align-items:center;justify-content:center;border-radius:5px;background:var(--k);color:var(--t,#201c30);font-style:normal;font-weight:900;font-size:.8rem;box-shadow:0 2px 4px #0006}
+.damier i.dos{background:repeating-linear-gradient(45deg,#ffffff55 0 3px,#ffffff22 3px 6px)}
+.pile i{margin:0 -9px;--t:#7a3205}
 </style>
 </head>
 <body>
@@ -59,13 +67,13 @@ iframe{flex:1;width:100%;border:0;min-height:0}
 <div class="grille">
 <a class="jeu" style="--c:#2f62d9;--d:#14307a" href="#yahtzee"><img class="icone" src="yahtzee/icon-192.png" alt=""><b>Yahtzee</b><small>et ses variantes</small></a>
 <a class="jeu" style="--c:#1f8a62;--d:#0b4230" href="#3000"><span class="eventail" aria-hidden="true"><i class="de"><u></u><u></u><u></u><u></u><u class="o"></u><u></u><u></u><u></u><u></u></i><i class="de"><u class="o"></u><u></u><u class="o"></u><u></u><u class="o"></u><u></u><u class="o"></u><u></u><u class="o"></u></i><i class="de"><u></u><u></u><u></u><u></u><u class="o"></u><u></u><u></u><u></u><u></u></i></span><b>Le 3000</b><small>jeu de 5 dés</small></a>
-<a class="jeu" style="--c:#d0493a;--d:#7c1d17" href="#6-qui-prend"><span class="eventail" aria-hidden="true"><i>11</i><i>🐮</i><i>55</i></span><b>6 qui prend</b><small>têtes de bœuf</small></a>
-<a class="jeu" style="--c:#9a4ac2;--d:#4c1d6b" href="#flip7"><span class="eventail" aria-hidden="true"><i>5</i><i>7</i><i>12</i></span><b>Flip 7</b><small>Soif de vengeance</small></a>
-<a class="jeu" style="--c:#137f8f;--d:#07424f" href="#skyjo"><span class="eventail" aria-hidden="true"><i>−2</i><i>0</i><i>12</i></span><b>Skyjo</b><small>le moins de points gagne</small></a>
-<a class="jeu" style="--c:#17a08a;--d:#0a5549" href="#skyjo-action"><span class="eventail" aria-hidden="true"><i>★</i><i>−1</i><i>★</i></span><b>Skyjo Action</b><small>Action et Étoile</small></a>
-<a class="jeu" style="--c:#d2690f;--d:#7a3205" href="#skipbo"><span class="eventail" aria-hidden="true"><i>1</i><i>2</i><i>3</i></span><b>Skip-Bo</b><small>vider sa pile</small></a>
-<a class="jeu" style="--c:#e0282f;--d:#85090f" href="#uno"><span class="eventail" aria-hidden="true"><i>3</i><i>+2</i><i>8</i></span><b>UNO</b><small>premier à 500 points</small></a>
-<a class="jeu" style="--c:#6c34bd;--d:#1f0d42" href="#uno-flip"><span class="eventail" aria-hidden="true"><i>+1</i><i>⇄</i><i>+5</i></span><b>UNO Flip</b><small>face claire et sombre</small></a>
+<a class="jeu" style="--c:#d0493a;--d:#7c1d17" href="#6-qui-prend"><span class="main-jeu boeufs" aria-hidden="true"><i style="--a:-14deg;--y:6px">11<img src="sixieme/boeuf.png?v=2" alt=""></i><i style="--y:-3px;z-index:1">55<img src="sixieme/boeuf.png?v=2" alt=""></i><i style="--a:14deg;--y:6px">30<img src="sixieme/boeuf.png?v=2" alt=""></i></span><b>6 qui prend</b><small>têtes de bœuf</small></a>
+<a class="jeu" style="--c:#9a4ac2;--d:#4c1d6b" href="#flip7"><span class="main-jeu" aria-hidden="true"><i style="--k:#fff6e3;--a:-18deg;--y:9px;--t:#6b2a92" data-c="3">3</i><i style="--k:#ffd166;--a:-9deg;--y:2px;--t:#4c1d6b" data-c="5">5</i><i style="--k:#e4518f;--a:0deg;--y:-4px" data-c="7">7</i><i style="--k:#4fc3c9;--a:9deg;--y:2px" data-c="9">9</i><i style="--k:#fff6e3;--a:18deg;--y:9px;--t:#6b2a92" data-c="12">12</i></span><b>Flip 7</b><small>Soif de vengeance</small></a>
+<a class="jeu" style="--c:#137f8f;--d:#07424f" href="#skyjo"><span class="damier" aria-hidden="true"><i style="--k:#3f51b5;--t:#fff">−2</i><i class="dos"></i><i style="--k:#86d56a">3</i><i style="--k:#ef5350;--t:#fff">11</i><i style="--k:#7fd3f2">0</i><i style="--k:#ffd84d">7</i><i class="dos"></i><i style="--k:#86d56a">2</i><i class="dos"></i><i style="--k:#ef5350;--t:#fff">12</i><i style="--k:#3f51b5;--t:#fff">−1</i><i style="--k:#ffd84d">5</i></span><b>Skyjo</b><small>le moins de points gagne</small></a>
+<a class="jeu" style="--c:#17a08a;--d:#0a5549" href="#skyjo-action"><span class="damier" aria-hidden="true"><i style="--k:#fff;--t:#0a5549">★</i><i style="--k:#86d56a">4</i><i class="dos"></i><i style="--k:#ef5350;--t:#fff">10</i><i class="dos"></i><i style="--k:#3f51b5;--t:#fff">−2</i><i style="--k:#fff;--t:#0a5549">⚡</i><i class="dos"></i><i style="--k:#ffd84d">8</i><i class="dos"></i><i style="--k:#7fd3f2">0</i><i style="--k:#fff;--t:#0a5549">★</i></span><b>Skyjo Action</b><small>Action et Étoile</small></a>
+<a class="jeu" style="--c:#d2690f;--d:#7a3205" href="#skipbo"><span class="main-jeu pile" aria-hidden="true"><i style="--k:#fff;--a:-20deg;--y:8px">1</i><i style="--k:#fff;--a:-10deg;--y:2px">2</i><i style="--k:#fff;--a:0deg;--y:-2px">3</i><i style="--k:#fff;--a:10deg;--y:2px">4</i><i style="--k:#ffc93c;--a:20deg;--y:8px;--t:#7a3205">★</i></span><b>Skip-Bo</b><small>vider sa pile</small></a>
+<a class="jeu" style="--c:#e0282f;--d:#85090f" href="#uno"><span class="main-jeu" aria-hidden="true"><i style="--k:#2563d9;--a:-18deg;--y:8px" data-c="4">4</i><i style="--k:#f2b200;--a:-6deg;--y:0px;--t:#201c30" data-c="+2">+2</i><i style="--k:#17a06a;--a:6deg;--y:0px">⊘</i><i style="--k:#e8434a;--a:18deg;--y:8px">⇄</i></span><b>UNO</b><small>premier à 500 points</small></a>
+<a class="jeu" style="--c:#6c34bd;--d:#1f0d42" href="#uno-flip"><span class="main-jeu" aria-hidden="true"><i style="--k:#ff8fb1;--a:-14deg;--y:5px;--t:#201c30" data-c="+1">☀️</i><i style="--k:#fff;--a:0deg;--y:-6px;--t:#4c1d6b">⇄</i><i style="--k:#1f1a3d;--a:14deg;--y:5px" data-c="+5">🌙</i></span><b>UNO Flip</b><small>face claire et sombre</small></a>
 </div>
 <section class="jouer">
 <h2 class="rubrique">🎮 Jouer à l'écran <span>le jeu se déroule dans l'appli</span></h2>
