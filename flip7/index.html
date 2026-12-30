@@ -76,4 +76,5 @@ app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)retu
  if(a==='new'){if(S.arm){S.rounds=[];S.hands=S.players.map(hand);S.cur=0;S.arm=false}else S.arm=true}
  render()});
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
-</script></body></html>
+</script><script src="../historique/commun.js"></script><script src="../historique/bouton.js" data-jeu="flip7"></script>
+</body></html>

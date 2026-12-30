@@ -82,6 +82,7 @@ iframe{flex:1;width:100%;border:0;min-height:0}
 <a class="jeu" style="--c:#6a55cc;--d:#2b1f66" href="#derniere"><span class="melange" aria-hidden="true"><i style="--k:#e8434a;--a:-18deg;--y:8px" data-a="🦊">7</i><i style="--k:#f2b200;--a:-9deg;--y:2px" data-a="🐥">+2</i><i class="joker" style="--a:0deg;--y:-3px"><b>🐥</b>★<s>🐳</s></i><i style="--k:#2563d9;--a:9deg;--y:2px" data-a="🐳">⇄</i><i style="--k:#17a06a;--a:18deg;--y:8px" data-a="🐸">3</i></span><b>Dernière carte</b><small>en famille, chacun sur son écran</small></a>
 </div>
 </section>
+<div style="display:grid;margin-top:20px"><a class="jeu" style="--c:#8a5a2e;--d:#4a2e14" href="#historique"><b>📒 Historique en famille</b><small>nos parties, sur tous nos appareils</small></a></div>
 <details style="margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center">
 <summary style="cursor:pointer;font-weight:700">📲 Installer sur un autre téléphone</summary>
 <img src="qr.png" alt="QR code vers la boîte à scores" style="width:min(260px,100%);margin:14px 0 8px;border-radius:12px">
@@ -93,7 +94,7 @@ iframe{flex:1;width:100%;border:0;min-height:0}
 <iframe id="cadre" title="Compteur de points" allow="fullscreen"></iframe>
 </div>
 <script>
-const JEUX={'yahtzee':'Yahtzee','3000':'Le 3000','6-qui-prend':'6 qui prend','flip7':'Flip 7','skyjo':'Skyjo','skyjo-action':'Skyjo Action','skipbo':'Skip-Bo','uno':'UNO','uno-flip':'UNO Flip','sixieme':'La 6e carte','enligne':'La 6e carte en ligne','derniere':'Dernière carte'};
+const JEUX={'yahtzee':'Yahtzee','3000':'Le 3000','6-qui-prend':'6 qui prend','flip7':'Flip 7','skyjo':'Skyjo','skyjo-action':'Skyjo Action','skipbo':'Skip-Bo','uno':'UNO','uno-flip':'UNO Flip','sixieme':'La 6e carte','enligne':'La 6e carte en ligne','derniere':'Dernière carte','historique':'Historique'};
 const PAGES={'enligne':'sixieme/enligne.html'};
 const $=i=>document.getElementById(i);
 function afficher(){

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Historique en famille</title>
+<style>
+:root{--bg:#f6f1ea;--card:#fff;--ink:#2a2018;--mut:#75695e;--acc:#8a5a2e;--on:#fff;--line:#e3d8ca}
+@media(prefers-color-scheme:dark){:root{--bg:#17130f;--card:#241e18;--ink:#f4eee7;--mut:#b3a698;--line:#3d342a;--acc:#d9a066;--on:#1c130a}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0 auto;max-width:560px;padding:14px;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif}
+h1{font-size:1.4rem;margin:0 0 12px;color:var(--acc)}h2{font-size:1.05rem;margin:18px 0 8px}
+input,button{font:inherit;color:inherit;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px;min-height:44px}
+button{cursor:pointer}.main{width:100%;background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:700;margin-bottom:8px}
+input{width:100%;margin-bottom:8px;text-transform:uppercase}
+.boite,.p{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.tete{display:flex;justify-content:space-between;gap:8px;font-weight:700}.tete span{color:var(--mut);font-weight:400;font-size:.85rem}
+.l{display:flex;justify-content:space-between;gap:10px}.l.g{font-weight:700}
+.suppr{border:0;background:none;color:var(--mut);font-size:.85rem;padding:4px 0;min-height:36px}
+.mut{color:var(--mut);font-size:.9rem}#code{font-size:1.6rem;font-weight:800;letter-spacing:.12em;text-align:center;margin:4px 0 10px;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<h1>📒 Historique en famille</h1>
+<p class="mut" id="msg" role="status"></p>
+<div class="boite" id="sans">
+ <p style="margin-top:0">Créez un code de famille sur un appareil, puis entrez-le sur les autres : tous verront les mêmes parties.</p>
+ <button class="main" id="creer">Créer notre code de famille</button>
+ <input id="saisie" maxlength="12" placeholder="Code de famille" aria-label="Code de famille" autocomplete="off" autocapitalize="characters">
+ <button class="main" id="rejoindre">Rejoindre avec ce code</button>
+</div>
+<details class="boite" id="avec"><summary><b>Ajouter un autre appareil</b></summary>
+ <p class="mut">Sur l'autre appareil, scannez ce code, ou tapez le code de famille. Ne le donnez qu'à la famille.</p>
+ <p id="code"></p><div id="qr" style="text-align:center"></div>
+ <button class="main" id="inviter">Envoyer le lien</button>
+ <button class="suppr" id="quitter">Retirer cet appareil de la famille</button>
+</details>
+<div id="victoires"></div>
+<div id="liste"></div>
+<p class="mut">Pour ajouter une partie : dans un compteur, touchez « Garder cette partie dans l'historique ».</p>
+<script src="../sixieme/qrcode.js"></script>
+<script src="commun.js"></script>
+<script>
+const PAGE='https://davidbucari-ui.github.io/boite-a-score/historique/index.html';
+const JEUX={'yahtzee':'Yahtzee','3000':'Le 3000','6-qui-prend':'6 qui prend','flip7':'Flip 7','skyjo':'Skyjo','skyjo-action':'Skyjo Action','skipbo':'Skip-Bo','uno':'UNO','uno-flip':'UNO Flip'};
+const $=i=>document.getElementById(i);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+const lien=()=>PAGE+'?famille='+Famille.code();
+let qrDe='';
+function afficher(){
+ const c=Famille.code(),P=Famille.parties();$('sans').hidden=!!c;$('avec').hidden=!c;
+ if(c){$('code').textContent=c;if(qrDe!==c){qrDe=c;const q=qrcode(0,'M');q.addData(lien());q.make();const i=new Image();i.src=q.createDataURL(5,16);i.alt='QR code pour ajouter un appareil';i.style.cssText='width:min(220px,100%);border-radius:12px';$('qr').replaceChildren(i)}}
+ const v=new Map();P.forEach(p=>p.joueurs.forEach(j=>{if(j.gagne){const k=j.nom.trim().toLowerCase(),x=v.get(k)||[j.nom.trim(),0];x[1]++;v.set(k,x)}}));
+ const V=$('victoires');V.textContent='';
+ if(v.size){V.append(el('h2',null,'🏆 Victoires'));const b=el('div','boite');[...v.values()].sort((a,b)=>b[1]-a[1]).forEach(([n,k])=>{const l=el('div','l');l.append(el('span',null,n),el('b',null,k));b.append(l)});V.append(b)}
+ const L=$('liste');L.textContent='';L.append(el('h2',null,P.length?'Parties':'Aucune partie gardée pour le moment'));
+ P.forEach(p=>{const d=el('div','p'),t=el('div','tete');t.append(document.createTextNode(JEUX[p.jeu]||p.jeu),el('span',null,new Date(p.quand).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})));d.append(t);
+  [...p.joueurs].sort((a,b)=>b.gagne-a.gagne).forEach(j=>{const l=el('div','l'+(j.gagne?' g':''));l.append(el('span',null,(j.gagne?'👑 ':'')+j.nom),el('span',null,j.score));d.append(l)});
+  const s=el('button','suppr','Supprimer');s.onclick=()=>{if(s.dataset.ok)action(()=>Famille.supprimer(p.id));else{s.dataset.ok=1;s.textContent='Toucher encore pour supprimer';setTimeout(()=>{delete s.dataset.ok;s.textContent='Supprimer'},3000)}};
+  d.append(s);L.append(d)})}
+async function action(f){$('msg').textContent='';try{await f()}catch(e){$('msg').textContent=e.message}afficher()}
+$('creer').onclick=()=>action(Famille.creer);
+$('rejoindre').onclick=()=>action(()=>Famille.rejoindre($('saisie').value));
+$('quitter').onclick=()=>{const b=$('quitter');if(b.dataset.ok){Famille.quitter();delete b.dataset.ok;b.textContent='Retirer cet appareil de la famille';afficher()}else{b.dataset.ok=1;b.textContent='Toucher encore pour retirer'}};
+$('inviter').onclick=async()=>{try{if(navigator.share){await navigator.share({title:'Historique de nos parties',url:lien()});return}}catch(e){if(e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(lien());$('msg').textContent='Lien copié.'}catch(e){$('msg').textContent=lien()}};
+const invite=new URLSearchParams(location.search).get('famille');
+if(invite&&!Famille.code()){$('saisie').value=invite.slice(0,12);$('msg').textContent='Touchez « Rejoindre avec ce code ».'}
+afficher();action(Famille.synchroniser);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)action(Famille.synchroniser)});
+</script>
+</body>
+</html>
