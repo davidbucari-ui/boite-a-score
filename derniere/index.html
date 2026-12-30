@@ -14,16 +14,23 @@ button:disabled{opacity:.4}.main{width:100%;background:var(--acc);border-color:v
 input.nom{width:100%;margin-bottom:8px}input[type=number]{width:90px;text-align:center}
 label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
 .info{font-size:.85rem;color:var(--mut);text-align:center}
-.r{--k:#d8433a;--d:#8e1d18}.b{--k:#2a7fd0;--d:#0f4a85}.v{--k:#2f9a52;--d:#155a2c}.j{--k:#e3a400;--d:#96660a}.x{--k:#46415c;--d:#17142a}
-.carte{width:62px;aspect-ratio:5/7.4;min-height:0;flex:none;padding:0;border:3px solid #fff;border-radius:10px;background:linear-gradient(160deg,var(--k),var(--d));color:#fff;position:relative;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1px #0003,0 3px 6px #0004;line-height:1}
-.carte .num{font-weight:900;font-size:1.7rem;text-shadow:0 2px 3px #0007}
-.carte .coin{position:absolute;top:2px;left:4px;font-size:.8rem}.carte .coin+.coin{top:auto;left:auto;bottom:2px;right:4px}
+.r{--k:#e8434a}.b{--k:#2563d9}.v{--k:#17a06a}.j{--k:#f2b200}.x{--k:#2b2552}
+.carte{width:62px;aspect-ratio:5/7.4;min-height:0;flex:none;padding:0;border:3px solid #fff;border-radius:10px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2050%2074%27%20preserveAspectRatio%3D%27none%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271.3%27%20opacity%3D%27.85%27%3E%3Cellipse%20cx%3D%2725%27%20cy%3D%2737%27%20rx%3D%2733%27%20ry%3D%2714%27%20transform%3D%27rotate%2850%2025%2037%29%27/%3E%3Cellipse%20cx%3D%2725%27%20cy%3D%2737%27%20rx%3D%2733%27%20ry%3D%2714%27%20transform%3D%27rotate%28-50%2025%2037%29%27/%3E%3Ccircle%20cx%3D%2725%27%20cy%3D%2737%27%20r%3D%2715%27/%3E%3C/svg%3E") center/100% 100% no-repeat,var(--k);color:#fff;position:relative;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1px #0003,0 3px 6px #0004;line-height:1;text-shadow:-1px -1px 0 #201c30,1px -1px 0 #201c30,-1px 1px 0 #201c30,1px 2px 0 #201c30}
+.carte .num{font-weight:900;font-size:1.6rem}
+.carte .coin{position:absolute;top:2px;left:3px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:.7rem;font-weight:800}
+.carte .coin~.coin{top:auto;left:auto;bottom:2px;right:3px;transform:rotate(180deg)}
+.carte .coin i{font-style:normal;font-size:.65rem;text-shadow:none}
+.carte.x{background:radial-gradient(circle,#0000 0 36%,#fff 37% 39%,#0000 40%),var(--k)}
+.carte.x.c-r{--k:#e8434a}.carte.x.c-b{--k:#2563d9}.carte.x.c-v{--k:#17a06a}.carte.x.c-j{--k:#f2b200}
+.carte.x .num{font-size:1rem}
+.carte.x .ronde{position:absolute;font-style:normal;font-size:.8rem;text-shadow:none;transform:translate(-50%,-50%)}
 .carte:disabled{opacity:.5}
 #adversaires{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:8px}
 #adversaires span{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:4px 10px;font-size:.85rem;text-align:center}
 #adversaires span.tour{border-color:#ffb300;box-shadow:0 0 0 2px #ffb300}
 #rangs{display:flex;gap:22px;justify-content:center;align-items:center;padding:18px 8px;border-radius:18px;background:radial-gradient(ellipse at 50% 30%,#3b3470,#1d1940);color:#fff}
-#rangs .carte{width:84px}#rangs .carte .num{font-size:2.3rem}
+#rangs .carte{width:84px}#rangs .carte .num{font-size:2.2rem}#rangs .carte .coin{font-size:.95rem}#rangs .carte .coin i{font-size:.85rem}
+#rangs .carte.x .num{font-size:1.4rem}#rangs .carte.x .ronde{font-size:1.15rem}
 #pioche{width:84px;aspect-ratio:5/7.4;border:3px solid #fff;border-radius:10px;background:repeating-linear-gradient(45deg,#5a47b8 0 8px,#4a39a0 8px 16px);color:#fff;font-weight:800;font-size:.9rem;padding:2px}
 #pioche:disabled{opacity:.6}
 #couleur{font-weight:700;font-size:.9rem;text-align:center}
@@ -87,9 +94,13 @@ const invite=new URLSearchParams(location.search).get('salon');
 if(invite){$('code').value=invite.toUpperCase().slice(0,5);if(moi&&moi.code!==$('code').value)moi=null}
 const garder=()=>{try{moi?localStorage.setItem(K,JSON.stringify(moi)):localStorage.removeItem(K)}catch(e){}};
 const symbole=c=>{const v=c.slice(1);return {P:'⊘',S:'⇄',D:'+2',C:'★',4:c[0]==='x'?'+4':'4'}[v]??v};
-function carte(c,tag='div',couleur){const k=c[0]==='x'&&couleur?couleur:c[0],e=el(tag,'carte '+k);e.dataset.id=c;
+function carte(c,tag='div',couleur){const x=c[0]==='x',e=el(tag,'carte '+c[0]+(x&&couleur?' c-'+couleur:''));e.dataset.id=c;
  e.setAttribute('aria-label',symbole(c)+' '+COULEURS[c[0]][1]);
- e.append(el('span','coin',COULEURS[c[0]][0]),el('span','num',symbole(c)),el('span','coin',COULEURS[c[0]][0]));return e}
+ const coin=()=>{const k=el('span','coin',symbole(c));if(!x)k.append(el('i',null,COULEURS[c[0]][0]));return k};
+ e.append(coin(),el('span','num',symbole(c)),coin());
+ // jokers : les quatre animaux en ronde autour du symbole
+ if(x)[['r',50,20],['b',84,50],['v',50,80],['j',16,50]].forEach(([k,g,h])=>{const a=el('i','ronde',COULEURS[k][0]);a.style.left=g+'%';a.style.top=h+'%';e.append(a)});
+ return e}
 async function rpc(f,args){
  let r;try{r=await fetch(URL_API+f,{method:'POST',headers:{apikey:CLE,'Content-Type':'application/json'},body:JSON.stringify(args)})}
  catch(e){throw new Error('Connexion impossible. Le jeu fonctionne depuis '+PAGE)}
