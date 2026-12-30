@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>La boîte à scores</title>
-<meta name="claude:search" content="Compteurs de points pour jeux de société réunis dans une seule appli : Yahtzee, Le 3000, 6 qui prend, Flip 7, Skyjo, Skyjo Action, Skip-Bo, UNO et UNO Flip. On choisit un jeu sur l'écran d'accueil puis on note les scores.">
+<meta name="claude:search" content="Compteurs de points pour jeux de société réunis dans une seule appli : Yahtzee, Le 3000, 6 qui prend, Flip 7, Skyjo, Skyjo Action, Skip-Bo, UNO et UNO Flip, et le jeu de cartes La 6e carte à jouer. On choisit un jeu sur l'écran d'accueil puis on note les scores.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="apple-touch-icon" href="yahtzee/apple-touch-icon.png">
 <style>
@@ -49,6 +49,7 @@ iframe{flex:1;width:100%;border:0;min-height:0}
 <a class="jeu" style="--c:#d2690f;--d:#7a3205" href="#skipbo"><span class="eventail" aria-hidden="true"><i>1</i><i>2</i><i>3</i></span><b>Skip-Bo</b><small>vider sa pile</small></a>
 <a class="jeu" style="--c:#e0282f;--d:#85090f" href="#uno"><span class="eventail" aria-hidden="true"><i>3</i><i>+2</i><i>8</i></span><b>UNO</b><small>premier à 500 points</small></a>
 <a class="jeu" style="--c:#6c34bd;--d:#1f0d42" href="#uno-flip"><span class="eventail" aria-hidden="true"><i>+1</i><i>⇄</i><i>+5</i></span><b>UNO Flip</b><small>face claire et sombre</small></a>
+<a class="jeu" style="--c:#5f9127;--d:#2c4a0d" href="#sixieme"><span class="eventail" aria-hidden="true"><i>35</i><i>66</i><i>▲</i></span><b>La 6e carte</b><small>à jouer, contre l'ordi ou à plusieurs</small></a>
 </div>
 </main>
 <div id="partie" hidden>
@@ -56,7 +57,7 @@ iframe{flex:1;width:100%;border:0;min-height:0}
 <iframe id="cadre" title="Compteur de points" allow="fullscreen"></iframe>
 </div>
 <script>
-const JEUX={'yahtzee':'Yahtzee','3000':'Le 3000','6-qui-prend':'6 qui prend','flip7':'Flip 7','skyjo':'Skyjo','skyjo-action':'Skyjo Action','skipbo':'Skip-Bo','uno':'UNO','uno-flip':'UNO Flip'};
+const JEUX={'yahtzee':'Yahtzee','3000':'Le 3000','6-qui-prend':'6 qui prend','flip7':'Flip 7','skyjo':'Skyjo','skyjo-action':'Skyjo Action','skipbo':'Skip-Bo','uno':'UNO','uno-flip':'UNO Flip','sixieme':'La 6e carte'};
 const $=i=>document.getElementById(i);
 function afficher(){
   const id=location.hash.slice(1), ok=Object.hasOwn(JEUX,id);
