@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dernière carte</title>
+<style>
+:root{--bg:#f4f2fa;--card:#fff;--ink:#201c30;--mut:#6a6580;--acc:#5a47b8;--on:#fff;--line:#ddd8ee}
+@media(prefers-color-scheme:dark){:root{--bg:#14121f;--card:#221f31;--ink:#f0eefa;--mut:#aaa5c2;--line:#39354e;--acc:#a899ff}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0 auto;max-width:560px;padding:12px;background:var(--bg);color:var(--ink);font:16px/1.35 system-ui,sans-serif}
+input,button{font:inherit;color:inherit;border:1px solid var(--line);background:var(--card);padding:10px;min-height:44px;cursor:pointer}
+button:disabled{opacity:.4}.main{width:100%;background:var(--acc);border-color:var(--acc);color:var(--on);margin-bottom:8px}
+input.nom{width:100%;margin-bottom:8px}input[type=number]{width:90px;text-align:center}
+label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.info{font-size:.85rem;color:var(--mut);text-align:center}
+.r{--k:#d8433a;--d:#8e1d18}.b{--k:#2a7fd0;--d:#0f4a85}.v{--k:#2f9a52;--d:#155a2c}.j{--k:#e3a400;--d:#96660a}.x{--k:#46415c;--d:#17142a}
+.carte{width:62px;aspect-ratio:5/7.4;min-height:0;flex:none;padding:0;border:3px solid #fff;border-radius:10px;background:linear-gradient(160deg,var(--k),var(--d));color:#fff;position:relative;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1px #0003,0 3px 6px #0004;line-height:1}
+.carte .num{font-weight:900;font-size:1.7rem;text-shadow:0 2px 3px #0007}
+.carte .coin{position:absolute;top:2px;left:4px;font-size:.8rem}.carte .coin+.coin{top:auto;left:auto;bottom:2px;right:4px}
+.carte:disabled{opacity:.5}
+#adversaires{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:8px}
+#adversaires span{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:4px 10px;font-size:.85rem;text-align:center}
+#adversaires span.tour{border-color:#ffb300;box-shadow:0 0 0 2px #ffb300}
+#rangs{display:flex;gap:22px;justify-content:center;align-items:center;padding:18px 8px;border-radius:18px;background:radial-gradient(ellipse at 50% 30%,#3b3470,#1d1940);color:#fff}
+#rangs .carte{width:84px}#rangs .carte .num{font-size:2.3rem}
+#pioche{width:84px;aspect-ratio:5/7.4;border:3px solid #fff;border-radius:10px;background:repeating-linear-gradient(45deg,#5a47b8 0 8px,#4a39a0 8px 16px);color:#fff;font-weight:800;font-size:.9rem;padding:2px}
+#pioche:disabled{opacity:.6}
+#couleur{font-weight:700;font-size:.9rem;text-align:center}
+#msg{min-height:2.7em;text-align:center;font-weight:600;margin:8px 0}
+#main{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
+#main .carte.sel{transform:translateY(-8px);box-shadow:0 0 0 3px #ffb300}
+#choix{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+#choix button{background:var(--k);border-color:var(--k);color:#fff;font-weight:700}
+#dire{width:100%;margin-bottom:8px;font-weight:700}#dire[aria-pressed=true]{background:#ffb300;border-color:#ffb300;color:#201c30}
+</style>
+<link rel="stylesheet" href="../theme.css">
+</head>
+<body>
+<h1>Dernière carte</h1>
+<p class="info" id="err" role="alert"></p>
+<section id="accueil">
+ <input class="nom" id="nom" maxlength="14" placeholder="Votre prénom" aria-label="Votre prénom">
+ <button class="main" id="creer">Créer une partie</button>
+ <h2>Rejoindre la famille</h2>
+ <input class="nom" id="code" maxlength="5" placeholder="Code à 5 caractères" aria-label="Code du salon" autocapitalize="characters" autocomplete="off">
+ <button class="main" id="rejoindre">Rejoindre</button>
+ <h2>Règles</h2>
+ <p class="info">Videz votre main en premier. Posez une carte de la même couleur ou du même symbole que celle du tapis, ou un joker. Sinon, piochez : si la carte piochée va, vous pouvez la jouer.<br>⊘ le suivant passe · ⇄ le sens change (à deux, vous rejouez) · +2 et +4 : le suivant pioche et passe · ★ choisissez la couleur.<br>Avec 2 cartes en main, touchez « Dernière carte ! » avant de jouer, sinon vous piochez 2 cartes.<br>Le gagnant marque les cartes restées chez les autres. Premier à 500 points.</p>
+</section>
+<section id="salon" hidden>
+ <p class="info">Code de la partie :</p>
+ <p id="lecode" style="font-size:2.6rem;font-weight:800;letter-spacing:.2em;text-align:center;margin:4px 0"></p>
+ <button class="main" id="inviter">📨 Inviter</button>
+ <p class="info" id="copie" role="status"></p>
+ <div id="qr" style="text-align:center"></div>
+ <ul id="presents"></ul>
+ <div id="hote"><label>Adversaires ordinateur<input type="number" id="no" min="0" max="9" value="0"></label><button class="main" id="lancer">Lancer la partie</button></div>
+ <p class="info" id="attente">En attente du créateur de la partie…</p>
+</section>
+<section id="table" hidden>
+ <div id="adversaires"></div>
+ <div id="rangs"><button id="pioche">PIOCHER</button><div id="dessus"></div></div>
+ <p id="couleur"></p>
+ <div id="msg" role="status"></div>
+ <div id="choix" hidden></div>
+ <button id="dire" aria-pressed="false" hidden>Dernière carte !</button>
+ <div id="main"></div>
+ <p class="info">Faites glisser une carte sur le tapis, ou touchez-la puis « Jouer ».</p>
+ <button class="main" id="jouer">Jouer cette carte</button>
+ <button class="main" id="passer" hidden>Garder la carte et passer</button>
+ <button class="main" id="suite" hidden>Manche suivante</button>
+ <div id="absents"></div>
+</section>
+<p><button id="quitter" style="width:100%" hidden>Quitter la partie</button></p>
+<script src="../sixieme/qrcode.js"></script>
+<script>
+const URL_API='https://fjueoqoyiuegetivluoi.supabase.co/rest/v1/rpc/',CLE='sb_publishable_Ts0EdJYBzyTDm-M-zm6uGA_vbsx_Ryv';
+const PAGE='https://davidbucari-ui.github.io/boite-a-score/derniere/index.html',K='boite:derniere';
+const COULEURS={r:['🦊','Renard (rouge)'],b:['🐳','Baleine (bleu)'],v:['🐸','Grenouille (vert)'],j:['🐥','Poussin (jaune)'],x:['🌈','Joker']};
+const $=i=>document.getElementById(i);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+const pause=()=>new Promise(r=>setTimeout(r,window.DELAI??700));
+let moi=null,vu=null,sel=null,etat=null,occupe=false,signature='',dit=false,qrDe='';
+try{moi=JSON.parse(localStorage.getItem(K))}catch(e){}
+const invite=new URLSearchParams(location.search).get('salon');
+if(invite){$('code').value=invite.toUpperCase().slice(0,5);if(moi&&moi.code!==$('code').value)moi=null}
+const garder=()=>{try{moi?localStorage.setItem(K,JSON.stringify(moi)):localStorage.removeItem(K)}catch(e){}};
+const symbole=c=>{const v=c.slice(1);return {P:'⊘',S:'⇄',D:'+2',C:'★',4:c[0]==='x'?'+4':'4'}[v]??v};
+function carte(c,tag='div',couleur){const k=c[0]==='x'&&couleur?couleur:c[0],e=el(tag,'carte '+k);e.dataset.id=c;
+ e.setAttribute('aria-label',symbole(c)+' '+COULEURS[c[0]][1]);
+ e.append(el('span','coin',COULEURS[c[0]][0]),el('span','num',symbole(c)),el('span','coin',COULEURS[c[0]][0]));return e}
+async function rpc(f,args){
+ let r;try{r=await fetch(URL_API+f,{method:'POST',headers:{apikey:CLE,'Content-Type':'application/json'},body:JSON.stringify(args)})}
+ catch(e){throw new Error('Connexion impossible. Le jeu fonctionne depuis '+PAGE)}
+ const t=await r.text(),d=t?JSON.parse(t):null;
+ if(!r.ok)throw new Error(d&&d.message||'Erreur du serveur.');return d}
+const moiArgs=x=>({p_code:moi.code,p_jeton:moi.jeton,...x});
+const erreur=t=>$('err').textContent=t||'';
+function montrer(id){for(const s of ['accueil','salon','table'])$(s).hidden=s!==id;$('quitter').hidden=id==='accueil'}
+async function action(f){erreur('');try{await f();signature='';await rafraichir()}catch(e){erreur(e.message);signature=''}}
+$('creer').onclick=()=>action(async()=>{moi=await rpc('dc_creer',{p_nom:$('nom').value});garder()});
+$('rejoindre').onclick=()=>action(async()=>{moi=await rpc('dc_rejoindre',{p_code:$('code').value,p_nom:$('nom').value});garder()});
+$('lancer').onclick=()=>action(()=>rpc('dc_demarrer',moiArgs({p_ordis:Math.trunc(+$('no').value||0)})));
+$('passer').onclick=()=>action(()=>rpc('dc_passer',moiArgs()));
+$('suite').onclick=()=>action(()=>rpc('dc_suite',moiArgs()));
+$('pioche').onclick=()=>{$('pioche').disabled=true;action(()=>rpc('dc_piocher',moiArgs()))};
+$('dire').onclick=()=>{dit=!dit;$('dire').setAttribute('aria-pressed',dit)};
+function poser(couleur){const c=sel;$('choix').hidden=true;$('jouer').disabled=true;sel=null;
+ action(()=>rpc('dc_jouer',moiArgs({p_carte:c,p_couleur:couleur,p_annonce:dit})))}
+$('jouer').onclick=()=>{if(sel===null)return;
+ if(sel[0]!=='x')return poser(null);
+ const z=$('choix');z.textContent='';z.hidden=false;
+ for(const k of 'rbvj'){const b=el('button',k,COULEURS[k][0]+' '+COULEURS[k][1]);b.onclick=()=>poser(k);z.append(b)}};
+$('quitter').onclick=()=>{const b=$('quitter');if(b.dataset.ok){moi=null;vu=null;signature='';garder();erreur('');montrer('accueil')}else{b.dataset.ok=1;b.textContent='Confirmer : quitter ?';setTimeout(()=>{delete b.dataset.ok;b.textContent='Quitter la partie'},3000)}};
+const lien=()=>PAGE+'?salon='+moi.code;
+function dessinerQr(){if(qrDe===moi.code)return;qrDe=moi.code;const q=qrcode(0,'M');q.addData(lien());q.make();
+ const i=new Image();i.src=q.createDataURL(6,24);i.alt='QR code pour rejoindre la partie '+moi.code;i.style.cssText='width:min(220px,100%);border-radius:12px';$('qr').replaceChildren(i);$('copie').textContent=''}
+$('inviter').onclick=async()=>{const texte='Une partie de Dernière carte ? Rejoins le salon '+moi.code+' : ';
+ try{if(navigator.share){await navigator.share({title:'Dernière carte',text:texte,url:lien()});return}}catch(e){if(e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(texte+lien());$('copie').textContent='Invitation copiée : collez-la dans un message.'}catch(e){$('copie').textContent=lien()}};
+function tapis(c,couleur){if(!c)return;$('dessus').replaceChildren(carte(c,'div',couleur));
+ $('couleur').textContent='Couleur demandée : '+COULEURS[couleur][0]+' '+COULEURS[couleur][1]}
+function joueurs(e){const z=$('adversaires');z.textContent='';
+ e.J.forEach((p,i)=>{const s=el('span',e.phase==='jeu'&&e.tour===i?'tour':'');s.append(el('strong',null,i===e.moi?'Vous':p.nom),el('div',null,'🂠 '+p.cartes+' · '+p.total+' pts'));z.append(s)})}
+async function afficher(e){
+ if(e.phase==='attente'){montrer('salon');$('lecode').textContent=moi.code;dessinerQr();$('presents').textContent='';e.J.forEach(p=>$('presents').append(el('li',null,p.nom)));
+  $('hote').hidden=e.moi!==0;$('attente').hidden=e.moi===0;vu=0;return}
+ montrer('table');$('choix').hidden=true;
+ // on rejoue les derniers coups pour voir ce qu'ont fait les autres
+ if(vu!==null){const n=e.journal.filter(x=>x.n>vu);if(n.length){$('jouer').hidden=$('passer').hidden=$('suite').hidden=true;$('pioche').disabled=true;
+   for(const x of n){tapis(x.c,x.couleur);$('msg').textContent=x.t;await pause()}}}
+ vu=e.seq;etat=e;tapis(e.dessus,e.couleur);joueurs(e);
+ const aMoi=e.phase==='jeu'&&e.tour===e.moi,dessus=e.dessus.slice(1);
+ const va=(c,i)=>aMoi&&(!e.tiree||i===e.main.length-1)&&(c[0]==='x'||c[0]===e.couleur||c.slice(1)===dessus);
+ const m=$('main');m.textContent='';
+ if(!e.main.includes(sel))sel=null;
+ const ordre=e.main.map((c,i)=>[c,i]).sort((a,b)=>a[0].localeCompare(b[0]));
+ ordre.forEach(([c,i])=>{const b=carte(c,'button');b.disabled=!va(c,i);if(c===sel&&!b.disabled)b.classList.add('sel');
+  b.onclick=()=>{sel=c;$('choix').hidden=true;m.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');$('jouer').disabled=false};m.append(b)});
+ $('jouer').hidden=!aMoi;$('jouer').disabled=sel===null;
+ $('pioche').disabled=!(aMoi&&!e.tiree);$('passer').hidden=!(aMoi&&e.tiree);
+ if(!(aMoi&&e.main.length===2)){dit=false;$('dire').setAttribute('aria-pressed','false')}
+ $('dire').hidden=!(aMoi&&e.main.length===2);
+ $('suite').hidden=e.phase!=='fin_manche';
+ const dernier=e.journal.length?e.journal[e.journal.length-1].t:'';
+ $('msg').textContent=e.phase==='jeu'?(dernier+' — '+(aMoi?(e.tiree?'jouez la carte piochée ou passez.':'à vous de jouer !'):'au tour de '+e.J[e.tour].nom+'.'))
+  :e.phase==='fin_manche'?dernier+'. Manche '+e.manche+' terminée.':'Partie gagnée par '+e.J[e.gagnant].nom+' avec '+e.J[e.gagnant].total+' points !';
+ const a=$('absents');a.textContent='';
+ if(e.moi===0&&e.phase==='jeu'&&e.tour!==0&&!e.J[e.tour].ia){const i=e.tour,p=e.J[i],b=el('button',null,p.nom+' est parti : laisser l\'ordinateur jouer');b.style.width='100%';
+  b.onclick=()=>{if(b.dataset.ok)action(()=>rpc('dc_remplacer',moiArgs({p_joueur:i})));else{b.dataset.ok=1;b.textContent='Confirmer pour '+p.nom}};a.append(b)}
+}
+async function rafraichir(){
+ if(!moi){montrer('accueil');return}
+ if(occupe)return;occupe=true;
+ try{const e=await rpc('dc_etat',moiArgs()),s=JSON.stringify(e);
+  if(s!==signature){await afficher(e);signature=s;erreur('')}}
+ catch(x){erreur(x.message);if(/introuvable|faites pas partie/.test(x.message)){moi=null;garder();montrer('accueil')}}
+ finally{occupe=false}}
+montrer('accueil');rafraichir();setInterval(()=>{if(!document.hidden)rafraichir()},1500);
+</script>
+<script src="../sixieme/glisser.js"></script>
+</body>
+</html>
