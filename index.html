@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>La boîte à scores</title>
-<meta name="claude:search" content="Compteurs de points pour jeux de société réunis dans une seule appli : Yahtzee, Le 3000, 6 qui prend, Flip 7, Skyjo et Skip-Bo. On choisit un jeu sur l'écran d'accueil puis on note les scores.">
+<meta name="claude:search" content="Compteurs de points pour jeux de société réunis dans une seule appli : Yahtzee, Le 3000, 6 qui prend, Flip 7, Skyjo, Skyjo Action et Skip-Bo. On choisit un jeu sur l'écran d'accueil puis on note les scores.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="apple-touch-icon" href="yahtzee/apple-touch-icon.png">
 <style>
@@ -32,6 +32,7 @@ iframe{flex:1;width:100%;border:0;min-height:0}
 <a class="jeu" style="--c:#c4372a" href="#6-qui-prend"><span class="ico">🐮</span><span><b>6 qui prend</b><small>têtes de bœuf</small></span></a>
 <a class="jeu" style="--c:#8a3fb0" href="#flip7"><span class="ico">🃏</span><span><b>Flip 7</b><small>Soif de vengeance</small></span></a>
 <a class="jeu" style="--c:#0f6e7c" href="#skyjo"><span class="ico">🔢</span><span><b>Skyjo</b><small>le moins de points gagne</small></span></a>
+<a class="jeu" style="--c:#14907f" href="#skyjo-action"><span class="ico">⭐</span><span><b>Skyjo Action</b><small>cartes Action et Étoile</small></span></a>
 <a class="jeu" style="--c:#b4530a" href="#skipbo"><span class="ico">🎴</span><span><b>Skip-Bo</b><small>vider sa pile</small></span></a>
 </main>
 <div id="partie" hidden>
@@ -39,7 +40,7 @@ iframe{flex:1;width:100%;border:0;min-height:0}
 <iframe id="cadre" title="Compteur de points" allow="fullscreen"></iframe>
 </div>
 <script>
-const JEUX={'yahtzee':'Yahtzee','3000':'Le 3000','6-qui-prend':'6 qui prend','flip7':'Flip 7','skyjo':'Skyjo','skipbo':'Skip-Bo'};
+const JEUX={'yahtzee':'Yahtzee','3000':'Le 3000','6-qui-prend':'6 qui prend','flip7':'Flip 7','skyjo':'Skyjo','skyjo-action':'Skyjo Action','skipbo':'Skip-Bo'};
 const $=i=>document.getElementById(i);
 function afficher(){
   const id=location.hash.slice(1), ok=Object.hasOwn(JEUX,id);
