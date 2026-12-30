@@ -14,13 +14,20 @@ button:disabled{opacity:.4}.main{width:100%;background:var(--acc);border-color:v
 label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
 input[type=number]{width:90px;text-align:center}
 input.nom{width:100%;margin-bottom:8px}
-.carte{width:100%;max-width:58px;aspect-ratio:5/7;min-height:0;padding:2px;border-radius:8px;border:2px solid var(--k);background:#fff;color:#1d1d1d;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:1.15rem;line-height:1;position:relative}
-.carte small{font-size:.55rem;color:var(--k);letter-spacing:-1px;margin-top:4px;text-align:center;line-height:1.1}
-.t1{--k:#8a8f99}.t2{--k:#2a7ab8;background:#e8f4fd}.t3{--k:#c98a00;background:#fff4d6}.t5{--k:#d0432f;background:#ffe7e3}.t7{--k:#7a3fa8;background:#f1e4fb}
-.rang{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,1.3fr);gap:4px;padding:4px;margin-bottom:5px;border:2px solid transparent;border-radius:12px;background:color-mix(in srgb,var(--acc) 12%,transparent);align-items:center;justify-items:center}
-.rang .vide{width:100%;max-width:58px;aspect-ratio:5/7;border:1px dashed var(--line);border-radius:8px}
+.carte{width:100%;max-width:60px;aspect-ratio:5/7.4;min-height:0;padding:0;border-radius:9px;border:3px solid #fff;background:radial-gradient(circle at 50% 45%,#fff 0 34%,var(--f) 75%);color:#1d1d1d;position:relative;overflow:hidden;box-shadow:0 0 0 1px #0003,0 3px 6px #0004;display:flex;align-items:center;justify-content:center;container-type:inline-size;line-height:1}
+.carte::before{content:"";position:absolute;width:88%;aspect-ratio:3/2;background:var(--k);opacity:.2;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Cpath d='M1 1C1 10 6 14 12 15C18 14 23 10 23 1C20 7 16 8 12 8C8 8 4 7 1 1ZM8 9H16L13.5 16H10.5Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Cpath d='M1 1C1 10 6 14 12 15C18 14 23 10 23 1C20 7 16 8 12 8C8 8 4 7 1 1ZM8 9H16L13.5 16H10.5Z'/%3E%3C/svg%3E") center/contain no-repeat}
+.carte .num{position:relative;top:-9cqw;font-weight:900;font-size:40cqw;letter-spacing:-.03em}
+.carte .coin{position:absolute;top:3%;left:6%;font-size:17cqw;font-weight:800;color:var(--k)}
+.carte .coin+.coin{top:auto;left:auto;bottom:3%;right:6%;transform:rotate(180deg)}
+.carte .cornes{position:absolute;bottom:7%;left:4%;right:4%;display:flex;flex-wrap:wrap;justify-content:center;gap:1px}
+.carte .cornes i{width:17cqw;height:12cqw;background:var(--k);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Cpath d='M1 1C1 10 6 14 12 15C18 14 23 10 23 1C20 7 16 8 12 8C8 8 4 7 1 1ZM8 9H16L13.5 16H10.5Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Cpath d='M1 1C1 10 6 14 12 15C18 14 23 10 23 1C20 7 16 8 12 8C8 8 4 7 1 1ZM8 9H16L13.5 16H10.5Z'/%3E%3C/svg%3E") center/contain no-repeat}
+.carte .coin+.coin{display:none}
+.t1{--k:#5d6b85;--f:#dde3ee}.t2{--k:#1c78b8;--f:#a9d8f5}.t3{--k:#b97f00;--f:#ffdc7a}.t5{--k:#c5341f;--f:#ffab9c}.t7{--k:#6d2f9e;--f:#c99bea}
+.rang{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,1.3fr);gap:4px;padding:4px;margin-bottom:5px;border:2px solid transparent;border-radius:14px;background:radial-gradient(ellipse at 50% 30%,#2f7a46,#1b5130);color:#fff;box-shadow:inset 0 2px 8px #0006;align-items:center;justify-items:center}
+.rang .vide{width:100%;max-width:60px;aspect-ratio:5/7.4;border:2px dashed #ffffff55;border-radius:8px}
 .rang button.prendre{width:100%;padding:4px;font-size:.8rem;border-radius:8px}
 .rang.choix{border-color:var(--acc)}
+.rang .info{color:#e5f2e8;font-weight:700}.rang.choix{border-color:#ffd54a!important}
 .info{font-size:.8rem;color:var(--mut);text-align:center}
 #main{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;justify-items:center;margin:8px 0}
 #main .carte.sel{transform:translateY(-6px);box-shadow:0 0 0 3px var(--acc)}
@@ -70,7 +77,7 @@ const tetes=n=>n===55?7:n%11===0?5:n%10===0?3:n%5===0?2:1;
 const somme=r=>r.reduce((a,c)=>a+tetes(c),0);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
 const pause=()=>new Promise(r=>setTimeout(r,window.DELAI??800));
-function carte(n,tag='div'){const e=el(tag,'carte t'+tetes(n),n);e.append(el('small',null,'▲'.repeat(tetes(n))));return e}
+function carte(n,tag='div'){const e=el(tag,'carte t'+tetes(n));e.setAttribute('aria-label',n+', pénalité '+tetes(n));const c=el('span','cornes');for(let k=0;k<tetes(n);k++)c.append(el('i'));e.append(el('span','coin',n),el('span','num',n),c);return e}
 const K='boite:sixieme-ligne';
 let moi=null,vu=null,sel=null,occupe=false,signature='';
 try{moi=JSON.parse(localStorage.getItem(K))}catch(e){}
@@ -95,7 +102,7 @@ function plateau(R,J,prendre){
  const b=$('rangs');b.textContent='';
  R.forEach((r,i)=>{const d=el('div','rang'+(prendre?' choix':''));
   for(let k=0;k<5;k++)d.append(k<r.length?carte(r[k]):el('div','vide'));
-  if(prendre){const x=el('button','prendre','Prendre '+somme(r)+' ▲');x.onclick=()=>prendre(i);d.append(x)}else d.append(el('div','info',somme(r)+' ▲'));
+  if(prendre){const x=el('button','prendre','Prendre '+somme(r)+' pts');x.onclick=()=>prendre(i);d.append(x)}else d.append(el('div','info',somme(r)+' pts'));
   b.append(d)})}
 async function animer(e,nouveaux){
  let R=vu.seq===nouveaux[0].n-1&&vu.R?vu.R:e.depart;
@@ -105,7 +112,7 @@ async function animer(e,nouveaux){
  const scores=e.J.map((p,i)=>({...p,pret:false,total:p.total-nouveaux.filter(x=>x.i===i).reduce((a,x)=>a+x.pts,0)}));
  plateau(R,scores);$('msg').textContent='Cartes révélées.';await pause();
  for(const x of nouveaux){scores[x.i].total+=x.pts;R=x.R;z.firstElementChild.remove();plateau(R,scores);
-  $('msg').textContent=e.J[x.i].nom+' pose le '+x.c+(x.pts?' et ramasse '+x.pts+' ▲ !':'.');await pause()}}
+  $('msg').textContent=e.J[x.i].nom+' pose le '+x.c+(x.pts?' et ramasse '+x.pts+' pts !':'.');await pause()}}
 async function afficher(e){
  if(e.phase==='attente'){montrer('salon');$('lecode').textContent=moi.code;$('presents').textContent='';e.J.forEach(p=>$('presents').append(el('li',null,p.nom)));
   $('hote').hidden=e.moi!==0;$('attente').hidden=e.moi===0;vu={seq:0};return}
@@ -126,7 +133,7 @@ async function afficher(e){
   if(e.attend===e.moi){t='Votre carte est trop petite. Quelle rangée ramassez-vous ?';plateau(e.R,e.J,i=>action(()=>rpc('sc_ramasser',moiArgs({p_rangee:i}))))}
   else t=e.J[e.attend].nom+' choisit une rangée à ramasser…'}
  else if(e.phase==='fin_manche')t='Manche '+e.manche+' terminée.';
- else{const min=Math.min(...e.J.map(p=>p.total));t='Partie terminée ! Victoire : '+e.J.filter(p=>p.total===min).map(p=>p.nom).join(' et ')+' ('+min+' ▲).'}
+ else{const min=Math.min(...e.J.map(p=>p.total));t='Partie terminée ! Victoire : '+e.J.filter(p=>p.total===min).map(p=>p.nom).join(' et ')+' ('+min+' pts).'}
  $('msg').textContent=t;
  // le créateur peut confier un joueur qui ne répond plus à l'ordinateur
  const a=$('absents');a.textContent='';
