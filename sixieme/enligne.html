@@ -54,6 +54,10 @@ input.nom{width:100%;margin-bottom:8px}
 <section id="salon" hidden>
  <p class="info">Code du salon à partager :</p>
  <p id="lecode" style="font-size:2.6rem;font-weight:800;letter-spacing:.2em;text-align:center;margin:4px 0"></p>
+ <button class="main" id="inviter">📨 Inviter</button>
+ <p class="info" id="copie" role="status"></p>
+ <div id="qr" style="text-align:center"></div>
+ <p class="info">Les personnes près de vous peuvent scanner ce code.</p>
  <ul id="presents"></ul>
  <div id="hote"><label>Adversaires ordinateur<input type="number" id="no" min="0" max="9" value="0"></label><button class="main" id="lancer">Lancer la partie</button></div>
  <p class="info" id="attente">En attente du créateur du salon…</p>
@@ -70,6 +74,7 @@ input.nom{width:100%;margin-bottom:8px}
  <div id="absents"></div>
 </section>
 <p><button id="quitter" style="width:100%" hidden>Quitter le salon</button></p>
+<script src="qrcode.js"></script>
 <script>
 const URL_API='https://fjueoqoyiuegetivluoi.supabase.co/rest/v1/rpc/',CLE='sb_publishable_Ts0EdJYBzyTDm-M-zm6uGA_vbsx_Ryv';
 const EN_LIGNE='https://davidbucari-ui.github.io/boite-a-score/#sixieme';
@@ -82,6 +87,15 @@ function carte(n,tag='div'){const e=el(tag,'carte t'+tetes(n));e.setAttribute('a
 const K='boite:sixieme-ligne';
 let moi=null,vu=null,sel=null,occupe=false,signature='';
 try{moi=JSON.parse(localStorage.getItem(K))}catch(e){}
+const invite=new URLSearchParams(location.search).get('salon');
+if(invite){$('code').value=invite.toUpperCase().slice(0,5);if(moi&&moi.code!==$('code').value)moi=null}
+const lien=()=>EN_LIGNE.replace('#sixieme','sixieme/enligne.html')+'?salon='+moi.code;
+let qrDe='';
+function dessinerQr(){if(qrDe===moi.code)return;qrDe=moi.code;const q=qrcode(0,'M');q.addData(lien());q.make();
+ const i=new Image();i.src=q.createDataURL(6,24);i.alt='QR code pour rejoindre le salon '+moi.code;i.style.cssText='width:min(240px,100%);border-radius:12px';$('qr').replaceChildren(i);$('copie').textContent=''}
+$('inviter').onclick=async()=>{const texte='Une partie de La 6e carte ? Rejoins le salon '+moi.code+' : ';
+ try{if(navigator.share){await navigator.share({title:'La 6e carte',text:texte,url:lien()});return}}catch(e){if(e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(texte+lien());$('copie').textContent='Invitation copiée : collez-la dans un message.'}catch(e){$('copie').textContent=lien()}};
 const garder=()=>{try{moi?localStorage.setItem(K,JSON.stringify(moi)):localStorage.removeItem(K)}catch(e){}};
 async function rpc(f,args){
  let r;try{r=await fetch(URL_API+f,{method:'POST',headers:{apikey:CLE,'Content-Type':'application/json'},body:JSON.stringify(args)})}
@@ -115,7 +129,7 @@ async function animer(e,nouveaux){
  for(const x of nouveaux){scores[x.i].total+=x.pts;R=x.R;z.firstElementChild.remove();plateau(R,scores);
   $('msg').textContent=e.J[x.i].nom+' pose le '+x.c+(x.pts?' et ramasse '+x.pts+' pts !':'.');await pause()}}
 async function afficher(e){
- if(e.phase==='attente'){montrer('salon');$('lecode').textContent=moi.code;$('presents').textContent='';e.J.forEach(p=>$('presents').append(el('li',null,p.nom)));
+ if(e.phase==='attente'){montrer('salon');$('lecode').textContent=moi.code;dessinerQr();$('presents').textContent='';e.J.forEach(p=>$('presents').append(el('li',null,p.nom)));
   $('hote').hidden=e.moi!==0;$('attente').hidden=e.moi===0;vu={seq:0};return}
  montrer('table');
  if(vu){const n=e.journal.filter(x=>x.n>vu.seq);if(n.length)await animer(e,n)}
