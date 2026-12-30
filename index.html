@@ -46,6 +46,10 @@ iframe{flex:1;width:100%;border:0;min-height:0}
 .melange i.joker::after{content:"🐸";position:absolute;bottom:4px;left:50%;transform:translateX(-50%);font-size:.6rem;text-shadow:none}
 .melange i.joker b,.melange i.joker s{position:absolute;top:50%;transform:translateY(-50%);font-size:.6rem;font-weight:400;text-decoration:none;text-shadow:none}
 .melange i.joker b{left:1px}.melange i.joker s{right:1px}
+.jouer .grille>.jeu{grid-column:1/-1}
+.modes{display:flex;gap:8px;align-self:stretch;margin-top:10px}
+.modes a{flex:1;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:10px 6px;min-height:44px;border-radius:14px;background:#ffffff24;border:1px solid #ffffff55;color:#fff;text-decoration:none;font-weight:800;font-size:.95rem}
+.modes a:active{background:#ffffff40}.modes a:focus-visible{outline:3px solid #fff}.modes small{font-weight:400;font-size:.75rem}
 </style>
 </head>
 <body>
@@ -66,8 +70,7 @@ iframe{flex:1;width:100%;border:0;min-height:0}
 <section class="jouer">
 <h2 class="rubrique">🎮 Jouer à l'écran <span>le jeu se déroule dans l'appli</span></h2>
 <div class="grille">
-<a class="jeu" style="--c:#5f9127;--d:#2c4a0d" href="#sixieme"><img src="sixieme/boeuf.png?v=2" alt="" style="height:66px;margin-bottom:10px;filter:drop-shadow(0 3px 4px #0007)"><b>La 6e carte</b><small>contre l'ordi ou sur un seul appareil</small></a>
-<a class="jeu" style="--c:#1f7f9e;--d:#0b3a52" href="#enligne"><span style="font-size:3rem;height:66px;margin-bottom:10px;line-height:66px" aria-hidden="true">🌐</span><b>La 6e carte en ligne</b><small>chacun sur son téléphone</small></a>
+<div class="jeu" style="--c:#5f9127;--d:#2c4a0d"><img src="sixieme/boeuf.png?v=2" alt="" style="height:66px;margin-bottom:10px;filter:drop-shadow(0 3px 4px #0007)"><b>La 6e carte</b><div class="modes"><a href="#sixieme">📱 Un seul appareil<small>contre l'ordi ou à tour de rôle</small></a><a href="#enligne">🌐 En ligne<small>chacun sur son téléphone</small></a></div></div>
 <a class="jeu" style="--c:#6a55cc;--d:#2b1f66" href="#derniere"><span class="melange" aria-hidden="true"><i style="--k:#e8434a;--a:-18deg;--y:8px" data-a="🦊">7</i><i style="--k:#f2b200;--a:-9deg;--y:2px" data-a="🐥">+2</i><i class="joker" style="--a:0deg;--y:-3px"><b>🐥</b>★<s>🐳</s></i><i style="--k:#2563d9;--a:9deg;--y:2px" data-a="🐳">⇄</i><i style="--k:#17a06a;--a:18deg;--y:8px" data-a="🐸">3</i></span><b>Dernière carte</b><small>en famille, chacun sur son écran</small></a>
 </div>
 </section>
@@ -89,7 +92,7 @@ function afficher(){
   const id=location.hash.slice(1), ok=Object.hasOwn(JEUX,id);
   $('menu').hidden=ok; $('partie').hidden=!ok;
   $('nom').textContent=ok?JEUX[id]:'';
-  const t=ok&&document.querySelector('.jeu[href="#'+id+'"]');
+  const l=ok&&document.querySelector('[href="#'+id+'"]'),t=l&&l.closest('.jeu');
   for(const v of ['--c','--d']) $('barre').style.setProperty(v,t?t.style.getPropertyValue(v):'');
   // replace : le bouton retour revient au menu en un seul appui
   $('cadre').contentWindow.location.replace(ok?(PAGES[id]||id+'/index.html'):'about:blank');
