@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sept sans doublon</title>
+<style>
+:root{--bg:#eef6f6;--card:#fff;--ink:#132a2e;--mut:#54707a;--acc:#0f7481;--on:#fff;--line:#cfe3e5}
+@media(prefers-color-scheme:dark){:root{--bg:#0e191b;--card:#172729;--ink:#e8f5f6;--mut:#9bb8bd;--acc:#57c7d4;--line:#2b4448}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0 auto;max-width:560px;padding:12px;background:var(--bg);color:var(--ink);font:16px/1.35 system-ui,sans-serif}
+input,button{font:inherit;color:inherit;border:1px solid var(--line);background:var(--card);padding:10px;min-height:44px;cursor:pointer}
+button:disabled{opacity:.5}.main{width:100%;background:var(--acc);border-color:var(--acc);color:var(--on);margin-bottom:8px}
+input.nom{width:100%;margin-bottom:8px}
+label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+label input{width:26px;height:26px;min-height:0;flex:none}
+.info{font-size:.85rem;color:var(--mut);text-align:center}
+#rangs{display:flex;flex-direction:column;gap:8px;padding:8px}
+.joueur{background:#00000030;border:2px solid #ffffff30;border-radius:14px;padding:6px 8px}
+.joueur.tour{border-color:#ffcf3f;box-shadow:0 0 0 2px #ffcf3f}
+.joueur.bust{opacity:.55}
+.tete{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:.9rem;margin-bottom:4px}
+.tete span:last-child{font-weight:600;text-align:right}
+.cartes{display:flex;flex-wrap:wrap;gap:4px;min-height:58px;align-items:center}
+.carte{width:40px;height:56px;min-height:0;flex:none;padding:0 1px;border:2px solid #fff;border-radius:8px;background:var(--k,#2b2552);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:1.35rem;line-height:1;text-shadow:0 2px 0 #0008;box-shadow:0 2px 5px #0006}
+.carte small{font-size:.55rem;font-weight:800;text-align:center;line-height:1.1;margin-top:2px}
+.carte.mod{--k:#201c30;font-size:1.05rem;border-color:#ffcf3f;color:#ffcf3f}
+button.carte:disabled{opacity:1}
+.carte.visable{outline:3px dashed #ffcf3f;outline-offset:1px}
+.carte.sel{transform:translateY(-6px);outline:3px solid #ffcf3f}
+#msg{min-height:2.7em;text-align:center;font-weight:700;margin:10px 0 6px}
+#boutons{display:flex;flex-wrap:wrap;gap:8px}#boutons button{flex:1 1 44%;font-weight:700}
+#boutons .fort{background:var(--acc);border-color:var(--acc);color:var(--on)}
+#journal{list-style:none;padding:0;margin:10px 0;font-size:.85rem;color:var(--mut);text-align:center}
+#journal li:first-child{color:var(--ink);font-weight:600}
+#regles{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px;margin:12px 0;font-size:.92rem}
+#regles summary{padding:12px 0;font-weight:700;cursor:pointer}#regles h3{font-size:1rem;margin:12px 0 4px}#regles p,#regles ul{margin:4px 0 10px}#regles ul{padding-left:20px}
+</style>
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="../sixieme/tapis.css">
+<style>body.violet #rangs{--feutre:#12707c;--ombre:#06303a;display:flex}</style>
+</head>
+<body class="violet">
+<h1>Sept sans doublon</h1>
+<p class="info" id="err" role="alert"></p>
+<section id="accueil">
+ <input class="nom" id="nom" maxlength="14" placeholder="Votre prénom" aria-label="Votre prénom">
+ <label>Mode sans pitié<input type="checkbox" id="brutal"></label>
+ <button class="main" id="creer">Créer une partie</button>
+ <h2>Rejoindre la famille</h2>
+ <input class="nom" id="code" maxlength="5" placeholder="Code à 5 caractères" aria-label="Code du salon" autocapitalize="characters" autocomplete="off">
+ <button class="main" id="rejoindre">Rejoindre</button>
+</section>
+<section id="salon" hidden>
+ <p class="info">Code de la partie :</p>
+ <p id="lecode" style="font-size:2.6rem;font-weight:800;letter-spacing:.2em;text-align:center;margin:4px 0"></p>
+ <button class="main" id="inviter">📨 Inviter</button>
+ <p class="info" id="copie" role="status"></p>
+ <div id="qr" style="text-align:center"></div>
+ <ul id="presents"></ul>
+ <div id="hote"><button id="ordi" style="width:100%;margin-bottom:8px">🤖 Ajouter un adversaire ordinateur</button><button class="main" id="lancer">Lancer la partie</button></div>
+ <p class="info" id="attente">En attente du créateur de la partie…</p>
+</section>
+<section id="table" hidden>
+ <p class="info" id="infos"></p>
+ <div id="rangs"></div>
+ <div id="msg" role="status"></div>
+ <div id="boutons"></div>
+ <ul id="journal" aria-label="Derniers coups"></ul>
+</section>
+<details id="regles">
+<summary>📖 Règles du jeu (d'après Flip 7, édition vengeance)</summary>
+<h3>But</h3>
+<p>Atteindre 200 points. De 2 à 10 joueurs (la règle officielle en prévoit au moins 3).</p>
+<h3>Le tour</h3>
+<p>Chacun reçoit une carte. À votre tour : <b>piocher</b> une carte, ou <b>rester</b> pour garder vos points. Si vous recevez deux fois le même chiffre, vous <b>sautez</b> : 0 pour la manche.</p>
+<p>Avec 7 chiffres différents, la manche s'arrête aussitôt et vous gagnez 15 points de plus.</p>
+<h3>Le paquet</h3>
+<p>108 cartes : un 0, un 1, deux 2, trois 3… jusqu'à treize 13, puis 10 cartes d'action et 6 cartes de malus.</p>
+<h3>Les chiffres spéciaux</h3>
+<ul>
+<li><b>Zéro</b> : votre manche vaut 0, sauf si vous arrivez à 7 cartes. Vous ne pouvez plus rester de vous-même.</li>
+<li><b>7 malchanceux</b> : vous perdez toutes vos autres cartes et ne gardez que ce 7.</li>
+<li><b>13 chanceux</b> : vous pouvez avoir un deuxième 13.</li>
+</ul>
+<h3>Les actions (obligatoires)</h3>
+<p>Elles visent n'importe quel joueur non sauté, vous compris, même s'il est resté.</p>
+<ul>
+<li><b>Encore une !</b> : la cible reçoit une carte, puis doit rester.</li>
+<li><b>Quatre d'affilée</b> : la cible retourne quatre cartes. Les actions et malus tirés s'appliquent après, si elle n'a pas sauté.</li>
+<li><b>Échange</b> : deux cartes de deux joueurs changent de place.</li>
+<li><b>Chipe</b> : vous prenez une carte chez un autre.</li>
+<li><b>Jette</b> : la cible choisit une de ses cartes et la défausse.</li>
+</ul>
+<h3>Les malus</h3>
+<p>Celui qui tire ÷2, −2, −4, −6, −8 ou −10 le donne à qui il veut. ÷2 s'applique d'abord. Le score d'une manche ne descend pas sous 0.</p>
+<h3>Mode sans pitié</h3>
+<p>Les scores peuvent devenir négatifs, les malus visent aussi les joueurs sautés, et les 15 points des 7 cartes peuvent être retirés à un adversaire au lieu d'être gagnés.</p>
+</details>
+<p><button id="quitter" style="width:100%" hidden>Quitter la partie</button></p>
+<script src="../sixieme/qrcode.js"></script>
+<script>
+const API='https://fjueoqoyiuegetivluoi.supabase.co/functions/v1/sept';
+const PAGE='https://davidbucari-ui.github.io/boite-a-score/sept/index.html',K='boite:sept';
+const $=i=>document.getElementById(i);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+let moi=null,vu=null,signature='',sel=[],seq=-1,occupe=false,enCours=false,qrDe='';
+try{moi=JSON.parse(localStorage.getItem(K))}catch(e){}
+const invite=new URLSearchParams(location.search).get('salon');
+if(invite){$('code').value=invite.toUpperCase().slice(0,5);if(moi&&moi.code!==$('code').value)moi=null}
+const garder=()=>{try{moi?localStorage.setItem(K,JSON.stringify(moi)):localStorage.removeItem(K)}catch(e){}};
+const erreur=t=>$('err').textContent=t||'';
+const TEINTES=['#5b6472','#7a8a99','#d9772b','#c2455a','#8a4fc4','#3f63d1','#1289a7','#c99400','#d3521f','#c43b8c','#6c5ce7','#0f8a5f','#8a6d3b','#d63a3a'];
+const NOMS={A1:['+1','Encore une !'],F4:['×4','Quatre d’affilée'],SW:['⇄','Échange'],ST:['✋','Chipe'],DI:['🗑','Jette'],h:['÷2','Divise par 2']};
+const chiffre=c=>c==='u7'?7:c==='l13'?13:+c.slice(1);
+const estNum=c=>c[0]==='n'||c==='u7'||c==='l13';
+const nom=c=>estNum(c)?(c==='u7'?'7 malchanceux':c==='l13'?'13 chanceux':''+chiffre(c)):NOMS[c]?NOMS[c][1]:'−'+c.slice(1);
+function carte(c,tag='span'){const e=el(tag,'carte'+(estNum(c)?'':' mod'),estNum(c)?chiffre(c):'−'+c.slice(1));
+ if(c==='h')e.textContent='÷2';
+ if(estNum(c))e.style.setProperty('--k',TEINTES[chiffre(c)]);
+ if(c==='u7')e.append(el('small',null,'☠ malheur'));if(c==='l13')e.append(el('small',null,'🍀 chance'));if(c==='n0')e.append(el('small',null,'zéro'));
+ e.setAttribute('aria-label',nom(c));e.dataset.id=c;return e}
+async function appel(op,x){
+ let r,d;try{r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op,code:moi&&moi.code,jeton:moi&&moi.jeton,...x})});d=await r.json()}
+ catch(e){throw new Error('Connexion impossible. Le jeu fonctionne depuis '+PAGE)}
+ if(!r.ok){const x=new Error(d&&d.message||'Erreur du serveur.');x.statut=r.status;throw x}
+ if(d.jeton){moi={code:d.code,jeton:d.jeton};garder()}
+ return d}
+function montrer(id){for(const s of ['accueil','salon','table'])$(s).hidden=s!==id;$('quitter').hidden=id==='accueil'}
+function recevoir(d){if(!moi||d.code!==moi.code||(vu&&d.code===vu.code&&d.version<vu.version))return;vu=d;rendre()}
+async function action(op,x){if(occupe)return;occupe=true;erreur('');
+ try{const d=await appel(op,x);occupe=false;recevoir(d)}catch(e){occupe=false;erreur(e.message);signature='';if(vu)rendre()}}
+function quitterSalon(){moi=null;vu=null;signature='';sel=[];seq=-1;garder();montrer('accueil')}
+async function rafraichir(){if(!moi||occupe||enCours)return;enCours=true;
+ try{recevoir(await appel('etat'));if($('err').textContent.startsWith('Connexion'))erreur('')}
+ catch(e){if(e.statut===400){quitterSalon();erreur(e.message)}else erreur(e.message)}
+ enCours=false}
+$('creer').onclick=()=>{moi=null;vu=null;action('creer',{nom:$('nom').value,brutal:$('brutal').checked})};
+$('rejoindre').onclick=()=>{moi={code:$('code').value.trim().toUpperCase()};vu=null;occupe=true;erreur('');
+ appel('rejoindre',{nom:$('nom').value}).then(d=>{occupe=false;recevoir(d)}).catch(e=>{occupe=false;moi=null;erreur(e.message)})};
+$('lancer').onclick=()=>action('demarrer');
+$('ordi').onclick=()=>action('ordi');
+$('quitter').onclick=()=>{const b=$('quitter');if(b.dataset.ok){delete b.dataset.ok;b.textContent='Quitter la partie';erreur('');quitterSalon()}else{b.dataset.ok=1;b.textContent='Confirmer : quitter ?';setTimeout(()=>{delete b.dataset.ok;b.textContent='Quitter la partie'},3000)}};
+const lien=()=>PAGE+'?salon='+moi.code;
+function dessinerQr(){if(qrDe===moi.code)return;qrDe=moi.code;const q=qrcode(0,'M');q.addData(lien());q.make();
+ const i=new Image();i.src=q.createDataURL(6,24);i.alt='QR code pour rejoindre la partie '+moi.code;i.style.cssText='width:min(220px,100%);border-radius:12px';$('qr').replaceChildren(i);$('copie').textContent=''}
+$('inviter').onclick=async()=>{const texte='Une partie de « Sept sans doublon » ? Rejoins le salon '+moi.code+' : ';
+ try{if(navigator.share){await navigator.share({title:'Sept sans doublon',text:texte,url:lien()});return}}catch(e){if(e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(texte+lien());$('copie').textContent='Invitation copiée : collez-la dans un message.'}catch(e){$('copie').textContent=lien()}};
+const jouer=x=>{sel=[];action('jouer',{seq:vu.partie.seq,x})};
+const CONSIGNE={A1:'« Encore une ! » : qui reçoit une carte puis s’arrête ?',F4:'« Quatre d’affilée » : qui retourne quatre cartes ?',DI:'« Jette » : qui doit défausser une carte ?',ST:'« Chipe » : touchez la carte à prendre chez un autre.',SW:'« Échange » : touchez deux cartes chez deux joueurs différents.',jeter:'Touchez celle de vos cartes à défausser.',bonus:'Sept cartes ! À qui vont les 15 points ?'};
+function rendre(){
+ const d=vu,e=d.partie,tard=d.attente>20000;
+ const sig=JSON.stringify([d.version,d.inscrits.length,tard,sel]);if(sig===signature)return;signature=sig;
+ if(!e){montrer('salon');$('lecode').textContent=d.code;dessinerQr();
+  $('presents').replaceChildren(...d.inscrits.map((j,i)=>el('li',null,j.nom+(i===d.moi?' (vous)':'')+(j.ia?' 🤖':''))));
+  $('hote').hidden=!d.hote;$('attente').hidden=d.hote;$('lancer').disabled=d.inscrits.length<2;return}
+ montrer('table');
+ if(e.seq!==seq){seq=e.seq;sel=[]}
+ const a=e.att,aMoi=!!a&&a.qui===d.moi,type=a&&a.t;
+ $('infos').textContent='Code '+d.code+' · manche '+e.manche+' · pioche : '+e.pioche+(d.brutal?' · sans pitié':'');
+ const choisir=(i,c,n)=>{
+  if(type==='jeter')return jouer({carte:c});
+  if(type==='ST')return jouer({de:[i,c]});
+  const k=i+':'+c+':'+n,p=sel.findIndex(s=>s.k===k);
+  if(p>=0)sel.splice(p,1);else{sel=sel.filter(s=>s.i!==i);sel.push({k,i,c});if(sel.length>2)sel.shift()}
+  rendre()};
+ // ma rangée d'abord, puis les autres dans l'ordre du tour
+ const ordre=e.J.map((p,i)=>(d.moi+i)%e.J.length);
+ $('rangs').replaceChildren(...ordre.map(i=>{const p=e.J[i],z=el('div','joueur'+(a&&a.qui===i?' tour':'')+(p.bust?' bust':''));
+  const t=el('div','tete'),etat=p.bust?'💥 sauté':p.stay?'✋ reste':'';
+  t.append(el('span',null,(p.ia?'🤖 ':'')+p.nom+(i===d.moi?' (vous)':'')+' · '+p.total+' pts'),el('span',null,(etat?etat+' · ':'')+'manche : '+p.manche));
+  const l=el('div','cartes');
+  p.nums.concat(p.mods).forEach((c,n)=>{
+   const ok=aMoi&&((type==='jeter'&&i===d.moi)||(type==='ST'&&i!==d.moi&&!p.bust)||(type==='SW'&&!p.bust));
+   const x=carte(c,ok?'button':'span');
+   if(ok){x.classList.add('visable');if(sel.some(s=>s.k===i+':'+c+':'+n))x.classList.add('sel');x.onclick=()=>choisir(i,c,n)}
+   l.append(x)});
+  z.append(t,l);return z}));
+ const b=[],bouton=(t,f,fort)=>{const x=el('button',fort?'fort':'',t);x.onclick=f;b.push(x);return x};
+ let msg='';
+ if(e.phase==='fini'){msg='🏆 '+e.J[e.gagnant].nom+' gagne la partie !';if(d.hote)bouton('Nouvelle partie',()=>action('demarrer'),true)}
+ else if(e.phase==='fin_manche'){msg='Manche '+e.manche+' terminée.';bouton('Manche suivante',()=>action('suite',{manche:e.manche}),true)}
+ else if(a&&!aMoi){msg='Au tour de '+e.J[a.qui].nom+(a.t==='tour'?'…':' (choisit une cible)…');
+  if(d.hote&&tard&&!e.J[a.qui].ia)bouton('🤖 Faire jouer l’ordinateur à sa place',()=>action('relais'))}
+ else if(a){
+  if(type==='tour'){const zero=e.J[d.moi].nums.includes('n0');msg=zero?'À vous ! Avec le zéro, il faut piocher.':'À vous ! Piocher ou rester ?';
+   bouton('🂠 Piocher',()=>jouer({a:'pioche'}),true);bouton('✋ Rester',()=>jouer({a:'reste'})).disabled=zero}
+  else if(type==='bonus'){msg=CONSIGNE.bonus;bouton('+15 pour moi',()=>jouer({cible:d.moi}),true);e.J.forEach((p,i)=>{if(i!==d.moi)bouton('−15 à '+p.nom,()=>jouer({cible:i}))})}
+  else if(['A1','F4','DI'].includes(type)||!CONSIGNE[type]){
+   const malus=!CONSIGNE[type];msg=CONSIGNE[type]||'Malus « '+(type==='h'?'÷2':'−'+type.slice(1))+' » : à qui le donner ?';
+   e.J.forEach((p,i)=>{if((p.bust&&!(malus&&d.brutal))||(type==='DI'&&!p.nums.length&&!p.mods.length))return;bouton(i===d.moi?'Moi':p.nom,()=>jouer({cible:i}),i!==d.moi)})}
+  else{msg=CONSIGNE[type];if(type==='SW')bouton('⇄ Échanger ces deux cartes',()=>{const [x,y]=sel;jouer({de:[x.i,x.c],vers:[y.i,y.c]})},true).disabled=sel.length!==2}}
+ $('msg').textContent=msg;$('boutons').replaceChildren(...b);
+ $('journal').replaceChildren(...e.journal.slice(-5).reverse().map(t=>el('li',null,t)))}
+if(moi)rafraichir();else montrer('accueil');
+setInterval(rafraichir,window.DELAI??1500);
+</script>
+</body>
+</html>
