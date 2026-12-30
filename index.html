@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>La boîte à scores</title>
-<meta name="claude:search" content="Compteurs de points pour jeux de société réunis dans une seule appli : Yahtzee, Le 3000, 6 qui prend, Flip 7, Skyjo, Skyjo Action, Skip-Bo, UNO et UNO Flip, et le jeu de cartes La 6e carte à jouer. On choisit un jeu sur l'écran d'accueil puis on note les scores.">
+<meta name="claude:search" content="Compteurs de points pour jeux de société réunis dans une seule appli : Yahtzee, Le 3000, 6 qui prend, Flip 7, Skyjo, Skyjo Action, Skip-Bo, UNO et UNO Flip, et le jeu de cartes À 6, tu ramasses à jouer. On choisit un jeu sur l'écran d'accueil puis on note les scores.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="apple-touch-icon" href="icone-180.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -78,7 +78,7 @@ iframe{flex:1;width:100%;border:0;min-height:0}
 <section class="jouer">
 <h2 class="rubrique">🎮 Jouer à l'écran <span>le jeu se déroule dans l'appli</span></h2>
 <div class="grille">
-<div class="jeu" style="--c:#5f9127;--d:#2c4a0d"><img src="sixieme/boeuf.png?v=2" alt="" style="height:66px;margin-bottom:10px;filter:drop-shadow(0 3px 4px #0007)"><b>La 6e carte</b><div class="modes"><a href="#sixieme">📱 Un seul appareil<small>contre l'ordi ou à tour de rôle</small></a><a href="#enligne">🌐 En ligne<small>chacun sur son téléphone</small></a></div></div>
+<div class="jeu" style="--c:#5f9127;--d:#2c4a0d"><img src="sixieme/boeuf.png?v=2" alt="" style="height:66px;margin-bottom:10px;filter:drop-shadow(0 3px 4px #0007)"><b>À 6, tu ramasses</b><div class="modes"><a href="#sixieme">📱 Un seul appareil<small>contre l'ordi ou à tour de rôle</small></a><a href="#enligne">🌐 En ligne<small>chacun sur son téléphone</small></a></div></div>
 <a class="jeu" style="--c:#6a55cc;--d:#2b1f66" href="#derniere"><span class="melange" aria-hidden="true"><i style="--k:#e8434a;--a:-18deg;--y:8px" data-a="🦊">7</i><i style="--k:#f2b200;--a:-9deg;--y:2px" data-a="🐥">+2</i><i class="joker" style="--a:0deg;--y:-3px"><b>🐥</b>★<s>🐳</s></i><i style="--k:#2563d9;--a:9deg;--y:2px" data-a="🐳">⇄</i><i style="--k:#17a06a;--a:18deg;--y:8px" data-a="🐸">3</i></span><b>Dernière carte</b><small>en famille, chacun sur son écran</small></a>
 </div>
 </section>
@@ -94,7 +94,7 @@ iframe{flex:1;width:100%;border:0;min-height:0}
 <iframe id="cadre" title="Compteur de points" allow="fullscreen"></iframe>
 </div>
 <script>
-const JEUX={'yahtzee':'Yahtzee','3000':'Le 3000','6-qui-prend':'6 qui prend','flip7':'Flip 7','skyjo':'Skyjo','skyjo-action':'Skyjo Action','skipbo':'Skip-Bo','uno':'UNO','uno-flip':'UNO Flip','sixieme':'La 6e carte','enligne':'La 6e carte en ligne','derniere':'Dernière carte','historique':'Historique'};
+const JEUX={'yahtzee':'Yahtzee','3000':'Le 3000','6-qui-prend':'6 qui prend','flip7':'Flip 7','skyjo':'Skyjo','skyjo-action':'Skyjo Action','skipbo':'Skip-Bo','uno':'UNO','uno-flip':'UNO Flip','sixieme':'À 6, tu ramasses','enligne':'À 6, tu ramasses','derniere':'Dernière carte','historique':'Historique'};
 const PAGES={'enligne':'sixieme/enligne.html'};
 const $=i=>document.getElementById(i);
 function afficher(){

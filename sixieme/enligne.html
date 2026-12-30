@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>La 6e carte en ligne</title>
+<title>À 6, tu ramasses</title>
 <style>
 :root{--bg:#f2f4ea;--card:#fff;--ink:#1f2618;--mut:#636b58;--acc:#4f7a1f;--on:#fff;--line:#d8ddc9}
 @media(prefers-color-scheme:dark){:root{--bg:#141810;--card:#222819;--ink:#eef3e4;--mut:#a7b096;--acc:#9ccc5a;--line:#39422b}}
@@ -42,7 +42,7 @@ input.nom{width:100%;margin-bottom:8px}
 <link rel="stylesheet" href="tapis.css">
 </head>
 <body>
-<h1>La 6e carte en ligne</h1>
+<h1>À 6, tu ramasses</h1>
 <p class="info" id="err" role="alert"></p>
 <section id="accueil">
  <input class="nom" id="nom" maxlength="14" placeholder="Votre prénom" aria-label="Votre prénom">
@@ -94,8 +94,8 @@ const lien=()=>EN_LIGNE.replace('#sixieme','sixieme/enligne.html')+'?salon='+moi
 let qrDe='';
 function dessinerQr(){if(qrDe===moi.code)return;qrDe=moi.code;const q=qrcode(0,'M');q.addData(lien());q.make();
  const i=new Image();i.src=q.createDataURL(6,24);i.alt='QR code pour rejoindre le salon '+moi.code;i.style.cssText='width:min(240px,100%);border-radius:12px';$('qr').replaceChildren(i);$('copie').textContent=''}
-$('inviter').onclick=async()=>{const texte='Une partie de La 6e carte ? Rejoins le salon '+moi.code+' : ';
- try{if(navigator.share){await navigator.share({title:'La 6e carte',text:texte,url:lien()});return}}catch(e){if(e.name==='AbortError')return}
+$('inviter').onclick=async()=>{const texte='Une partie de « À 6, tu ramasses » ? Rejoins le salon '+moi.code+' : ';
+ try{if(navigator.share){await navigator.share({title:'À 6, tu ramasses',text:texte,url:lien()});return}}catch(e){if(e.name==='AbortError')return}
  try{await navigator.clipboard.writeText(texte+lien());$('copie').textContent='Invitation copiée : collez-la dans un message.'}catch(e){$('copie').textContent=lien()}};
 const garder=()=>{try{moi?localStorage.setItem(K,JSON.stringify(moi)):localStorage.removeItem(K)}catch(e){}};
 async function rpc(f,args){
