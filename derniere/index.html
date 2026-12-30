@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dernière carte</title>
+<title>Plus qu’une !</title>
 <style>
 :root{--bg:#f4f2fa;--card:#fff;--ink:#201c30;--mut:#6a6580;--acc:#5a47b8;--on:#fff;--line:#ddd8ee}
 @media(prefers-color-scheme:dark){:root{--bg:#14121f;--card:#221f31;--ink:#f0eefa;--mut:#aaa5c2;--line:#39354e;--acc:#a899ff}}
@@ -48,7 +48,7 @@ label{display:flex;justify-content:space-between;align-items:center;gap:10px;mar
 <link rel="stylesheet" href="../sixieme/tapis.css">
 </head>
 <body class="violet">
-<h1>Dernière carte</h1>
+<h1>Plus qu’une !</h1>
 <p class="info" id="err" role="alert"></p>
 <section id="accueil">
  <input class="nom" id="nom" maxlength="14" placeholder="Votre prénom" aria-label="Votre prénom">
@@ -73,7 +73,7 @@ label{display:flex;justify-content:space-between;align-items:center;gap:10px;mar
  <p id="couleur"></p>
  <div id="msg" role="status"></div>
  <div id="choix" hidden></div>
- <button id="dire" aria-pressed="false" hidden>Dernière carte !</button>
+ <button id="dire" aria-pressed="false" hidden>Plus qu'une !</button>
  <div id="main" data-multi="1"></div>
  <p class="info" id="aide"></p>
  <button class="main" id="jouer">Jouer cette carte</button>
@@ -101,14 +101,14 @@ label{display:flex;justify-content:space-between;align-items:center;gap:10px;mar
 <li><b>+4</b> : vous choisissez la couleur, le suivant pioche 4 cartes et saute son tour.</li>
 </ul>
 <p>Les +2 et +4 ne se cumulent pas.</p>
-<h3>« Dernière carte ! »</h3>
+<h3>« Plus qu'une ! »</h3>
 <p>Quand vous posez votre avant-dernière carte, touchez d'abord ce bouton (c'est le « UNO ! » du jeu). En cas d'oubli, vous piochez 2 cartes.</p>
 <h3>Fin de manche et points</h3>
 <p>Le premier sans carte marque les points restés chez les autres : chiffres à leur valeur, ⊘ ⇄ +2 pour 20, jokers pour 50. Si la dernière carte posée est un +2 ou un +4, le suivant pioche quand même avant le décompte.</p>
 <h3>Différences avec la règle officielle</h3>
 <ul>
 <li>Le +4 se joue ici à tout moment. Au UNO, seulement si l'on n'a pas la couleur demandée, et l'on peut être contesté.</li>
-<li>L'oubli de « Dernière carte ! » est sanctionné automatiquement. Au UNO, il faut qu'un adversaire le remarque.</li>
+<li>L'oubli de « Plus qu'une ! » est sanctionné automatiquement. Au UNO, il faut qu'un adversaire le remarque.</li>
 <li>La première carte du tapis est toujours un chiffre.</li>
 <li>Avec l'option « même chiffre », on pose plusieurs cartes d'un coup.</li>
 </ul>
@@ -162,8 +162,8 @@ $('quitter').onclick=()=>{const b=$('quitter');if(b.dataset.ok){moi=null;vu=null
 const lien=()=>PAGE+'?salon='+moi.code;
 function dessinerQr(){if(qrDe===moi.code)return;qrDe=moi.code;const q=qrcode(0,'M');q.addData(lien());q.make();
  const i=new Image();i.src=q.createDataURL(6,24);i.alt='QR code pour rejoindre la partie '+moi.code;i.style.cssText='width:min(220px,100%);border-radius:12px';$('qr').replaceChildren(i);$('copie').textContent=''}
-$('inviter').onclick=async()=>{const texte='Une partie de Dernière carte ? Rejoins le salon '+moi.code+' : ';
- try{if(navigator.share){await navigator.share({title:'Dernière carte',text:texte,url:lien()});return}}catch(e){if(e.name==='AbortError')return}
+$('inviter').onclick=async()=>{const texte='Une partie de « Plus qu’une ! » ? Rejoins le salon '+moi.code+' : ';
+ try{if(navigator.share){await navigator.share({title:'Plus qu’une !',text:texte,url:lien()});return}}catch(e){if(e.name==='AbortError')return}
  try{await navigator.clipboard.writeText(texte+lien());$('copie').textContent='Invitation copiée : collez-la dans un message.'}catch(e){$('copie').textContent=lien()}};
 function tapis(c,couleur){if(!c)return;$('dessus').replaceChildren(carte(c,'div',couleur));
  $('couleur').textContent='Couleur demandée : '+COULEURS[couleur][0]+' '+COULEURS[couleur][1]}
