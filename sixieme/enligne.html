@@ -60,7 +60,7 @@ input.nom{width:100%;margin-bottom:8px}
  <div id="qr" style="text-align:center"></div>
  <p class="info">Les personnes près de vous peuvent scanner ce code.</p>
  <ul id="presents"></ul>
- <div id="hote"><label>Adversaires ordinateur<input type="number" id="no" min="0" max="9" value="0"></label><button class="main" id="lancer">Lancer la partie</button></div>
+ <div id="hote"><label>Adversaires ordinateur<input type="number" id="no" min="0" max="9" value="0"></label><label>Niveau des robots<select id="niveau" style="font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;min-height:44px"><option value="1">🙂 Facile</option><option value="2" selected>😐 Normal</option><option value="3">😈 Difficile</option></select></label><button class="main" id="lancer">Lancer la partie</button></div>
  <p class="info" id="attente">En attente du créateur du salon…</p>
 </section>
 <section id="table" hidden>
@@ -109,7 +109,7 @@ function montrer(id){for(const s of ['accueil','salon','table'])$(s).hidden=s!==
 async function action(f){erreur('');try{await f();signature='';await rafraichir()}catch(e){erreur(e.message)}}
 $('creer').onclick=()=>action(async()=>{moi=await rpc('sc_creer',{p_nom:$('nom').value});garder()});
 $('rejoindre').onclick=()=>action(async()=>{moi=await rpc('sc_rejoindre',{p_code:$('code').value,p_nom:$('nom').value});garder()});
-$('lancer').onclick=()=>action(()=>rpc('sc_demarrer',moiArgs({p_ordis:Math.trunc(+$('no').value||0)})));
+$('lancer').onclick=()=>action(async()=>{await rpc('sc_niveau',moiArgs({p_niveau:+$('niveau').value}));await rpc('sc_demarrer',moiArgs({p_ordis:Math.trunc(+$('no').value||0)}))});
 $('jouer').onclick=()=>{if(sel===null)return;$('jouer').disabled=true;action(()=>rpc('sc_jouer',moiArgs({p_carte:sel})))};
 $('suite').onclick=()=>action(()=>rpc('sc_suite',moiArgs()));
 $('quitter').onclick=()=>{const b=$('quitter');if(b.dataset.ok){moi=null;vu=null;signature='';garder();erreur('');montrer('accueil')}else{b.dataset.ok=1;b.textContent='Confirmer : quitter ?';setTimeout(()=>{delete b.dataset.ok;b.textContent='Quitter le salon'},3000)}};

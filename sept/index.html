@@ -60,7 +60,7 @@ button.carte:disabled{opacity:1}
  <p class="info" id="copie" role="status"></p>
  <div id="qr" style="text-align:center"></div>
  <ul id="presents"></ul>
- <div id="hote"><button id="ordi" style="width:100%;margin-bottom:8px">🤖 Ajouter un adversaire ordinateur</button><button class="main" id="lancer">Lancer la partie</button></div>
+ <div id="hote"><button id="ordi" style="width:100%;margin-bottom:8px">🤖 Ajouter un adversaire ordinateur</button><label>Niveau des robots<select id="niveau" style="font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;min-height:44px"><option value="1">🙂 Facile</option><option value="2" selected>😐 Normal</option><option value="3">😈 Difficile</option></select></label><button class="main" id="lancer">Lancer la partie</button></div>
  <p class="info" id="attente">En attente du créateur de la partie…</p>
 </section>
 <section id="table" hidden>
@@ -162,7 +162,7 @@ const regles=v=>{$('r-venge').hidden=!v;$('r-classique').hidden=v};
 $('venge').onchange=()=>{$('ligne-brutal').hidden=!$('venge').checked;regles($('venge').checked)};
 $('rejoindre').onclick=()=>{moi={code:$('code').value.trim().toUpperCase()};vu=null;occupe=true;erreur('');
  appel('rejoindre',{nom:$('nom').value}).then(d=>{occupe=false;recevoir(d)}).catch(e=>{occupe=false;moi=null;erreur(e.message)})};
-$('lancer').onclick=()=>action('demarrer');
+$('lancer').onclick=()=>action('demarrer',{niveau:+$('niveau').value});
 $('ordi').onclick=()=>action('ordi');
 $('quitter').onclick=()=>{const b=$('quitter');if(b.dataset.ok){delete b.dataset.ok;b.textContent='Quitter la partie';erreur('');quitterSalon()}else{b.dataset.ok=1;b.textContent='Confirmer : quitter ?';setTimeout(()=>{delete b.dataset.ok;b.textContent='Quitter la partie'},3000)}};
 const lien=()=>PAGE+'?salon='+moi.code;

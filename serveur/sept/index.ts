@@ -33,7 +33,8 @@ async function traiter(b:any){
    if(!n)throw new Refus('Pas plus de robots.');d.joueurs.push({nom:n,jeton:null,ia:true});change=true}
   else if(b.op==='demarrer'){host();if(d.joueurs.length<2)throw new Refus('Il faut au moins 2 joueurs.');
    if(d.e&&d.e.phase!=='fini')throw new Refus('La partie est en cours.');
-   d.e=M.nouvelle(d.joueurs.map((j:any)=>[j.nom,j.ia]),d.brutal,d.classique);change=true}
+   if([1,2,3].includes(b.niveau))d.niveau=b.niveau;
+   d.e=M.nouvelle(d.joueurs.map((j:any)=>[j.nom,j.ia]),d.brutal,d.classique);d.e.niveau=d.niveau||2;change=true}
   else if(b.op==='jouer'){const e=d.e;if(!e||!e.att||e.att.qui!==moi||b.seq!==e.seq||!M.agir(e,b.x))throw new Refus('Ce coup n’est pas possible.');change=true}
   else if(b.op==='suite'){if(d.e&&d.e.phase==='fin_manche'&&b.manche===d.e.manche)change=M.suite(d.e)}
   else if(b.op==='relais'){host();const e=d.e,k=e?.att?.qui;
