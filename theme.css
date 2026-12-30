@@ -1,0 +1,14 @@
+/* Habillage commun des compteurs simples (chargé après le style de chaque page) */
+body{font-family:ui-rounded,"SF Pro Rounded",Nunito,system-ui,sans-serif;background:radial-gradient(130% 320px at 50% 0,color-mix(in srgb,var(--acc) 16%,var(--bg)),var(--bg)) no-repeat var(--bg)}
+h1{margin:0 0 16px;padding:18px 16px;border-radius:20px;text-align:center;font-size:1.6rem;font-weight:800;color:var(--on,#fff);background:linear-gradient(150deg,var(--acc),color-mix(in srgb,var(--acc) 68%,#000));box-shadow:0 8px 18px -10px var(--acc)}
+@media(prefers-color-scheme:dark){:root{--on:#1a0d10}}
+h2{display:flex;align-items:center;gap:8px}h2::before{content:"";width:6px;height:1.1em;border-radius:3px;background:var(--acc)}
+input,button{border-radius:12px}
+button{font-weight:600;transition:transform .1s}button:active:not(:disabled){transform:scale(.97)}
+input:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.main{min-height:52px;border-radius:999px;font-size:1.05rem;font-weight:800;box-shadow:0 8px 16px -10px var(--acc)}.main:disabled{box-shadow:none}
+.p,section,.card{border-radius:18px;box-shadow:0 6px 16px -12px #0008}
+.p{padding:12px}
+.tot{min-width:2.6em;padding:0 10px;border-radius:12px;text-align:center;font-weight:800;color:var(--acc);background:color-mix(in srgb,var(--acc) 13%,transparent)}
+.sc:has(tr){background:var(--card);border-radius:16px;padding:4px 8px}
+#end{border-radius:18px;text-align:center;font-size:1.1rem;padding:16px}

@@ -7,35 +7,48 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="apple-touch-icon" href="yahtzee/apple-touch-icon.png">
 <style>
-:root{--bg:#f4f1ec;--card:#fff;--ink:#231f26;--mut:#6d6672;--line:#ded7cf}
-@media(prefers-color-scheme:dark){:root{--bg:#19171c;--card:#26232a;--ink:#f3f0f5;--mut:#aba4b2;--line:#3d3843}}
+:root{--bg:#f3eee6;--card:#fff;--ink:#241f2b;--mut:#6d6672;--line:#e0d8ce}
+@media(prefers-color-scheme:dark){:root{--bg:#141218;--card:#221f27;--ink:#f3f0f5;--mut:#aba4b2;--line:#37323e}}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
-body{background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+body{background:var(--bg);color:var(--ink);font:16px/1.35 ui-rounded,"SF Pro Rounded",Nunito,system-ui,sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 [hidden]{display:none!important}
-#menu{max-width:520px;margin:auto;padding:24px 16px}
-h1{margin:0 0 4px;font-size:1.8rem}p{margin:0 0 20px;color:var(--mut)}
-.jeu{display:flex;gap:14px;align-items:center;padding:16px;margin-bottom:10px;background:var(--card);border:1px solid var(--line);border-left:8px solid var(--c);border-radius:14px;color:inherit;text-decoration:none}
-.jeu b{display:block;font-size:1.15rem}.jeu small{color:var(--mut)}.ico{font-size:2rem}
+#menu{max-width:640px;margin:auto;padding:28px 14px 32px}
+header{text-align:center;margin-bottom:22px}
+h1{margin:0;font-size:clamp(1.8rem,8vw,2.4rem);font-weight:800;letter-spacing:-.02em}header p{margin:4px 0 0;color:var(--mut)}
+.grille{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:560px){.grille{grid-template-columns:repeat(3,1fr)}}
+.jeu{display:flex;flex-direction:column;align-items:center;text-align:center;padding:16px 8px 14px;border-radius:20px;background:linear-gradient(155deg,var(--c),var(--d));color:#fff;text-decoration:none;box-shadow:0 6px 16px -8px var(--d),inset 0 0 0 1px #ffffff26;transition:transform .15s}
+.jeu:hover{transform:translateY(-3px)}.jeu:active{transform:scale(.97)}.jeu:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.jeu:last-child:nth-child(odd){grid-column:1/-1}
+@media(min-width:560px){.jeu:last-child:nth-child(odd){grid-column:auto}}
+.jeu b{font-size:1.15rem}.jeu small{font-size:.8rem;opacity:.85}
+.eventail{display:flex;justify-content:center;height:66px;margin-bottom:10px}
+.eventail i{width:36px;height:52px;margin:6px -1px 0;border-radius:7px;background:#fff;color:var(--d);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:1.1rem;box-shadow:0 2px 6px #0005}
+.eventail i:nth-child(1){transform:rotate(-13deg)}.eventail i:nth-child(2){transform:translateY(-6px);position:relative;z-index:1}.eventail i:nth-child(3){transform:rotate(13deg)}
+.eventail i.de{height:36px;margin-top:14px;padding:5px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);place-items:center}
+.de u{width:6px;height:6px;border-radius:50%}.de u.o{background:var(--d)}
+@media(prefers-reduced-motion:reduce){.jeu{transition:none}}
 #partie{display:flex;flex-direction:column;height:100%}
-#barre{display:flex;align-items:center;gap:12px;padding:6px 10px;border-bottom:1px solid var(--line);background:var(--card)}
-#barre a{color:inherit;text-decoration:none;font-weight:700;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
+#barre{display:flex;align-items:center;gap:12px;padding:6px 10px;background:linear-gradient(90deg,var(--c,#444),var(--d,#222));color:#fff}
+#barre a{color:inherit;text-decoration:none;font-weight:700;padding:10px 14px;background:#ffffff26;border-radius:999px}
 iframe{flex:1;width:100%;border:0;min-height:0}
 </style>
 </head>
 <body>
 <main id="menu">
-<h1>La boîte à scores</h1>
-<p>À quoi joue-t-on ?</p>
-<a class="jeu" style="--c:#2456c9" href="#yahtzee"><span class="ico">🎲</span><span><b>Yahtzee</b><small>et ses variantes</small></span></a>
-<a class="jeu" style="--c:#17805a" href="#3000"><span class="ico">🎯</span><span><b>Le 3000</b><small>jeu de 5 dés</small></span></a>
-<a class="jeu" style="--c:#c4372a" href="#6-qui-prend"><span class="ico">🐮</span><span><b>6 qui prend</b><small>têtes de bœuf</small></span></a>
-<a class="jeu" style="--c:#8a3fb0" href="#flip7"><span class="ico">🃏</span><span><b>Flip 7</b><small>Soif de vengeance</small></span></a>
-<a class="jeu" style="--c:#0f6e7c" href="#skyjo"><span class="ico">🔢</span><span><b>Skyjo</b><small>le moins de points gagne</small></span></a>
-<a class="jeu" style="--c:#14907f" href="#skyjo-action"><span class="ico">⭐</span><span><b>Skyjo Action</b><small>cartes Action et Étoile</small></span></a>
-<a class="jeu" style="--c:#b4530a" href="#skipbo"><span class="ico">🎴</span><span><b>Skip-Bo</b><small>vider sa pile</small></span></a>
-<a class="jeu" style="--c:#c4161c" href="#uno"><span class="ico">🟥</span><span><b>UNO</b><small>premier à 500 points</small></span></a>
-<a class="jeu" style="--c:#5b2a9d" href="#uno-flip"><span class="ico">🔄</span><span><b>UNO Flip</b><small>face claire et face sombre</small></span></a>
+<header><h1>La boîte à scores</h1><p>À quoi joue-t-on ?</p></header>
+<div class="grille">
+<a class="jeu" style="--c:#2f62d9;--d:#14307a" href="#yahtzee"><span class="eventail" aria-hidden="true"><i class="de"><u class="o"></u><u></u><u></u><u></u><u class="o"></u><u></u><u></u><u></u><u class="o"></u></i><i class="de"><u class="o"></u><u></u><u class="o"></u><u></u><u class="o"></u><u></u><u class="o"></u><u></u><u class="o"></u></i><i class="de"><u class="o"></u><u></u><u class="o"></u><u class="o"></u><u></u><u class="o"></u><u class="o"></u><u></u><u class="o"></u></i></span><b>Yahtzee</b><small>et ses variantes</small></a>
+<a class="jeu" style="--c:#1f8a62;--d:#0b4230" href="#3000"><span class="eventail" aria-hidden="true"><i class="de"><u></u><u></u><u></u><u></u><u class="o"></u><u></u><u></u><u></u><u></u></i><i class="de"><u class="o"></u><u></u><u class="o"></u><u></u><u class="o"></u><u></u><u class="o"></u><u></u><u class="o"></u></i><i class="de"><u></u><u></u><u></u><u></u><u class="o"></u><u></u><u></u><u></u><u></u></i></span><b>Le 3000</b><small>jeu de 5 dés</small></a>
+<a class="jeu" style="--c:#d0493a;--d:#7c1d17" href="#6-qui-prend"><span class="eventail" aria-hidden="true"><i>11</i><i>🐮</i><i>55</i></span><b>6 qui prend</b><small>têtes de bœuf</small></a>
+<a class="jeu" style="--c:#9a4ac2;--d:#4c1d6b" href="#flip7"><span class="eventail" aria-hidden="true"><i>5</i><i>7</i><i>12</i></span><b>Flip 7</b><small>Soif de vengeance</small></a>
+<a class="jeu" style="--c:#137f8f;--d:#07424f" href="#skyjo"><span class="eventail" aria-hidden="true"><i>−2</i><i>0</i><i>12</i></span><b>Skyjo</b><small>le moins de points gagne</small></a>
+<a class="jeu" style="--c:#17a08a;--d:#0a5549" href="#skyjo-action"><span class="eventail" aria-hidden="true"><i>★</i><i>−1</i><i>★</i></span><b>Skyjo Action</b><small>Action et Étoile</small></a>
+<a class="jeu" style="--c:#d2690f;--d:#7a3205" href="#skipbo"><span class="eventail" aria-hidden="true"><i>1</i><i>2</i><i>3</i></span><b>Skip-Bo</b><small>vider sa pile</small></a>
+<a class="jeu" style="--c:#e0282f;--d:#85090f" href="#uno"><span class="eventail" aria-hidden="true"><i>3</i><i>+2</i><i>8</i></span><b>UNO</b><small>premier à 500 points</small></a>
+<a class="jeu" style="--c:#6c34bd;--d:#1f0d42" href="#uno-flip"><span class="eventail" aria-hidden="true"><i>+1</i><i>⇄</i><i>+5</i></span><b>UNO Flip</b><small>face claire et sombre</small></a>
+</div>
 </main>
 <div id="partie" hidden>
 <nav id="barre"><a href="#">‹ Jeux</a><strong id="nom"></strong></nav>
@@ -48,6 +61,8 @@ function afficher(){
   const id=location.hash.slice(1), ok=Object.hasOwn(JEUX,id);
   $('menu').hidden=ok; $('partie').hidden=!ok;
   $('nom').textContent=ok?JEUX[id]:'';
+  const t=ok&&document.querySelector('.jeu[href="#'+id+'"]');
+  for(const v of ['--c','--d']) $('barre').style.setProperty(v,t?t.style.getPropertyValue(v):'');
   // replace : le bouton retour revient au menu en un seul appui
   $('cadre').contentWindow.location.replace(ok?id+'/index.html':'about:blank');
 }
