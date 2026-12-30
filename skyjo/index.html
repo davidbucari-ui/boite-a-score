@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compteur Skyjo</title>
+<style>
+:root{--bg:#eef5f6;--card:#fff;--ink:#14292d;--mut:#55707a;--acc:#0f6e7c;--on:#fff;--line:#cfe0e3}
+@media(prefers-color-scheme:dark){:root{--bg:#101b1d;--card:#1a2a2d;--ink:#e8f4f5;--mut:#9bb5ba;--acc:#4cc3d1;--on:#08181a;--line:#2f464a}}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:560px;padding:16px;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif}
+h1{margin:0 0 12px;font-size:1.5rem;color:var(--acc)}h2{font-size:1.05rem;margin:20px 0 8px}
+input,button{font:inherit;color:inherit;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px;min-height:44px}
+button{cursor:pointer}button:disabled{opacity:.4}.main,button.on{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:600}.main{width:100%}
+.row{display:flex;gap:8px;align-items:center;margin-bottom:8px}.n{flex:1;min-width:0;overflow-wrap:anywhere}
+.p{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}.p .row:last-child{margin:0}
+.tot{font-size:1.6rem;font-weight:700;font-variant-numeric:tabular-nums}.mut{color:var(--mut);font-size:.9rem}input[type=number]{width:80px;text-align:center}
+#end{background:var(--acc);color:var(--on);border-radius:12px;padding:12px;margin-bottom:12px;font-weight:600}
+.sc{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid var(--line);padding:6px;text-align:center}
+</style>
+</head>
+<body>
+<h1>Skyjo</h1>
+<div id="end" hidden></div>
+<form id="add" class="row"><input id="name" class="n" placeholder="Nom du joueur" maxlength="20" autocomplete="off"><button>Ajouter</button></form>
+<div class="row mut"><label class="n" for="lim">Fin de partie à (points)</label><input type="number" id="lim" min="1"></div>
+<div id="players"></div>
+<button class="main" id="ok">Valider la manche</button>
+<p class="mut" id="msg" role="status"></p>
+<h2>Feuille de score</h2>
+<div class="sc"><table id="hist"></table></div>
+<div class="row" style="margin-top:12px"><button class="n" id="undo">Annuler la dernière manche</button><button class="n" id="new">Nouvelle partie</button></div>
+<button id="reset" style="width:100%">Effacer les joueurs</button>
+<h2>Rappel du décompte</h2>
+<p class="mut">Le plus petit total gagne. Si le joueur qui a terminé la manche n'a pas strictement le plus petit score, ses points positifs sont doublés.</p>
+<script>
+const K='boite:skyjo';
+function manche(){const r={};
+ for(const p of s.players){const v=Number(s.draft[p.id]);
+  if((s.draft[p.id]??'')===''||!Number.isInteger(v)){say('Saisissez les points de '+p.name+'.');return}r[p.id]=v}
+ if(s.who===null){say('Indiquez qui a terminé la manche.');return}
+ const v=r[s.who];if(v>0&&s.players.some(p=>p.id!==s.who&&r[p.id]<=v))r[s.who]=v*2;
+ return r}
+function render(){
+ $('lim').value=s.limit;
+ const box=$('players');box.textContent='';
+ const min=Math.min(...s.players.map(p=>total(p.id)));
+ const over=s.players.some(p=>total(p.id)>=s.limit);
+ s.players.forEach(p=>{
+  const d=el('div','p'),r=el('div','row'),q=el('div','row');
+  const i=el('input');i.type='number';i.inputMode='numeric';i.placeholder='0';i.value=s.draft[p.id]??'';i.setAttribute('aria-label','Points de la manche pour '+p.name);
+  i.oninput=()=>{s.draft[p.id]=i.value;save()};
+  const signe=el('button',null,'±');signe.setAttribute('aria-label','Changer le signe');
+  signe.onclick=()=>{if(i.value){i.value=-i.value;i.oninput()}};
+  r.append(el('strong','n',(s.rounds.length&&total(p.id)===min?'👑 ':'')+p.name),el('span','tot',total(p.id)));
+  const f=el('button','n'+(s.who===p.id?' on':''),'A terminé la manche');f.setAttribute('aria-pressed',s.who===p.id);
+  f.onclick=()=>{s.who=p.id;save();render()};
+  q.append(f,signe,i);d.append(r,q);box.append(d)});
+ tableau();
+ $('end').hidden=!over;
+ if(over)$('end').textContent='Partie terminée ! Victoire : '+s.players.filter(p=>total(p.id)===min).map(p=>p.name).join(' et ')+' ('+min+' points)';
+ $('ok').disabled=over||s.players.length<2;
+}
+const $=i=>document.getElementById(i);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+let s={players:[],rounds:[],limit:100,draft:{},who:null};
+try{Object.assign(s,JSON.parse(localStorage.getItem(K))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}};
+const total=id=>s.rounds.reduce((a,r)=>a+(r[id]||0),0);
+const say=t=>$('msg').textContent=t;
+let armed=null;
+function twice(b,fn){b.onclick=()=>{if(armed===b){armed=null;b.textContent=b.dataset.t;fn();return}
+armed=b;b.dataset.t=b.textContent;b.textContent='Confirmer ?';setTimeout(()=>{if(armed===b){armed=null;b.textContent=b.dataset.t}},3000)}}
+function tableau(){const t=$('hist');t.textContent='';if(!s.players.length)return;
+ const line=(a,tag)=>{const tr=el('tr');a.forEach(x=>tr.append(el(tag,null,x)));t.append(tr)};
+ line(['Manche',...s.players.map(p=>p.name)],'th');
+ s.rounds.forEach((r,k)=>line([k+1,...s.players.map(p=>r[p.id]??'–')],'td'));
+ line(['Total',...s.players.map(p=>total(p.id))],'th')}
+$('add').onsubmit=e=>{e.preventDefault();const n=$('name').value.trim();if(!n)return;
+ s.players.push({id:'p'+Date.now(),name:n});$('name').value='';save();render()};
+$('lim').onchange=()=>{s.limit=Math.max(1,parseInt($('lim').value)||100);save();render()};
+$('ok').onclick=()=>{const r=manche();if(!r)return;s.rounds.push(r);s.draft={};s.who=null;say('Manche '+s.rounds.length+' enregistrée.');save();render()};
+twice($('undo'),()=>{s.rounds.pop();say('');save();render()});
+twice($('new'),()=>{s.rounds=[];s.draft={};s.who=null;say('');save();render()});
+twice($('reset'),()=>{s.players=[];s.rounds=[];s.draft={};s.who=null;say('');save();render()});
+render();
+</script>
+</body>
+</html>
