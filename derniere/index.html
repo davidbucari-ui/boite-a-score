@@ -36,6 +36,7 @@ label{display:flex;justify-content:space-between;align-items:center;gap:10px;mar
 #couleur{font-weight:700;font-size:.9rem;text-align:center}
 #msg{min-height:2.7em;text-align:center;font-weight:600;margin:8px 0}
 #main{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
+#main .carte[data-ordre]::after{content:attr(data-ordre);position:absolute;top:-10px;right:-8px;width:20px;height:20px;border-radius:50%;background:#ffb300;color:#201c30;font:800 .8rem/20px system-ui;text-align:center;text-shadow:none}
 #main .carte.sel{transform:translateY(-8px);box-shadow:0 0 0 3px #ffb300}
 #choix{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
 #choix button{background:var(--k);border-color:var(--k);color:#fff;font-weight:700}
@@ -62,7 +63,7 @@ label{display:flex;justify-content:space-between;align-items:center;gap:10px;mar
  <p class="info" id="copie" role="status"></p>
  <div id="qr" style="text-align:center"></div>
  <ul id="presents"></ul>
- <div id="hote"><label>Adversaires ordinateur<input type="number" id="no" min="0" max="9" value="0"></label><button class="main" id="lancer">Lancer la partie</button></div>
+ <div id="hote"><label>Adversaires ordinateur<input type="number" id="no" min="0" max="9" value="0"></label><label>Poser plusieurs cartes du même chiffre<input type="checkbox" id="multi" style="width:26px;height:26px;min-height:0;flex:none"></label><button class="main" id="lancer">Lancer la partie</button></div>
  <p class="info" id="attente">En attente du créateur de la partie…</p>
 </section>
 <section id="table" hidden>
@@ -72,8 +73,8 @@ label{display:flex;justify-content:space-between;align-items:center;gap:10px;mar
  <div id="msg" role="status"></div>
  <div id="choix" hidden></div>
  <button id="dire" aria-pressed="false" hidden>Dernière carte !</button>
- <div id="main"></div>
- <p class="info">Faites glisser une carte sur le tapis, ou touchez-la puis « Jouer ».</p>
+ <div id="main" data-multi="1"></div>
+ <p class="info" id="aide"></p>
  <button class="main" id="jouer">Jouer cette carte</button>
  <button class="main" id="passer" hidden>Garder la carte et passer</button>
  <button class="main" id="suite" hidden>Manche suivante</button>
@@ -88,6 +89,8 @@ label{display:flex;justify-content:space-between;align-items:center;gap:10px;mar
 <h3>Le tour de jeu</h3>
 <p>Chacun reçoit 7 cartes. À votre tour, posez une carte de la même couleur ou du même symbole que celle du tapis, ou un joker.</p>
 <p>Sinon (ou si vous préférez), piochez une carte. Si elle convient, vous pouvez la jouer tout de suite ou la garder. Sinon, le tour passe.</p>
+<h3>Option : plusieurs cartes du même chiffre</h3>
+<p>À cocher avant de lancer la partie. Vous posez alors ensemble des cartes du même chiffre : la première doit convenir au tapis, la dernière touchée donne la couleur. Cela ne marche ni avec les cartes spéciales, ni juste après avoir pioché.</p>
 <h3>Les cartes spéciales</h3>
 <ul>
 <li><b>⊘ Passe</b> : le joueur suivant saute son tour.</li>
@@ -106,6 +109,7 @@ label{display:flex;justify-content:space-between;align-items:center;gap:10px;mar
 <li>Le +4 se joue ici à tout moment. Au UNO, seulement si l'on n'a pas la couleur demandée, et l'on peut être contesté.</li>
 <li>L'oubli de « Dernière carte ! » est sanctionné automatiquement. Au UNO, il faut qu'un adversaire le remarque.</li>
 <li>La première carte du tapis est toujours un chiffre.</li>
+<li>Avec l'option « même chiffre », on pose plusieurs cartes d'un coup.</li>
 </ul>
 </details>
 <p><button id="quitter" style="width:100%" hidden>Quitter la partie</button></p>
@@ -117,7 +121,7 @@ const COULEURS={r:['🦊','Renard (rouge)'],b:['🐳','Baleine (bleu)'],v:['🐸
 const $=i=>document.getElementById(i);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
 const pause=()=>new Promise(r=>setTimeout(r,window.DELAI??700));
-let moi=null,vu=null,sel=null,etat=null,occupe=false,signature='',dit=false,qrDe='';
+let moi=null,vu=null,sel=[],mainVue='',etat=null,occupe=false,signature='',dit=false,qrDe='';
 try{moi=JSON.parse(localStorage.getItem(K))}catch(e){}
 const invite=new URLSearchParams(location.search).get('salon');
 if(invite){$('code').value=invite.toUpperCase().slice(0,5);if(moi&&moi.code!==$('code').value)moi=null}
@@ -141,15 +145,16 @@ function montrer(id){for(const s of ['accueil','salon','table'])$(s).hidden=s!==
 async function action(f){erreur('');try{await f();signature='';await rafraichir()}catch(e){erreur(e.message);signature=''}}
 $('creer').onclick=()=>action(async()=>{moi=await rpc('dc_creer',{p_nom:$('nom').value});garder()});
 $('rejoindre').onclick=()=>action(async()=>{moi=await rpc('dc_rejoindre',{p_code:$('code').value,p_nom:$('nom').value});garder()});
-$('lancer').onclick=()=>action(()=>rpc('dc_demarrer',moiArgs({p_ordis:Math.trunc(+$('no').value||0)})));
+$('lancer').onclick=()=>action(()=>rpc('dc_demarrer',moiArgs({p_ordis:Math.trunc(+$('no').value||0),p_multi:$('multi').checked})));
 $('passer').onclick=()=>action(()=>rpc('dc_passer',moiArgs()));
 $('suite').onclick=()=>action(()=>rpc('dc_suite',moiArgs()));
 $('pioche').onclick=()=>{$('pioche').disabled=true;action(()=>rpc('dc_piocher',moiArgs()))};
 $('dire').onclick=()=>{dit=!dit;$('dire').setAttribute('aria-pressed',dit)};
-function poser(couleur){const c=sel;$('choix').hidden=true;$('jouer').disabled=true;sel=null;
- action(()=>rpc('dc_jouer',moiArgs({p_carte:c,p_couleur:couleur,p_annonce:dit})))}
-$('jouer').onclick=()=>{if(sel===null)return;
- if(sel[0]!=='x')return poser(null);
+function poser(couleur){const c=sel.map(i=>etat.main[i]);$('choix').hidden=true;$('jouer').disabled=true;sel=[];
+ const a={p_carte:c[0],p_couleur:couleur,p_annonce:dit};if(c.length>1)a.p_autres=c.slice(1);
+ action(()=>rpc('dc_jouer',moiArgs(a)))}
+$('jouer').onclick=()=>{if(!sel.length)return;
+ if(etat.main[sel[0]][0]!=='x')return poser(null);
  const z=$('choix');z.textContent='';z.hidden=false;
  for(const k of 'rbvj'){const b=el('button',k,COULEURS[k][0]+' '+COULEURS[k][1]);b.onclick=()=>poser(k);z.append(b)}};
 $('quitter').onclick=()=>{const b=$('quitter');if(b.dataset.ok){moi=null;vu=null;signature='';garder();erreur('');montrer('accueil')}else{b.dataset.ok=1;b.textContent='Confirmer : quitter ?';setTimeout(()=>{delete b.dataset.ok;b.textContent='Quitter la partie'},3000)}};
@@ -163,6 +168,20 @@ function tapis(c,couleur){if(!c)return;$('dessus').replaceChildren(carte(c,'div'
  $('couleur').textContent='Couleur demandée : '+COULEURS[couleur][0]+' '+COULEURS[couleur][1]}
 function joueurs(e){const z=$('adversaires');z.textContent='';
  e.J.forEach((p,i)=>{const s=el('span',e.phase==='jeu'&&e.tour===i?'tour':'');s.append(el('strong',null,i===e.moi?'Vous':p.nom),el('div',null,'🂠 '+p.cartes+' · '+p.total+' pts'));z.append(s)})}
+const chiffre=c=>/^\d$/.test(c.slice(1));
+// option « même chiffre » : la première carte doit convenir, la dernière donne la couleur
+function dessinerMain(){const e=etat,m=$('main');m.textContent='';
+ const aMoi=e.phase==='jeu'&&e.tour===e.moi,dessus=e.dessus.slice(1);
+ const va=(c,i)=>aMoi&&(!e.tiree||i===e.main.length-1)&&(c[0]==='x'||c[0]===e.couleur||c.slice(1)===dessus);
+ const tete=sel.length?e.main[sel[0]]:null,avec=c=>e.multi&&aMoi&&!e.tiree&&tete!==null&&chiffre(tete)&&c.slice(1)===tete.slice(1);
+ e.main.map((c,i)=>[c,i]).sort((a,b)=>a[0].localeCompare(b[0])).forEach(([c,i])=>{const b=carte(c,'button'),p=sel.indexOf(i);
+  b.disabled=!(va(c,i)||avec(c));if(p>=0){b.classList.add('sel');if(sel.length>1)b.dataset.ordre=p+1}
+  b.onclick=()=>{$('choix').hidden=true;const q=sel.indexOf(i);
+   if(q>0)sel.splice(q,1);else if(q===0)sel=[];else if(avec(c))sel.push(i);else sel=[i];dessinerMain()};m.append(b)});
+ $('jouer').disabled=!sel.length;$('jouer').textContent=sel.length>1?'Jouer ces '+sel.length+' cartes':'Jouer cette carte';
+ $('aide').textContent=sel.length>1?'Couleur ensuite : '+COULEURS[e.main[sel[sel.length-1]][0]][1]+' (dernière carte touchée).'
+  :'Faites glisser une carte sur le tapis, ou touchez-la puis « Jouer ».'+(e.multi?' Même chiffre ? Touchez-en plusieurs.':'');
+ $('dire').hidden=!(aMoi&&e.main.length-Math.max(sel.length,1)===1)}
 async function afficher(e){
  if(e.phase==='attente'){montrer('salon');$('lecode').textContent=moi.code;dessinerQr();$('presents').textContent='';e.J.forEach(p=>$('presents').append(el('li',null,p.nom)));
   $('hote').hidden=e.moi!==0;$('attente').hidden=e.moi===0;vu=0;return}
@@ -173,15 +192,11 @@ async function afficher(e){
  vu=e.seq;etat=e;tapis(e.dessus,e.couleur);joueurs(e);
  const aMoi=e.phase==='jeu'&&e.tour===e.moi,dessus=e.dessus.slice(1);
  const va=(c,i)=>aMoi&&(!e.tiree||i===e.main.length-1)&&(c[0]==='x'||c[0]===e.couleur||c.slice(1)===dessus);
- const m=$('main');m.textContent='';
- if(!e.main.includes(sel))sel=null;
- const ordre=e.main.map((c,i)=>[c,i]).sort((a,b)=>a[0].localeCompare(b[0]));
- ordre.forEach(([c,i])=>{const b=carte(c,'button');b.disabled=!va(c,i);if(c===sel&&!b.disabled)b.classList.add('sel');
-  b.onclick=()=>{sel=c;$('choix').hidden=true;m.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');$('jouer').disabled=false};m.append(b)});
- $('jouer').hidden=!aMoi;$('jouer').disabled=sel===null;
+ const cle=JSON.stringify(e.main);if(cle!==mainVue||!aMoi){sel=[];mainVue=cle}
+ dessinerMain();
  $('pioche').disabled=!(aMoi&&!e.tiree);$('passer').hidden=!(aMoi&&e.tiree);
- if(!(aMoi&&e.main.length===2)){dit=false;$('dire').setAttribute('aria-pressed','false')}
- $('dire').hidden=!(aMoi&&e.main.length===2);
+ if(!aMoi){dit=false;$('dire').setAttribute('aria-pressed','false')}
+ $('jouer').hidden=!aMoi;
  $('suite').hidden=e.phase!=='fin_manche';
  const dernier=e.journal.length?e.journal[e.journal.length-1].t:'';
  $('msg').textContent=e.phase==='jeu'?(dernier+' — '+(aMoi?(e.tiree?'jouez la carte piochée ou passez.':'à vous de jouer !'):'au tour de '+e.J[e.tour].nom+'.'))

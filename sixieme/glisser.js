@@ -16,9 +16,9 @@ addEventListener('pointermove',e=>{if(!d||e.pointerId!==d.id)return;
  d.f.style.left=e.clientX-d.f.offsetWidth/2+'px';d.f.style.top=e.clientY-d.f.offsetHeight*.7+'px';
  tapis.classList.toggle('cible',dessus(e))});
 addEventListener('pointerup',e=>{if(!d||e.pointerId!==d.id)return;
- const pose=d.f&&dessus(e),n=d.n;fin();if(!pose||jouer.hidden)return;
+ const pose=d.f&&dessus(e),n=d.n,src=d.c;fin();if(!pose||jouer.hidden)return;
  // la main a pu être redessinée pendant le geste : on retrouve la carte par son numéro
- const c=[...main.querySelectorAll('.carte')].find(x=>(x.dataset.id||x.querySelector('.num').textContent)===n);
- if(c&&!c.disabled){c.click();jouer.click()}});
+ const c=(main.dataset.multi&&main.contains(src))?src:[...main.querySelectorAll('.carte')].find(x=>(x.dataset.id||x.querySelector('.num').textContent)===n);
+ if(c&&!c.disabled){if(!(main.dataset.multi&&c.classList.contains('sel')))c.click();jouer.click()}});
 addEventListener('pointercancel',fin);
 })();
