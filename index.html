@@ -2,10 +2,10 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>La boîte à scores</title>
+<title>La boîte à score</title>
 <meta name="claude:search" content="Compteurs de points pour jeux de société réunis dans une seule appli : Yahtzee, Le 3000, 6 qui prend, Flip 7, Skyjo, Skyjo Action, Skip-Bo, UNO et UNO Flip, et le jeu de cartes À 6, tu ramasses à jouer. On choisit un jeu sur l'écran d'accueil puis on note les scores.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="apple-touch-icon" href="icone-180.png?v=2">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2c2350">
 <style>
@@ -17,7 +17,8 @@ body{background:var(--bg);color:var(--ink);font:16px/1.35 ui-rounded,"SF Pro Rou
 [hidden]{display:none!important}
 #menu{max-width:640px;margin:auto;padding:28px 14px 32px}
 header{text-align:center;margin-bottom:22px}
-h1{margin:0;font-size:clamp(1.8rem,8vw,2.4rem);font-weight:800;letter-spacing:-.02em}header p{margin:4px 0 0;color:var(--mut)}
+h1{margin:0;font-size:clamp(1.8rem,8vw,2.4rem);font-weight:800;letter-spacing:-.02em}header p{margin:8px 0 0;color:var(--mut)}
+.logo{display:block;width:min(170px,48vw);height:auto;margin:0 auto;background:#fff;border-radius:24px;box-shadow:0 8px 20px -14px #000a}
 .rubrique{margin:0 0 12px;font-size:1.2rem}.rubrique span{display:block;font-size:.85rem;font-weight:400;color:var(--mut)}
 .jouer{margin-top:28px;padding:16px 12px;border:2px dashed var(--line);border-radius:22px;background:var(--card)}
 .grille{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
@@ -62,7 +63,7 @@ iframe{flex:1;width:100%;border:0;min-height:0}
 </head>
 <body>
 <main id="menu">
-<header><h1>La boîte à scores</h1><p>À quoi joue-t-on ?</p></header>
+<header><h1><img class="logo" src="logo.jpg" alt="La boîte à score" width="460" height="662"></h1><p>À quoi joue-t-on ?</p></header>
 <h2 class="rubrique">📝 Compter les points <span>vous jouez avec vos vraies cartes et vos dés</span></h2>
 <div class="grille">
 <a class="jeu" style="--c:#2f62d9;--d:#14307a" href="#yahtzee"><img class="icone" src="yahtzee/icon-192.png" alt=""><b>Yahtzee</b><small>et ses variantes</small></a>
@@ -86,7 +87,7 @@ iframe{flex:1;width:100%;border:0;min-height:0}
 <div style="display:grid;margin-top:20px"><a class="jeu" style="--c:#8a5a2e;--d:#4a2e14" href="#historique"><b>📒 Historique en famille</b><small>nos parties, sur tous nos appareils</small></a></div>
 <details style="margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center">
 <summary style="cursor:pointer;font-weight:700">📲 Installer sur un autre téléphone</summary>
-<img src="qr.png" alt="QR code vers la boîte à scores" style="width:min(260px,100%);margin:14px 0 8px;border-radius:12px">
+<img src="qr.png" alt="QR code vers la boîte à score" style="width:min(260px,100%);margin:14px 0 8px;border-radius:12px">
 <p style="margin:0;color:var(--mut)">Scannez avec l'appareil photo, puis choisissez « Sur l'écran d'accueil » (iPhone, menu Partager) ou « Ajouter à l'écran d'accueil » (Android, menu ⋮).</p>
 </details>
 </main>
