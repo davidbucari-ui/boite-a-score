@@ -64,6 +64,7 @@ input.nom{width:100%;margin-bottom:8px}
  <div id="jeu-cartes"></div>
  <div id="msg" role="status"></div>
  <div id="main"></div>
+ <p class="info">Faites glisser une carte sur le tapis, ou touchez-la puis « Jouer ».</p>
  <button class="main" id="jouer" disabled>Jouer cette carte</button>
  <button class="main" id="suite" hidden>Manche suivante</button>
  <div id="absents"></div>
@@ -150,5 +151,6 @@ async function rafraichir(){
  finally{occupe=false}}
 montrer('accueil');rafraichir();setInterval(()=>{if(!document.hidden)rafraichir()},1500);
 </script>
+<script src="glisser.js"></script>
 </body>
 </html>

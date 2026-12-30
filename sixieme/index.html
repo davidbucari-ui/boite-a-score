@@ -59,6 +59,7 @@ input.nom{width:100%;margin-bottom:8px}
  <div id="jeu-cartes"></div>
  <div id="msg" role="status"></div>
  <div id="main"></div>
+ <p class="info">Faites glisser une carte sur le tapis, ou touchez-la puis « Jouer ».</p>
  <button class="main" id="jouer" disabled>Jouer cette carte</button>
  <button class="main" id="suite" hidden></button>
 </section>
@@ -135,5 +136,6 @@ async function resoudre(){
   S.manche++;const fin=S.R.map(r=>[...r]);donner();save();const suivant=S.R;S.R=fin;s.onclick=()=>{S.R=suivant;debutTour()}}
 }
 </script>
+<script src="glisser.js"></script>
 </body>
 </html>
