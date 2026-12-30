@@ -70,6 +70,7 @@ const tetes=n=>n===55?7:n%11===0?5:n%10===0?3:n%5===0?2:1;
 const somme=r=>r.reduce((a,c)=>a+tetes(c),0);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
 const pause=()=>new Promise(r=>setTimeout(r,window.DELAI??800));
+function carte(n,tag='div'){const e=el(tag,'carte t'+tetes(n),n);e.append(el('small',null,'▲'.repeat(tetes(n))));return e}
 const K='boite:sixieme-ligne';
 let moi=null,vu=null,sel=null,occupe=false,signature='';
 try{moi=JSON.parse(localStorage.getItem(K))}catch(e){}
