@@ -40,6 +40,8 @@ label{display:flex;justify-content:space-between;align-items:center;gap:10px;mar
 #choix{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
 #choix button{background:var(--k);border-color:var(--k);color:#fff;font-weight:700}
 #dire{width:100%;margin-bottom:8px;font-weight:700}#dire[aria-pressed=true]{background:#ffb300;border-color:#ffb300;color:#201c30}
+#regles{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px;margin:12px 0;font-size:.92rem}
+#regles summary{padding:12px 0;font-weight:700;cursor:pointer}#regles h3{font-size:1rem;margin:12px 0 4px}#regles p,#regles ul{margin:4px 0 10px}#regles ul{padding-left:20px}
 </style>
 <link rel="stylesheet" href="../theme.css">
 </head>
@@ -52,8 +54,6 @@ label{display:flex;justify-content:space-between;align-items:center;gap:10px;mar
  <h2>Rejoindre la famille</h2>
  <input class="nom" id="code" maxlength="5" placeholder="Code à 5 caractères" aria-label="Code du salon" autocapitalize="characters" autocomplete="off">
  <button class="main" id="rejoindre">Rejoindre</button>
- <h2>Règles</h2>
- <p class="info">Videz votre main en premier. Posez une carte de la même couleur ou du même symbole que celle du tapis, ou un joker. Sinon, piochez : si la carte piochée va, vous pouvez la jouer.<br>⊘ le suivant passe · ⇄ le sens change (à deux, vous rejouez) · +2 et +4 : le suivant pioche et passe · ★ choisissez la couleur.<br>Avec 2 cartes en main, touchez « Dernière carte ! » avant de jouer, sinon vous piochez 2 cartes.<br>Le gagnant marque les cartes restées chez les autres. Premier à 500 points.</p>
 </section>
 <section id="salon" hidden>
  <p class="info">Code de la partie :</p>
@@ -79,6 +79,35 @@ label{display:flex;justify-content:space-between;align-items:center;gap:10px;mar
  <button class="main" id="suite" hidden>Manche suivante</button>
  <div id="absents"></div>
 </section>
+<details id="regles">
+<summary>📖 Règles du jeu (d'après le UNO)</summary>
+<h3>But</h3>
+<p>De 2 à 10 joueurs. Videz votre main le premier. La partie se gagne à 500 points.</p>
+<h3>Le matériel</h3>
+<p>108 cartes. Pour chacune des 4 couleurs : un 0, deux fois les chiffres 1 à 9, deux ⊘, deux ⇄ et deux +2. Plus 4 jokers ★ et 4 jokers +4.</p>
+<h3>Le tour de jeu</h3>
+<p>Chacun reçoit 7 cartes. À votre tour, posez une carte de la même couleur ou du même symbole que celle du tapis, ou un joker.</p>
+<p>Sinon (ou si vous préférez), piochez une carte. Si elle convient, vous pouvez la jouer tout de suite ou la garder. Sinon, le tour passe.</p>
+<h3>Les cartes spéciales</h3>
+<ul>
+<li><b>⊘ Passe</b> : le joueur suivant saute son tour.</li>
+<li><b>⇄ Inversion</b> : le sens du jeu change. À deux, vous rejouez.</li>
+<li><b>+2</b> : le suivant pioche 2 cartes et saute son tour.</li>
+<li><b>★ Joker</b> : vous choisissez la couleur.</li>
+<li><b>+4</b> : vous choisissez la couleur, le suivant pioche 4 cartes et saute son tour.</li>
+</ul>
+<p>Les +2 et +4 ne se cumulent pas.</p>
+<h3>« Dernière carte ! »</h3>
+<p>Quand vous posez votre avant-dernière carte, touchez d'abord ce bouton (c'est le « UNO ! » du jeu). En cas d'oubli, vous piochez 2 cartes.</p>
+<h3>Fin de manche et points</h3>
+<p>Le premier sans carte marque les points restés chez les autres : chiffres à leur valeur, ⊘ ⇄ +2 pour 20, jokers pour 50. Si la dernière carte posée est un +2 ou un +4, le suivant pioche quand même avant le décompte.</p>
+<h3>Différences avec la règle officielle</h3>
+<ul>
+<li>Le +4 se joue ici à tout moment. Au UNO, seulement si l'on n'a pas la couleur demandée, et l'on peut être contesté.</li>
+<li>L'oubli de « Dernière carte ! » est sanctionné automatiquement. Au UNO, il faut qu'un adversaire le remarque.</li>
+<li>La première carte du tapis est toujours un chiffre.</li>
+</ul>
+</details>
 <p><button id="quitter" style="width:100%" hidden>Quitter la partie</button></p>
 <script src="../sixieme/qrcode.js"></script>
 <script>
