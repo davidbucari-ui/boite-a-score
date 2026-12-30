@@ -1,18 +1,20 @@
-// Règles de « Sept sans doublon » (façon Flip 7, édition vengeance). Toutes les cartes sont visibles.
+// Règles de « Sept sans doublon » (façon Flip 7 : classique, ou option « Soif de vengeance »). Toutes les cartes sont visibles.
 const Moteur=(()=>{
 const ACTIONS=['A1','F4','SW','ST','DI'],MODS=['h','m2','m4','m6','m8','m10'];
+const ACTIONS_C=['FR','F3','SC'],MODS_C=['p2','p4','p6','p8','p10','x2'];
 const estNum=c=>c[0]==='n'||c==='u7'||c==='l13';
 const val=c=>c==='u7'?7:c==='l13'?13:+c.slice(1);
 const nom=c=>estNum(c)?(c==='u7'?'7 malchanceux':c==='l13'?'13 chanceux':String(val(c)))
- :{A1:'Encore une !',F4:'Quatre d\'affilée',SW:'Échange',ST:'Chipe',DI:'Jette',h:'÷2'}[c]||'−'+c.slice(1);
-function jeuNeuf(){const d=['n0','n1'];
+ :{A1:'Encore une !',F4:'Quatre d\'affilée',SW:'Échange',ST:'Chipe',DI:'Jette',h:'÷2',FR:'Stop',F3:'Trois d\'affilée',SC:'Seconde chance',x2:'×2'}[c]||(c[0]==='p'?'+':'−')+c.slice(1);
+function jeuNeuf(classique){const d=['n0','n1'];
+ if(classique){for(let v=2;v<=12;v++)for(let i=0;i<v;i++)d.push('n'+v);ACTIONS_C.forEach(a=>d.push(a,a,a));return d.concat(MODS_C)}
  for(let v=2;v<=13;v++)for(let i=0;i<v;i++)d.push(v===7&&i===0?'u7':v===13&&i===0?'l13':'n'+v);
  ACTIONS.forEach(a=>d.push(a,a));return d.concat(MODS)}
 const melanger=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const noter=(e,t)=>{e.seq++;e.journal.push(t);if(e.journal.length>12)e.journal.shift()};
 const actif=p=>!p.bust&&!p.stay;
 const cartes=p=>p.nums.concat(p.mods);
-function nouvelle(noms,brutal){const e={phase:'jeu',manche:1,brutal:!!brutal,donneur:0,tour:0,pile:[],att:null,flip:null,seq:0,journal:[],pioche:melanger(jeuNeuf()),defausse:[],gagnant:null,
+function nouvelle(noms,brutal,classique){const e={phase:'jeu',manche:1,classique:!!classique,brutal:!classique&&!!brutal,donneur:0,tour:0,pile:[],att:null,flip:null,seq:0,journal:[],pioche:melanger(jeuNeuf(classique)),defausse:[],gagnant:null,
  J:noms.map(([n,ia])=>({nom:n,ia:!!ia,total:0,nums:[],mods:[],stay:false,bust:false,manche:0}))};
  donner(e);avancer(e);return e}
 // la pile se lit par la fin : on empile dans l'ordre inverse de l'exécution
@@ -24,13 +26,20 @@ function doublon(p){const n={};for(const c of p.nums){const v=val(c);n[v]=(n[v]|
 // après tout changement de la rangée de k : 7 malchanceux, doublon, sept cartes
 function verifier(e,k,arrivee){const p=e.J[k];if(p.bust)return;
  if(arrivee==='u7'){e.defausse.push(...p.nums.filter(c=>c!=='u7'),...p.mods);p.nums=['u7'];p.mods=[];noter(e,p.nom+' tombe sur le 7 malchanceux et perd tout le reste.');return}
- if(doublon(p))return sauter(e,k);
+ if(doublon(p)){
+  if(e.classique&&p.mods.includes('SC')){p.mods.splice(p.mods.indexOf('SC'),1);p.nums.splice(p.nums.lastIndexOf(arrivee),1);e.defausse.push('SC',arrivee);noter(e,p.nom+' utilise sa seconde chance.');return}
+  return sauter(e,k)}
  if(p.nums.length>=7&&e.flip===null){e.flip=k;noter(e,p.nom+' a sept cartes !')}}
 function recevoir(e,k,c){const p=e.J[k];
- if(!estNum(c)){e.pile.push({t:'jouer',c,k});return}
+ if(!estNum(c)){
+  // en classique, on garde pour soi ses bonus et sa première seconde chance
+  if(e.classique&&(MODS_C.includes(c)||(c==='SC'&&!p.mods.includes('SC')))){p.mods.push(c);noter(e,p.nom+' reçoit : '+nom(c));return}
+  e.pile.push({t:'jouer',c,k});return}
  p.nums.push(c);noter(e,p.nom+' reçoit : '+nom(c));verifier(e,k,c)}
 // qui peut être visé par la carte c jouée par k
-function cibles(e,c){const v=e.J.map((p,i)=>i).filter(i=>!e.J[i].bust||(e.brutal&&MODS.includes(c)));
+function cibles(e,c){
+ if(e.classique){const l=e.J.map((p,i)=>i).filter(i=>actif(e.J[i]));return c==='SC'?l.filter(i=>!e.J[i].mods.includes('SC')):l}
+ const v=e.J.map((p,i)=>i).filter(i=>!e.J[i].bust||(e.brutal&&MODS.includes(c)));
  if(c==='DI')return v.filter(i=>cartes(e.J[i]).length);return v}
 function possible(e,c,k){
  if(c==='ST')return e.J.some((p,i)=>i!==k&&!p.bust&&cartes(p).length);
@@ -52,7 +61,7 @@ function avancer(e){
   else if(a.t==='quatre'){
    if(p.bust){e.defausse.push(...a.file);continue}
    if(a.reste){const c=tirer(e),b={...a,reste:a.reste-1};
-    if(estNum(c)){e.pile.push(b);recevoir(e,a.k,c);if(p.bust){e.pile.pop();e.defausse.push(...b.file)}}
+    if(estNum(c)||(e.classique&&c!=='FR'&&c!=='F3')){e.pile.push(b);recevoir(e,a.k,c);if(p.bust){e.pile.pop();e.defausse.push(...b.file)}}
     else{b.file=a.file.concat(c);e.pile.push(b);noter(e,p.nom+' retourne : '+nom(c))}}
    else for(let i=a.file.length-1;i>=0;i--)e.pile.push({t:'jouer',c:a.file[i],k:a.k})}
   else if(a.t==='jouer'){
@@ -70,7 +79,7 @@ function agir(e,x){const a=e.att;if(!a||e.phase!=='jeu'||!x||!paire(x.de)||!pair
  const mettre=(i,c)=>{(estNum(c)?e.J[i].nums:e.J[i].mods).push(c)};
  if(a.t==='tour'){
   if(x.a==='pioche'){e.att=null;e.pile.push({t:'prend',k})}
-  else if(x.a==='reste'&&!p.nums.includes('n0')){e.att=null;p.stay=true;noter(e,p.nom+' reste.')}
+  else if(x.a==='reste'&&(e.classique?cartes(p).length:!p.nums.includes('n0'))){e.att=null;p.stay=true;noter(e,p.nom+' reste.')}
   else return false}
  else if(a.t==='bonus'){
   if(!e.J[x.cible])return false;
@@ -87,14 +96,17 @@ function agir(e,x){const a=e.att;if(!a||e.phase!=='jeu'||!x||!paire(x.de)||!pair
  else{
   if(!cibles(e,a.t).includes(x.cible))return false;const q=e.J[x.cible];e.att=null;
   noter(e,p.nom+' : '+nom(a.t)+' → '+q.nom);
-  if(MODS.includes(a.t))q.mods.push(a.t);
+  if(MODS.includes(a.t)||a.t==='SC')q.mods.push(a.t);
   else{e.defausse.push(a.t);
-   if(a.t==='A1')e.pile.push({t:'reste',k:x.cible},{t:'prend',k:x.cible});
+   if(a.t==='FR')q.stay=true;
+   else if(a.t==='F3')e.pile.push({t:'quatre',k:x.cible,reste:3,file:[]});
+   else if(a.t==='A1')e.pile.push({t:'reste',k:x.cible},{t:'prend',k:x.cible});
    else if(a.t==='F4')e.pile.push({t:'quatre',k:x.cible,reste:4,file:[]});
    else e.att={t:'jeter',qui:x.cible}}}
  avancer(e);return true}
 function points(e,i){const p=e.J[i];let s=0;
- if(!p.bust){s=p.nums.reduce((t,c)=>t+val(c),0);if(p.nums.includes('n0')&&e.flip!==i)s=0}
+ if(!p.bust){s=p.nums.reduce((t,c)=>t+val(c),0);if(!e.classique&&p.nums.includes('n0')&&e.flip!==i)s=0}
+ if(e.classique){if(p.bust)return 0;if(p.mods.includes('x2'))s*=2;return p.mods.reduce((t,m)=>m[0]==='p'?t+ +m.slice(1):t,s)}
  if(p.bust&&!e.brutal)return 0;
  if(p.mods.includes('h'))s=Math.floor(s/2);
  p.mods.forEach(m=>{if(m!=='h')s-=+m.slice(1)});
@@ -121,7 +133,12 @@ function ordi(e){const a=e.att,k=a.qui,p=e.J[k];
  const autres=e.J.map((q,i)=>i).filter(i=>i!==k),mene=l=>l.slice().sort((x,y)=>e.J[y].total-e.J[x].total)[0];
  const toutes=i=>cartes(e.J[i]).map(c=>[i,c]),gene=(i,c)=>estNum(c)&&doublon({nums:e.J[i].nums.concat(c)});
  const poids=c=>estNum(c)?(c==='n0'?-20:c==='u7'?-10:val(c)):c==='h'?-15:-+c.slice(1);
- if(a.t==='tour'){const s=points(e,k);return {a:p.nums.includes('n0')||p.nums.length<3||(s<26&&p.nums.length<5)?'pioche':'reste'}}
+ if(a.t==='tour'){const s=points(e,k),sur=p.mods.includes('SC');return {a:(!e.classique&&p.nums.includes('n0'))||p.nums.length<3||(s<(sur?40:26)&&p.nums.length<(sur?6:5))?'pioche':'reste'}}
+ if(e.classique){const l=cibles(e,a.t),adv=l.filter(i=>i!==k);
+  if(!adv.length)return {cible:l[0]};
+  if(a.t==='SC')return {cible:adv.slice().sort((x,y)=>e.J[x].total-e.J[y].total)[0]};
+  if(a.t==='F3')return {cible:adv.slice().sort((x,y)=>e.J[y].nums.length-e.J[x].nums.length)[0]};
+  return {cible:mene(adv)}}
  if(a.t==='bonus'){const t=mene(autres);return {cible:e.J[t].total+e.J[t].manche>e.J[k].total+25?t:k}}
  if(a.t==='jeter')return {carte:cartes(p).slice().sort((x,y)=>poids(x)-poids(y))[0]};
  if(a.t==='ST'){const l=autres.filter(i=>!e.J[i].bust).flatMap(toutes);const bon=l.filter(([,c])=>!gene(k,c)).sort((x,y)=>poids(y[1])-poids(x[1]));return {de:bon[0]||l[0]}}
@@ -134,7 +151,7 @@ function ordi(e){const a=e.att,k=a.qui,p=e.J[k];
  const c=cibles(e,a.t),adv=c.filter(i=>i!==k),actifs=adv.filter(i=>actif(e.J[i]));
  return {cible:adv.length?mene(actifs.length?actifs:adv):k}}
 const total=e=>e.pioche.length+e.defausse.length+e.J.reduce((t,p)=>t+p.nums.length+p.mods.length,0)
- +e.pile.reduce((t,a)=>t+(a.t==='jouer'?1:a.t==='quatre'?a.file.length:0),0)+(e.att&&[...ACTIONS,...MODS].includes(e.att.t)?1:0);
+ +e.pile.reduce((t,a)=>t+(a.t==='jouer'?1:a.t==='quatre'?a.file.length:0),0)+(e.att&&[...ACTIONS,...MODS,...ACTIONS_C].includes(e.att.t)?1:0);
 return {nouvelle,agir,suite,ordi,points,cibles,cartes,val,nom,estNum,total,MODS};
 })();
 export default Moteur;

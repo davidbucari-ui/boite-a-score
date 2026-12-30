@@ -45,13 +45,15 @@ button.carte:disabled{opacity:1}
 <p class="info" id="err" role="alert"></p>
 <section id="accueil">
  <input class="nom" id="nom" maxlength="14" placeholder="Votre prénom" aria-label="Votre prénom">
- <label>Mode sans pitié<input type="checkbox" id="brutal"></label>
+ <label>Option « Soif de vengeance »<input type="checkbox" id="venge"></label>
+ <label id="ligne-brutal" hidden>Mode sans pitié<input type="checkbox" id="brutal"></label>
  <button class="main" id="creer">Créer une partie</button>
  <h2>Rejoindre la famille</h2>
  <input class="nom" id="code" maxlength="5" placeholder="Code à 5 caractères" aria-label="Code du salon" autocapitalize="characters" autocomplete="off">
  <button class="main" id="rejoindre">Rejoindre</button>
 </section>
 <section id="salon" hidden>
+ <p class="info" id="edition"></p>
  <p class="info">Code de la partie :</p>
  <p id="lecode" style="font-size:2.6rem;font-weight:800;letter-spacing:.2em;text-align:center;margin:4px 0"></p>
  <button class="main" id="inviter">📨 Inviter</button>
@@ -69,7 +71,26 @@ button.carte:disabled{opacity:1}
  <ul id="journal" aria-label="Derniers coups"></ul>
 </section>
 <details id="regles">
-<summary>📖 Règles du jeu (d'après Flip 7, édition vengeance)</summary>
+<summary>📖 Règles du jeu (d'après Flip 7)</summary>
+<div id="r-classique">
+<h3>But</h3>
+<p>Atteindre 200 points. De 2 à 10 joueurs (la règle officielle en prévoit au moins 3).</p>
+<h3>Le tour</h3>
+<p>Chacun reçoit une carte. À votre tour : <b>piocher</b> une carte, ou <b>rester</b> pour garder vos points. Si vous recevez deux fois le même chiffre, vous <b>sautez</b> : 0 pour la manche.</p>
+<p>Avec 7 chiffres différents, la manche s'arrête aussitôt et vous gagnez 15 points de plus.</p>
+<h3>Le paquet</h3>
+<p>94 cartes : un 0, un 1, deux 2, trois 3… jusqu'à douze 12, puis 9 cartes d'action et 6 bonus.</p>
+<h3>Les actions</h3>
+<ul>
+<li><b>Stop</b> : un joueur encore en jeu (vous compris) garde ses points et s'arrête.</li>
+<li><b>Trois d'affilée</b> : un joueur encore en jeu retourne trois cartes.</li>
+<li><b>Seconde chance</b> : vous la gardez ; elle annule un doublon. Une seule à la fois : la suivante se donne à un autre joueur.</li>
+</ul>
+<h3>Les bonus</h3>
+<p>+2, +4, +6, +8, +10 et ×2 restent à celui qui les tire. Le ×2 double la somme des chiffres, avant d'ajouter les autres bonus.</p>
+</div>
+<div id="r-venge" hidden>
+<p><b>Option « Soif de vengeance »</b></p>
 <h3>But</h3>
 <p>Atteindre 200 points. De 2 à 10 joueurs (la règle officielle en prévoit au moins 3).</p>
 <h3>Le tour</h3>
@@ -96,6 +117,7 @@ button.carte:disabled{opacity:1}
 <p>Celui qui tire ÷2, −2, −4, −6, −8 ou −10 le donne à qui il veut. ÷2 s'applique d'abord. Le score d'une manche ne descend pas sous 0.</p>
 <h3>Mode sans pitié</h3>
 <p>Les scores peuvent devenir négatifs, les malus visent aussi les joueurs sautés, et les 15 points des 7 cartes peuvent être retirés à un adversaire au lieu d'être gagnés.</p>
+</div>
 </details>
 <p><button id="quitter" style="width:100%" hidden>Quitter la partie</button></p>
 <script src="../sixieme/qrcode.js"></script>
@@ -111,12 +133,12 @@ if(invite){$('code').value=invite.toUpperCase().slice(0,5);if(moi&&moi.code!==$(
 const garder=()=>{try{moi?localStorage.setItem(K,JSON.stringify(moi)):localStorage.removeItem(K)}catch(e){}};
 const erreur=t=>$('err').textContent=t||'';
 const TEINTES=['#5b6472','#7a8a99','#d9772b','#c2455a','#8a4fc4','#3f63d1','#1289a7','#c99400','#d3521f','#c43b8c','#6c5ce7','#0f8a5f','#8a6d3b','#d63a3a'];
-const NOMS={A1:['+1','Encore une !'],F4:['×4','Quatre d’affilée'],SW:['⇄','Échange'],ST:['✋','Chipe'],DI:['🗑','Jette'],h:['÷2','Divise par 2']};
+const NOMS={A1:['+1','Encore une !'],F4:['×4','Quatre d’affilée'],SW:['⇄','Échange'],ST:['✋','Chipe'],DI:['🗑','Jette'],h:['÷2','Divise par 2'],FR:['⏸','Stop'],F3:['×3','Trois d’affilée'],SC:['♥','Seconde chance'],x2:['×2','Double']};
 const chiffre=c=>c==='u7'?7:c==='l13'?13:+c.slice(1);
 const estNum=c=>c[0]==='n'||c==='u7'||c==='l13';
-const nom=c=>estNum(c)?(c==='u7'?'7 malchanceux':c==='l13'?'13 chanceux':''+chiffre(c)):NOMS[c]?NOMS[c][1]:'−'+c.slice(1);
-function carte(c,tag='span'){const e=el(tag,'carte'+(estNum(c)?'':' mod'),estNum(c)?chiffre(c):'−'+c.slice(1));
- if(c==='h')e.textContent='÷2';
+const nom=c=>estNum(c)?(c==='u7'?'7 malchanceux':c==='l13'?'13 chanceux':''+chiffre(c)):NOMS[c]?NOMS[c][1]:(c[0]==='p'?'+':'−')+c.slice(1);
+function carte(c,tag='span'){const e=el(tag,'carte'+(estNum(c)?'':' mod'),estNum(c)?chiffre(c):NOMS[c]?NOMS[c][0]:(c[0]==='p'?'+':'−')+c.slice(1));
+ if(c==='SC')e.append(el('small',null,'2e chance'));
  if(estNum(c))e.style.setProperty('--k',TEINTES[chiffre(c)]);
  if(c==='u7')e.append(el('small',null,'☠ malheur'));if(c==='l13')e.append(el('small',null,'🍀 chance'));if(c==='n0')e.append(el('small',null,'zéro'));
  e.setAttribute('aria-label',nom(c));e.dataset.id=c;return e}
@@ -135,7 +157,9 @@ async function rafraichir(){if(!moi||occupe||enCours)return;enCours=true;
  try{recevoir(await appel('etat'));if($('err').textContent.startsWith('Connexion'))erreur('')}
  catch(e){if(e.statut===400){quitterSalon();erreur(e.message)}else erreur(e.message)}
  enCours=false}
-$('creer').onclick=()=>{moi=null;vu=null;action('creer',{nom:$('nom').value,brutal:$('brutal').checked})};
+$('creer').onclick=()=>{moi=null;vu=null;action('creer',{nom:$('nom').value,venge:$('venge').checked,brutal:$('brutal').checked})};
+const regles=v=>{$('r-venge').hidden=!v;$('r-classique').hidden=v};
+$('venge').onchange=()=>{$('ligne-brutal').hidden=!$('venge').checked;regles($('venge').checked)};
 $('rejoindre').onclick=()=>{moi={code:$('code').value.trim().toUpperCase()};vu=null;occupe=true;erreur('');
  appel('rejoindre',{nom:$('nom').value}).then(d=>{occupe=false;recevoir(d)}).catch(e=>{occupe=false;moi=null;erreur(e.message)})};
 $('lancer').onclick=()=>action('demarrer');
@@ -148,17 +172,18 @@ $('inviter').onclick=async()=>{const texte='Une partie de « Sept sans doublon �
  try{if(navigator.share){await navigator.share({title:'Sept sans doublon',text:texte,url:lien()});return}}catch(e){if(e.name==='AbortError')return}
  try{await navigator.clipboard.writeText(texte+lien());$('copie').textContent='Invitation copiée : collez-la dans un message.'}catch(e){$('copie').textContent=lien()}};
 const jouer=x=>{sel=[];action('jouer',{seq:vu.partie.seq,x})};
-const CONSIGNE={A1:'« Encore une ! » : qui reçoit une carte puis s’arrête ?',F4:'« Quatre d’affilée » : qui retourne quatre cartes ?',DI:'« Jette » : qui doit défausser une carte ?',ST:'« Chipe » : touchez la carte à prendre chez un autre.',SW:'« Échange » : touchez deux cartes chez deux joueurs différents.',jeter:'Touchez celle de vos cartes à défausser.',bonus:'Sept cartes ! À qui vont les 15 points ?'};
+const CONSIGNE={A1:'« Encore une ! » : qui reçoit une carte puis s’arrête ?',F4:'« Quatre d’affilée » : qui retourne quatre cartes ?',DI:'« Jette » : qui doit défausser une carte ?',ST:'« Chipe » : touchez la carte à prendre chez un autre.',SW:'« Échange » : touchez deux cartes chez deux joueurs différents.',jeter:'Touchez celle de vos cartes à défausser.',FR:'« Stop » : qui doit s’arrêter ?',F3:'« Trois d’affilée » : qui retourne trois cartes ?',SC:'Vous avez déjà une seconde chance : à qui donner celle-ci ?',bonus:'Sept cartes ! À qui vont les 15 points ?'};
 function rendre(){
  const d=vu,e=d.partie,tard=d.attente>20000;
  const sig=JSON.stringify([d.version,d.inscrits.length,tard,sel]);if(sig===signature)return;signature=sig;
- if(!e){montrer('salon');$('lecode').textContent=d.code;dessinerQr();
+ regles(!d.classique);
+ if(!e){montrer('salon');$('edition').textContent=d.classique?'Version classique':'Option « Soif de vengeance »'+(d.brutal?' · sans pitié':'');$('lecode').textContent=d.code;dessinerQr();
   $('presents').replaceChildren(...d.inscrits.map((j,i)=>el('li',null,j.nom+(i===d.moi?' (vous)':'')+(j.ia?' 🤖':''))));
   $('hote').hidden=!d.hote;$('attente').hidden=d.hote;$('lancer').disabled=d.inscrits.length<2;return}
  montrer('table');
  if(e.seq!==seq){seq=e.seq;sel=[]}
  const a=e.att,aMoi=!!a&&a.qui===d.moi,type=a&&a.t;
- $('infos').textContent='Code '+d.code+' · manche '+e.manche+' · pioche : '+e.pioche+(d.brutal?' · sans pitié':'');
+ $('infos').textContent='Code '+d.code+' · manche '+e.manche+' · pioche : '+e.pioche+(d.classique?' · classique':' · vengeance')+(d.brutal?' · sans pitié':'');
  const choisir=(i,c,n)=>{
   if(type==='jeter')return jouer({carte:c});
   if(type==='ST')return jouer({de:[i,c]});
@@ -184,12 +209,12 @@ function rendre(){
  else if(a&&!aMoi){msg='Au tour de '+e.J[a.qui].nom+(a.t==='tour'?'…':' (choisit une cible)…');
   if(d.hote&&tard&&!e.J[a.qui].ia)bouton('🤖 Faire jouer l’ordinateur à sa place',()=>action('relais'))}
  else if(a){
-  if(type==='tour'){const zero=e.J[d.moi].nums.includes('n0');msg=zero?'À vous ! Avec le zéro, il faut piocher.':'À vous ! Piocher ou rester ?';
-   bouton('🂠 Piocher',()=>jouer({a:'pioche'}),true);bouton('✋ Rester',()=>jouer({a:'reste'})).disabled=zero}
+  if(type==='tour'){const zero=!d.classique&&e.J[d.moi].nums.includes('n0');msg=zero?'À vous ! Avec le zéro, il faut piocher.':'À vous ! Piocher ou rester ?';
+   bouton('🂠 Piocher',()=>jouer({a:'pioche'}),true);bouton('✋ Rester',()=>jouer({a:'reste'})).disabled=d.classique?!(e.J[d.moi].nums.length+e.J[d.moi].mods.length):zero}
   else if(type==='bonus'){msg=CONSIGNE.bonus;bouton('+15 pour moi',()=>jouer({cible:d.moi}),true);e.J.forEach((p,i)=>{if(i!==d.moi)bouton('−15 à '+p.nom,()=>jouer({cible:i}))})}
-  else if(['A1','F4','DI'].includes(type)||!CONSIGNE[type]){
+  else if(['A1','F4','DI','FR','F3','SC'].includes(type)||!CONSIGNE[type]){
    const malus=!CONSIGNE[type];msg=CONSIGNE[type]||'Malus « '+(type==='h'?'÷2':'−'+type.slice(1))+' » : à qui le donner ?';
-   e.J.forEach((p,i)=>{if((p.bust&&!(malus&&d.brutal))||(type==='DI'&&!p.nums.length&&!p.mods.length))return;bouton(i===d.moi?'Moi':p.nom,()=>jouer({cible:i}),i!==d.moi)})}
+   e.J.forEach((p,i)=>{if((p.bust&&!(malus&&d.brutal))||(d.classique&&(p.stay||(type==='SC'&&(i===d.moi||p.mods.includes('SC')))))||(type==='DI'&&!p.nums.length&&!p.mods.length))return;bouton(i===d.moi?'Moi':p.nom,()=>jouer({cible:i}),i!==d.moi)})}
   else{msg=CONSIGNE[type];if(type==='SW')bouton('⇄ Échanger ces deux cartes',()=>{const [x,y]=sel;jouer({de:[x.i,x.c],vers:[y.i,y.c]})},true).disabled=sel.length!==2}}
  $('msg').textContent=msg;$('boutons').replaceChildren(...b);
  $('journal').replaceChildren(...e.journal.slice(-5).reverse().map(t=>el('li',null,t)))}

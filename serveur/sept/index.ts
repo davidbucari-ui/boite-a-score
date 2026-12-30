@@ -8,14 +8,14 @@ async function rpc(f:string,args:unknown){const r=await fetch(URL_+'/rest/v1/rpc
 const nomPropre=(n:unknown)=>{const s=String(n??'').trim().slice(0,14);if(!s)throw new Refus('Choisissez un prénom.');return s};
 const code5=()=>[...crypto.getRandomValues(new Uint8Array(5))].map(b=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[b%31]).join('');
 function vue(code:string,d:any,moi:number,version:number){const e=d.e;
- return {code,version,moi,hote:moi===0,brutal:d.brutal,attente:e?Date.now()-d.t:0,
+ return {code,version,moi,hote:moi===0,brutal:d.brutal,classique:!!d.classique,attente:e?Date.now()-d.t:0,
   inscrits:d.joueurs.map((j:any)=>({nom:j.nom,ia:j.ia})),
   partie:e&&{phase:e.phase,manche:e.manche,att:e.att,gagnant:e.gagnant,seq:e.seq,journal:e.journal,pioche:e.pioche.length,flip:e.flip,
    J:e.J.map((p:any,i:number)=>({nom:p.nom,ia:p.ia,total:p.total,nums:p.nums,mods:p.mods,stay:p.stay,bust:p.bust,manche:e.phase==='jeu'?M.points(e,i):p.manche}))}}}
 async function traiter(b:any){
  const jeton=typeof b.jeton==='string'?b.jeton:'';
  if(b.op==='creer'){const nouveau=crypto.randomUUID(),code=code5();
-  const d={brutal:!!b.brutal,joueurs:[{nom:nomPropre(b.nom),jeton:nouveau,ia:false}],e:null,t:Date.now()};
+  const d={classique:!b.venge,brutal:!!b.venge&&!!b.brutal,joueurs:[{nom:nomPropre(b.nom),jeton:nouveau,ia:false}],e:null,t:Date.now()};
   if(!await rpc('sept_creer',{p_code:code,p_doc:d}))throw new Refus('Trop de salons ouverts, réessayez plus tard.');
   return {jeton:nouveau,...vue(code,d,0,1)}}
  const code=String(b.code??'').toUpperCase().slice(0,5);
@@ -33,7 +33,7 @@ async function traiter(b:any){
    if(!n)throw new Refus('Pas plus de robots.');d.joueurs.push({nom:n,jeton:null,ia:true});change=true}
   else if(b.op==='demarrer'){host();if(d.joueurs.length<2)throw new Refus('Il faut au moins 2 joueurs.');
    if(d.e&&d.e.phase!=='fini')throw new Refus('La partie est en cours.');
-   d.e=M.nouvelle(d.joueurs.map((j:any)=>[j.nom,j.ia]),d.brutal);change=true}
+   d.e=M.nouvelle(d.joueurs.map((j:any)=>[j.nom,j.ia]),d.brutal,d.classique);change=true}
   else if(b.op==='jouer'){const e=d.e;if(!e||!e.att||e.att.qui!==moi||b.seq!==e.seq||!M.agir(e,b.x))throw new Refus('Ce coup n’est pas possible.');change=true}
   else if(b.op==='suite'){if(d.e&&d.e.phase==='fin_manche'&&b.manche===d.e.manche)change=M.suite(d.e)}
   else if(b.op==='relais'){host();const e=d.e,k=e?.att?.qui;
