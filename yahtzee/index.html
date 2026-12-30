@@ -1,0 +1,2459 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#071B52">
+<title>Bloc de score — Yahtzee &amp; variantes</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Yatzee">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Lilita+One&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --encre:#131A2E;
+  --papier:#E9E7DE;
+  --papier-clair:#F5F3EC;
+  --feutre:#1F6F5C;
+  --feutre-fonce:#164e41;
+  --moutarde:#E8B33C;
+  --biffe:#C2452D;
+  --trait:rgba(19,26,46,.14);
+  --display:'Fredoka','Nunito',ui-rounded,'Arial Rounded MT Bold',system-ui,sans-serif;
+  --corps:'Nunito',ui-rounded,'Arial Rounded MT Bold',system-ui,sans-serif;
+  --chiffres:'Fredoka','Nunito',ui-rounded,'Arial Rounded MT Bold',system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--papier);
+  color:var(--encre);
+  font-family:var(--corps);
+  font-size:16px;line-height:1.45;
+  min-height:100vh;min-height:100dvh;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+button{font-family:inherit;font-size:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--moutarde);outline-offset:2px}
+.cache{display:none!important}
+
+/* ---------- en-tête ---------- */
+header.appbar{
+  background:var(--feutre);color:var(--papier-clair);
+  padding:calc(14px + env(safe-area-inset-top)) 18px 14px;
+  display:flex;align-items:center;gap:12px;
+  position:sticky;top:0;z-index:30;
+}
+.appbar h1{
+  font-family:var(--display);font-weight:800;
+  font-size:19px;letter-spacing:-.02em;margin:0;flex:1;
+}
+.appbar .sous{display:block;font-family:var(--corps);font-weight:400;font-size:12px;opacity:.75;letter-spacing:0}
+.btn-bar{
+  border:1px solid rgba(245,243,236,.35);border-radius:999px;
+  padding:7px 14px;font-size:13px;font-weight:600;white-space:nowrap;
+}
+.btn-bar:hover{background:rgba(245,243,236,.12)}
+
+/* ---------- mode partie : bandeaux compacts pour voir toute la feuille ---------- */
+body.en-partie header.appbar{padding-top:calc(7px + env(safe-area-inset-top));padding-bottom:7px;gap:8px}
+body.en-partie .appbar .sous{display:none}
+body.en-partie .appbar h1{font-size:16px}
+body.en-partie .btn-bar{padding:5px 11px;font-size:12.5px}
+body.en-partie #ecran-partie .principal{padding-top:6px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+body.en-partie #ecran-partie .btn{padding:10px 14px;font-size:15px}
+.appbar h1{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cat{white-space:nowrap;overflow:hidden}
+.cat .pips{transform:scale(var(--ps,1));transform-origin:center}
+@media (max-width:560px){
+  .cat{padding:0 6px;gap:6px}
+  .cat .val{display:none}
+  table.feuille .tete-joueur{min-width:48px;padding-left:2px;padding-right:2px}
+  table.feuille .tete-joueur .nom{max-width:64px}
+  tr.entete-bloc td{letter-spacing:.06em;white-space:nowrap;padding-left:7px}
+  main{padding-left:8px;padding-right:8px}
+}
+
+/* ---------- pips (signature) ---------- */
+.pips{
+  display:grid;grid-template-columns:repeat(3,4px);grid-template-rows:repeat(3,4px);
+  gap:2px;width:16px;flex:0 0 16px;
+}
+.pips i{border-radius:50%;background:var(--encre);opacity:.85}
+.pips i.vide{background:none}
+
+/* ---------- écrans ---------- */
+main{max-width:1100px;margin:0 auto;padding:20px 16px 120px}
+body.en-partie main{padding-top:10px;padding-bottom:0}
+body.en-partie #note-partie{margin:6px 0 0;font-size:14px;line-height:1.3}
+.ecran{display:none}
+.ecran.actif{display:block}
+
+.titre-section{
+  font-family:var(--display);font-weight:800;font-size:28px;
+  letter-spacing:-.03em;margin:4px 0 6px;
+}
+.chapo{margin:0 0 22px;max-width:52ch;opacity:.7;font-size:15px}
+
+.carte{
+  background:var(--papier-clair);border:1px solid var(--trait);
+  border-radius:14px;padding:16px;margin-bottom:14px;
+}
+.etiquette{
+  font-family:var(--chiffres);font-size:11px;text-transform:uppercase;
+  letter-spacing:.14em;opacity:.55;margin-bottom:10px;
+}
+
+/* variantes */
+.variante{
+  display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;
+  padding:14px;border:1.5px solid var(--trait);border-radius:12px;
+  background:var(--papier-clair);margin-bottom:10px;transition:.15s;
+}
+.variante:hover{border-color:var(--feutre)}
+.variante[aria-pressed="true"]{border-color:var(--feutre);background:#fff;box-shadow:inset 0 0 0 1px var(--feutre)}
+.variante .de{
+  width:38px;height:38px;flex:0 0 38px;border-radius:9px;background:var(--encre);
+  display:grid;place-items:center;
+}
+.variante .de .pips i{background:var(--papier-clair)}
+.variante b{display:block;font-family:var(--display);font-weight:600;font-size:16px}
+.variante span{font-size:13px;opacity:.65;display:block}
+
+/* joueurs */
+.ligne-joueur{display:flex;gap:8px;margin-bottom:8px;align-items:center}
+.ligne-joueur .rang{
+  font-family:var(--chiffres);font-size:12px;opacity:.45;width:20px;text-align:right;
+}
+input[type=text]{
+  flex:1;font-family:var(--corps);font-size:16px;padding:11px 13px;
+  border:1.5px solid var(--trait);border-radius:10px;background:#fff;color:var(--encre);
+}
+input[type=text]:focus{border-color:var(--feutre);outline:none}
+.retirer{
+  width:38px;height:38px;border-radius:9px;color:var(--biffe);font-size:20px;
+  display:grid;place-items:center;
+}
+.retirer:hover{background:rgba(194,69,45,.1)}
+
+.lien{
+  font-size:14px;font-weight:600;color:var(--feutre);
+  border-bottom:1.5px solid currentColor;padding-bottom:1px;
+}
+
+/* options */
+.option{display:flex;align-items:center;gap:12px;padding:8px 0;font-size:14px}
+.option input{width:20px;height:20px;accent-color:var(--feutre)}
+.option small{display:block;opacity:.6;font-size:12.5px}
+
+/* boutons principaux */
+.principal{
+  position:fixed;left:0;right:0;bottom:0;z-index:25;
+  padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+  background:linear-gradient(to top,var(--papier) 68%,rgba(233,231,222,0));
+}
+.principal .inner{max-width:1100px;margin:0 auto;display:flex;gap:10px}
+.btn{
+  flex:1;background:var(--encre);color:var(--papier-clair);
+  padding:15px;border-radius:12px;font-weight:600;font-size:16px;text-align:center;
+  font-family:var(--display);letter-spacing:-.01em;
+}
+.btn:hover{background:#1e2843}
+.btn.vert{background:var(--feutre)}
+.btn.vert:hover{background:var(--feutre-fonce)}
+.btn.fantome{background:none;color:var(--encre);border:1.5px solid var(--trait);flex:0 0 auto;padding:15px 18px}
+
+/* ---------- feuille de score ---------- */
+.feuille-enveloppe{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--trait);border-radius:14px;background:var(--papier-clair)}
+table.feuille{border-collapse:collapse;width:100%;min-width:min-content}
+table.feuille th,table.feuille td{border-bottom:1px solid var(--trait);padding:0}
+.col-cat{
+  position:sticky;left:0;z-index:5;background:var(--papier-clair);
+  min-width:var(--wcat,170px);max-width:var(--wcat,170px);
+  border-right:1px solid var(--trait);
+}
+thead .col-cat{z-index:12}
+thead th{
+  position:sticky;top:0;background:var(--papier-clair);z-index:10;
+  border-bottom:1.5px solid var(--encre);
+}
+.tete-joueur{padding:var(--pad,10px) 6px;min-width:64px;text-align:center}
+.tete-joueur .nom{
+  font-family:var(--display);font-weight:800;font-size:var(--f1,17px);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px;margin:0 auto;
+}
+.tete-joueur .cumul{font-family:var(--chiffres);font-size:var(--f2,19px);font-weight:500;line-height:1.1}
+.tete-joueur.leader .nom::after{content:" ★";color:var(--moutarde)}
+.tete-joueur.leader{background:#fff;box-shadow:inset 0 -3px 0 var(--moutarde)}
+
+.cat{display:flex;align-items:center;gap:9px;padding:0 11px;height:var(--h,50px);font-size:var(--f1,16px);font-weight:600}
+.cat .val{font-family:var(--chiffres);font-size:12.5px;font-weight:400;opacity:.5;margin-left:auto}
+tr.entete-bloc td{
+  background:var(--encre);color:var(--papier-clair);
+  font-family:var(--chiffres);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  padding:var(--padb,7px) 11px;line-height:1.1;
+}
+tr.entete-bloc .col-cat{background:var(--encre);color:var(--papier-clair)}
+
+.case{
+  width:100%;height:var(--h,50px);font-family:var(--chiffres);font-size:var(--f2,21px);font-weight:500;
+  display:grid;place-items:center;position:relative;
+}
+.case:hover{background:rgba(31,111,92,.09)}
+.case.vide::after{content:"·";opacity:.25;font-size:20px}
+.case.zero{color:var(--biffe)}
+.case.zero::before{
+  content:"";position:absolute;left:22%;right:22%;top:50%;
+  height:2px;background:var(--biffe);transform:rotate(-14deg);border-radius:2px;
+}
+/* couleur par section et par état */
+tr.bloc-haut .col-cat{background:#F3EEE0}
+tr.bloc-bas .col-cat{background:#E7EFEB}
+tr.bloc-haut .cat{border-left:4px solid rgba(232,179,60,.55)}
+tr.bloc-bas .cat{border-left:4px solid rgba(31,111,92,.45)}
+tr.vedette .col-cat{background:#F6E7BE}
+tr.vedette .cat{border-left-color:var(--moutarde);font-weight:800}
+tr.vedette .case{background:rgba(232,179,60,.07)}
+.case.remplie{background:#fff;color:var(--feutre-fonce)}
+tr.vedette .case.remplie{background:#fff;color:#8a6410}
+.case.zero{color:var(--biffe);background:rgba(194,69,45,.05)}
+
+.case.figee{cursor:default}
+.case.figee:hover{background:#fff}
+.case.figee.zero:hover{background:rgba(217,60,60,.1)}
+.case.verrouillee{cursor:default;opacity:.3}
+.case.verrouillee:hover{background:none}
+.case.verrouillee.vide::after{content:"×";font-size:15px}
+
+/* règles */
+.regle{padding:11px 0;border-bottom:1px solid var(--trait)}
+.regle:last-child{border-bottom:0;padding-bottom:0}
+.regle:first-child{padding-top:0}
+.regle h3{font-family:var(--display);font-weight:800;font-size:16px;margin:0 0 3px;letter-spacing:-.01em}
+.regle p{margin:0;font-size:15px;opacity:.78}
+.regle-case{
+  display:flex;align-items:center;gap:9px;
+  padding:10px 0;border-bottom:1px solid var(--trait);font-size:15px;font-weight:600;
+}
+.regle-case:last-child{border-bottom:0;padding-bottom:0}
+.regle-case:first-child{padding-top:0}
+.regle-nom{display:flex;align-items:center;gap:9px;flex:1}
+.regle-val{font-family:var(--chiffres);font-size:14px;font-weight:400;opacity:.6;text-align:right}
+.regle-bonus{color:var(--feutre-fonce);border-top:1.5px solid var(--trait);margin-top:4px;padding-top:12px}
+
+tr.total td,tr.total .col-cat{background:rgba(19,26,46,.05)}
+tr.total .cat{font-weight:600}
+tr.total .lecture{font-family:var(--chiffres);font-weight:500;text-align:center;font-size:var(--f2,19px)}
+tr.grand-total td{background:var(--encre);color:var(--papier-clair)}
+tr.grand-total .col-cat{background:var(--encre);color:var(--papier-clair)}
+tr.grand-total .cat{font-family:var(--display);font-weight:800;font-size:var(--f1,18px)}
+tr.grand-total .lecture{font-size:var(--f4,24px);font-weight:500;font-family:var(--chiffres);text-align:center}
+tr.total-haut td,tr.total-haut .col-cat{background:rgba(31,111,92,.13)}
+tr.total-haut .cat{font-family:var(--display);font-weight:800;font-size:var(--f1,17px)}
+tr.total-haut .lecture{font-family:var(--chiffres);font-weight:500;text-align:center;font-size:var(--f2,21px);color:var(--feutre-fonce)}
+.bonus-atteint{color:var(--feutre);font-weight:600}
+
+/* ---------- pavé de saisie ---------- */
+.voile{
+  position:fixed;inset:0;background:rgba(19,26,46,.55);z-index:50;
+  display:flex;align-items:flex-end;justify-content:center;
+}
+.voile[hidden]{display:none}
+.pave{
+  background:var(--papier-clair);width:100%;max-width:460px;
+  border-radius:18px 18px 0 0;padding:18px 18px calc(20px + env(safe-area-inset-bottom));
+  animation:monte .22s cubic-bezier(.2,.8,.3,1);
+}
+@keyframes monte{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.pave{animation:none}}
+.pave h2{font-family:var(--display);font-weight:800;font-size:20px;margin:0;letter-spacing:-.02em}
+.pave .qui{font-size:13px;opacity:.6;margin:2px 0 4px}
+.pave .aide{font-size:12.5px;opacity:.6;margin:0 0 14px}
+.puces{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));
+  gap:8px;margin-bottom:14px;max-height:46vh;overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+}
+.puce{
+  font-family:var(--chiffres);font-size:23px;font-weight:500;padding:14px 0;
+  border:1.5px solid var(--trait);border-radius:10px;background:#fff;
+  text-align:center;
+}
+.puce.barrer{grid-column:1/-1}
+.puce:hover{border-color:var(--feutre)}
+.puce.barrer{color:var(--biffe);border-color:rgba(194,69,45,.4);flex-basis:100%}
+.saisie-libre{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+.saisie-libre input{
+  flex:1;font-family:var(--chiffres);font-size:20px;text-align:center;padding:12px;
+  border:1.5px solid var(--trait);border-radius:10px;background:#fff;color:var(--encre);
+}
+.pave-actions{display:flex;gap:10px}
+.pave-actions .btn{padding:14px}
+
+/* ---------- classement ---------- */
+.podium{list-style:none;padding:0;margin:0 0 18px}
+.podium li{
+  display:flex;align-items:center;gap:14px;padding:14px 16px;
+  border:1px solid var(--trait);border-radius:12px;margin-bottom:8px;background:var(--papier-clair);
+}
+.podium li.premier{background:var(--encre);color:var(--papier-clair);border-color:var(--encre)}
+.podium .place{font-family:var(--chiffres);font-size:13px;opacity:.55;width:22px}
+.podium li.premier .place{opacity:.7}
+.podium .j{flex:1;font-family:var(--display);font-weight:600;font-size:17px}
+.podium .pts{font-family:var(--chiffres);font-size:19px}
+.podium li.premier .pts{color:var(--moutarde)}
+
+/* parties enregistrées */
+.partie{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+  padding:13px 14px;border:1px solid var(--trait);border-radius:12px;
+  background:var(--papier-clair);margin-bottom:8px;
+}
+.partie:hover{border-color:var(--feutre)}
+.partie .infos{flex:1;min-width:0}
+.partie b{display:block;font-family:var(--display);font-weight:600;font-size:15px}
+.partie span{font-size:12.5px;opacity:.6;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{
+  font-family:var(--chiffres);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  padding:4px 8px;border-radius:999px;background:rgba(31,111,92,.14);color:var(--feutre-fonce);
+}
+.badge.finie{background:rgba(19,26,46,.1);color:var(--encre)}
+.vide-msg{text-align:center;padding:26px 10px;opacity:.55;font-size:14px}
+
+/* ---------- bascule humain / joueur virtuel ---------- */
+.bascule{
+  flex:0 0 auto;height:42px;padding:0 12px;border-radius:10px;
+  border:1.5px solid var(--trait);background:var(--papier-clair);
+  font-family:var(--chiffres);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+}
+.bascule.on{background:var(--encre);color:var(--papier-clair);border-color:var(--encre)}
+.bascule:hover{border-color:var(--feutre)}
+
+/* ---------- carnet de joueurs ---------- */
+.carnet{margin:2px 0 12px}
+.carnet .etiquette{margin-bottom:8px}
+.carnet-liste{display:flex;flex-wrap:wrap;gap:8px}
+.puce-nom{
+  display:flex;align-items:center;gap:6px;padding:7px 8px 7px 12px;
+  border:1.5px solid var(--trait);border-radius:999px;background:var(--papier-clair);
+  font-size:14px;font-weight:600;
+}
+.puce-nom:hover{border-color:var(--feutre)}
+.puce-nom[disabled]{opacity:.4}
+.puce-nom .x{
+  font-size:15px;line-height:1;opacity:.45;padding:2px 5px;border-radius:50%;
+}
+.puce-nom .x:hover{opacity:1;color:var(--biffe);background:rgba(194,69,45,.12)}
+
+/* ---------- barre du joueur en cours ---------- */
+.barre-joueurs{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.nav-j{
+  width:40px;height:40px;flex:0 0 40px;border-radius:10px;
+  border:1.5px solid var(--trait);background:var(--papier-clair);
+  display:grid;place-items:center;font-size:20px;line-height:1;
+}
+.nav-j:hover{border-color:var(--feutre)}
+.puces-joueurs{
+  display:flex;gap:8px;flex:1;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  padding:2px;scrollbar-width:none;justify-content:center;
+}
+.puces-joueurs::-webkit-scrollbar{display:none}
+.puce-j{
+  flex:0 0 auto;display:flex;align-items:center;gap:8px;
+  padding:8px 12px;border-radius:999px;border:1.5px solid var(--trait);
+  background:var(--papier-clair);white-space:nowrap;
+}
+.puce-j b{font-family:var(--display);font-weight:600;font-size:14px}
+.puce-j em{font-family:var(--chiffres);font-style:normal;font-size:17px;opacity:.6}
+.puce-j.encours{background:var(--feutre);border-color:var(--feutre);color:var(--papier-clair)}
+.puce-j.encours em{opacity:.85}
+.puce-j .tag{
+  font-family:var(--chiffres);font-style:normal;font-size:9.5px;letter-spacing:.1em;
+  padding:2px 5px;border-radius:5px;background:rgba(19,26,46,.1);
+}
+.puce-j.encours .tag{background:rgba(245,243,236,.22)}
+.puce-j.meneur b::after{content:" ★";color:var(--moutarde)}
+.puce-j.fini{opacity:.5}
+
+/* ---------- dés virtuels ---------- */
+.panneau-des{
+  background:var(--papier-clair);border:1px solid var(--trait);border-radius:14px;
+  padding:14px;margin-bottom:14px;
+}
+.des-tete{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.des-tete .etiquette{margin:0;flex:1}
+.des-tete .lien{font-size:13px}
+.des-rangee{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:12px}
+.de-jeu{
+  width:58px;height:58px;border-radius:13px;background:#fff;
+  border:2px solid var(--trait);display:grid;place-items:center;position:relative;
+  transition:border-color .12s,background .12s;
+}
+.de-jeu .pips{
+  grid-template-columns:repeat(3,9px);grid-template-rows:repeat(3,9px);
+  gap:4px;width:35px;flex-basis:35px;
+}
+.de-jeu .pips i{opacity:1}
+.de-jeu.vierge{background:repeating-linear-gradient(135deg,#fff,#fff 6px,#F2F0E8 6px,#F2F0E8 12px);border-style:dashed}
+.de-jeu.garde{border-color:var(--feutre);background:#E9F2EF}
+.de-jeu.garde::after{
+  content:"gardé";position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);
+  font-family:var(--chiffres);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;
+  background:var(--feutre);color:var(--papier-clair);padding:2px 7px;border-radius:999px;
+}
+.de-jeu.roule{animation:secousse .4s ease}
+@keyframes secousse{
+  0%{transform:rotate(0) scale(1)}
+  30%{transform:rotate(-13deg) scale(1.09)}
+  60%{transform:rotate(11deg) scale(1.04)}
+  100%{transform:rotate(0) scale(1)}
+}
+@media (prefers-reduced-motion:reduce){.de-jeu.roule{animation:none}}
+.des-actions{display:flex;gap:10px;align-items:center}
+.des-actions .btn{padding:13px;font-size:15px}
+.des-etat{
+  font-family:var(--chiffres);font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+  opacity:.6;text-align:center;margin:0 0 10px;
+}
+.des-aide{font-size:12.5px;opacity:.6;margin:10px 0 0;text-align:center}
+.btn-des{
+  width:100%;background:var(--papier-clair);border:1px solid var(--trait);
+  border-radius:12px;padding:12px;font-weight:600;font-size:14px;margin-bottom:14px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.btn-des:hover{border-color:var(--feutre)}
+
+/* proposition calculée depuis les dés */
+.case .sugg{
+  font-family:var(--chiffres);font-size:15px;font-weight:400;
+  color:var(--feutre);opacity:.62;
+}
+.case .sugg.nul{color:var(--biffe);opacity:.5}
+.puce.calcule{
+  grid-column:1/-1;background:var(--feutre);color:var(--papier-clair);
+  border-color:var(--feutre);font-size:17px;font-weight:500;padding:15px 0;
+}
+.puce.calcule small{display:block;font-family:var(--corps);font-size:11.5px;opacity:.85;font-weight:400;letter-spacing:.02em}
+.puce.calcule.rien{background:var(--biffe);border-color:var(--biffe)}
+
+tr.reste td,tr.reste .col-cat{background:rgba(232,179,60,.16)}
+tr.reste .cat{font-weight:600}
+tr.reste .lecture{font-family:var(--chiffres);font-weight:500;text-align:center;font-size:19px}
+tr.reste .lecture.ok{color:var(--feutre);font-weight:600}
+
+.note{font-size:12.5px;opacity:.6;margin-top:14px}
+.erreur{color:var(--biffe);font-size:13.5px;font-weight:600;margin:8px 0 0;min-height:18px}
+
+/* =====================================================================
+   ERGONOMIE & LISIBILITÉ
+   ===================================================================== */
+/* textes secondaires plus contrastés */
+.etiquette{opacity:.72;font-size:11.5px}
+.note{opacity:.75;font-size:15px}
+
+/* toute la ligne est une cible tactile */
+tr.cliquable{cursor:pointer}
+tr.cliquable:hover td,tr.cliquable:hover .col-cat{background-image:linear-gradient(rgba(31,111,92,.07),rgba(31,111,92,.07))}
+tr.cliquable:active td,tr.cliquable:active .col-cat{background-image:linear-gradient(rgba(31,111,92,.16),rgba(31,111,92,.16))}
+
+/* une case vide ouverte se lit comme « à remplir » */
+.case.vide:not(.verrouillee)::after{
+  content:"+";opacity:.34;font-weight:400;font-size:calc(var(--f2,21px)*.85);color:var(--feutre-fonce);
+}
+
+/* retour tactile */
+.btn,.puce,.variante,.partie,.puce-j,.nav-j,.bascule,.btn-bar{transition:transform .08s ease,background-color .15s,border-color .15s}
+.btn:active,.puce:active,.variante:active,.partie:active,.puce-j:active,.nav-j:active,.bascule:active,.btn-bar:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){
+  .btn,.puce,.variante,.partie,.puce-j,.nav-j,.bascule,.btn-bar{transition:none}
+  .btn:active,.puce:active,.variante:active,.partie:active,.puce-j:active,.nav-j:active,.bascule:active,.btn-bar:active{transform:none}
+}
+
+/* onglets joueurs : cibles plus grandes, actif bien visible */
+.puce-j{min-height:44px}
+.puce-j.encours{box-shadow:0 2px 0 var(--moutarde)}
+.nav-j{min-width:44px;min-height:44px}
+
+/* la case qui vient d'être remplie reste en évidence pendant la pause */
+.case.flash{animation:case-flash 2s ease-out both}
+@keyframes case-flash{0%{background:rgba(232,179,60,.75)}55%{background:rgba(232,179,60,.45)}100%{background:rgba(232,179,60,.12)}}
+@media (prefers-reduced-motion:reduce){.case.flash{animation:none;background:rgba(232,179,60,.45)}}
+
+/* confirmation après chaque score */
+.toast{
+  position:fixed;left:50%;transform:translateX(-50%);z-index:40;
+  bottom:calc(84px + env(safe-area-inset-bottom));
+  width:calc(100% - 24px);max-width:520px;
+  display:flex;align-items:center;gap:12px;
+  background:var(--encre);color:var(--papier-clair);
+  border-radius:12px;padding:10px 10px 10px 16px;
+  box-shadow:0 8px 24px rgba(19,26,46,.28);
+  font-size:14.5px;line-height:1.3;
+}
+.toast[hidden]{display:none}
+.toast.visible{animation:toast-in .22s cubic-bezier(.2,.8,.3,1)}
+@keyframes toast-in{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (prefers-reduced-motion:reduce){.toast.visible{animation:none}}
+.toast-txt{flex:1}
+.toast-act{
+  flex:0 0 auto;min-height:40px;padding:0 14px;border-radius:9px;
+  border:1.5px solid rgba(245,243,236,.4);color:var(--moutarde);font-weight:600;font-size:14px;
+}
+.toast-act:hover{background:rgba(245,243,236,.1)}
+
+/* transfert d'appareil replié par défaut */
+details.carte>summary{cursor:pointer;list-style:none;margin-bottom:0;display:flex;align-items:center;justify-content:space-between;min-height:32px}
+details.carte>summary::-webkit-details-marker{display:none}
+details.carte>summary::after{content:"+";font-size:18px;opacity:.7}
+details.carte[open]>summary{margin-bottom:10px}
+details.carte[open]>summary::after{content:"–"}
+
+/* téléphone : boutons du haut réduits à l'icône, formulaire qui ne déborde plus */
+@media (max-width:560px){
+  .btn-bar .lib{display:none}
+  .btn-bar{min-width:42px;min-height:38px;padding:6px 12px;font-size:17px;line-height:1}
+  .appbar{gap:8px}
+  .ligne-joueur{gap:6px}
+  .ligne-joueur input[type=text]{min-width:0}
+  .ligne-joueur .rang{width:14px}
+  .bascule{padding:0 9px}
+  .toast{bottom:calc(76px + env(safe-area-inset-bottom))}
+}
+
+/* =====================================================================
+   COULEURS ET TYPOGRAPHIE RONDE
+   ===================================================================== */
+:root{
+  --haut:#E8890C; --haut-fonce:#B45309; --haut-clair:#FFEBCB; --haut-case:#FFF7E6; --haut-trait:#F59E0B;
+  --bas:#0E8F86;  --bas-fonce:#0B6B65;  --bas-clair:#D2F1EC;  --bas-case:#EEFAF8;  --bas-trait:#2CB5AA;
+  --indigo:#4338CA; --indigo-fonce:#3730A3;
+}
+
+/* texte : arrondi et plus épais partout */
+body{font-weight:600}
+button{font-weight:700}
+input[type=text]{font-weight:700;font-size:17px}
+.titre-section{font-weight:700;letter-spacing:0}
+.appbar h1{font-weight:700;letter-spacing:0}
+.chapo{font-weight:600;opacity:.82}
+.etiquette,tr.entete-bloc td,.badge,.bascule,.puce-j .tag{font-weight:700;letter-spacing:.09em}
+.cat{font-weight:700}
+.regle h3,.variante b,.partie b,.podium .j{font-weight:700}
+.case,tr.total .lecture,tr.grand-total .lecture,.tete-joueur .cumul,.puce,.podium .pts{font-weight:600}
+.tete-joueur .nom{font-weight:700}
+.puce-j b{font-weight:700;font-size:20px}
+.puce-j em{opacity:.85;font-weight:600}
+.btn{font-weight:700}
+.note,.variante span,.partie span,.option small,.regle p{font-weight:600}
+
+/* bandeau du haut et boutons */
+header.appbar{background:linear-gradient(120deg,#0F766E 0%,#1F6F5C 60%,#2F7D3A 100%)}
+.btn{background:var(--indigo);box-shadow:0 3px 0 rgba(0,0,0,.16)}
+.btn:hover{background:var(--indigo-fonce)}
+.btn.vert{background:linear-gradient(135deg,#16A34A,#0E8F86)}
+.btn.vert:hover{background:linear-gradient(135deg,#15803D,#0B6B65)}
+.btn.fantome{background:#fff;color:var(--encre);border:2px solid var(--trait);box-shadow:none}
+.btn:active{box-shadow:none}
+
+/* choix de la règle : une couleur par variante */
+.variante{--vc:#16A34A;border-width:2px}
+.variante:nth-child(2){--vc:#2563EB}
+.variante:nth-child(3){--vc:#7C3AED}
+.variante:nth-child(4){--vc:#EA580C}
+.variante .de{background:var(--vc)}
+.variante[aria-pressed="true"]{border-color:var(--vc);box-shadow:inset 0 0 0 1px var(--vc);background:#fff}
+.variante[aria-pressed="true"] b{color:var(--vc)}
+
+/* pastilles d'état */
+.badge{background:#D1FAE5;color:#047857}
+.badge.finie{background:#E0E7FF;color:#3730A3}
+
+/* en-têtes de section */
+thead th.tete-joueur{padding-bottom:calc(var(--pad,10px) + 6px)}
+tr.entete-bloc.entete-haut td,tr.entete-bloc.entete-haut .col-cat{background:var(--haut);color:#fff}
+tr.entete-bloc.entete-bas td,tr.entete-bloc.entete-bas .col-cat{background:var(--bas);color:#fff}
+
+/* lignes de la feuille */
+tr.bloc-haut .col-cat{background:var(--haut-clair)}
+tr.bloc-haut .cat{border-left-color:var(--haut-trait)}
+tr.bloc-haut td:not(.col-cat){background:var(--haut-case)}
+tr.bloc-haut .case.remplie{color:var(--haut-fonce)}
+tr.bloc-bas .col-cat{background:var(--bas-clair)}
+tr.bloc-bas .cat{border-left-color:var(--bas-trait)}
+tr.bloc-bas td:not(.col-cat){background:var(--bas-case)}
+tr.bloc-bas .case.remplie{color:var(--bas-fonce)}
+tr.vedette .col-cat{background:#FDE58A}
+tr.vedette .cat{border-left-color:#F59E0B}
+tr.vedette td:not(.col-cat){background:#FFF3C4}
+.case.remplie{background:#fff}
+tr.vedette .case.remplie{color:#92400E}
+.case.zero{background:rgba(217,60,60,.1)}
+
+/* totaux */
+tr.total td,tr.total .col-cat{background:#ECE8F7}
+tr.total.reste td,tr.total.reste .col-cat{background:#FFE9B8}
+tr.total-haut td,tr.total-haut .col-cat{background:#FFCF85}
+tr.total-haut .lecture{color:var(--haut-fonce)}
+tr.total-bas td,tr.total-bas .col-cat{background:#9FE3DA}
+tr.total-bas .lecture{color:var(--bas-fonce)}
+.bonus-atteint{color:#15803D}
+tr.grand-total td,tr.grand-total .col-cat{background:var(--pc,#131A2E);color:var(--pc-fg,#fff)}
+
+/* colonne du joueur affiché */
+thead th.tete-joueur,thead th.tete-joueur.leader{
+  background:color-mix(in srgb,var(--pc,#1F6F5C) 18%,#fff);
+  box-shadow:inset 0 -5px 0 var(--pc,#1F6F5C);
+}
+.tete-joueur .nom{color:var(--encre)}
+
+/* petits dés de la feuille, une couleur par face */
+.cat .pips[data-face="1"] i:not(.vide){background:#E5484D;opacity:1}
+.cat .pips[data-face="2"] i:not(.vide){background:#2563EB;opacity:1}
+.cat .pips[data-face="3"] i:not(.vide){background:#16A34A;opacity:1}
+.cat .pips[data-face="4"] i:not(.vide){background:#D97706;opacity:1}
+.cat .pips[data-face="5"] i:not(.vide){background:#7C3AED;opacity:1}
+.cat .pips[data-face="6"] i:not(.vide){background:#0D9488;opacity:1}
+
+/* onglets joueurs */
+.puce-j{border-width:2.5px;border-color:var(--pc,var(--trait));background:#fff}
+.puce-j::before{content:"";flex:0 0 auto;width:10px;height:10px;border-radius:50%;background:var(--pc,var(--feutre))}
+.puce-j.encours{background:var(--pc);border-color:var(--pc);color:var(--pc-fg,#fff);box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.puce-j.encours::before{background:var(--pc-fg,#fff)}
+.puce-j.encours .tag{background:rgba(255,255,255,.28);color:inherit}
+.puce-j.meneur b::after{color:#F59E0B}
+.puce-j.encours.meneur b::after{color:#FDE68A}
+
+/* case qui vient d'être remplie : couleur du joueur */
+@keyframes case-flash{
+  0%{background:color-mix(in srgb,var(--pc,#E8B33C) 80%,transparent)}
+  55%{background:color-mix(in srgb,var(--pc,#E8B33C) 45%,transparent)}
+  100%{background:color-mix(in srgb,var(--pc,#E8B33C) 14%,transparent)}
+}
+@media (prefers-reduced-motion:reduce){.case.flash{background:color-mix(in srgb,var(--pc,#E8B33C) 40%,transparent)}}
+
+/* création : pastille de couleur du joueur */
+.ligne-joueur .rang{
+  flex:0 0 auto;width:28px;height:28px;border-radius:50%;opacity:1;
+  display:grid;place-items:center;text-align:center;
+  background:var(--pc,#64748B);color:var(--pc-fg,#fff);font-size:14px;font-weight:700;
+}
+.bascule.on{background:var(--indigo);border-color:var(--indigo)}
+
+/* confirmation, saisie, classement */
+.toast{border-left:8px solid var(--pc,#FBBF24)}
+.pave{border-top:6px solid var(--pc,var(--feutre))}
+.pave h2{font-weight:700}
+.puce{border-width:2px;background:#fff}
+.puce:hover{border-color:var(--pc,var(--feutre))}
+.podium li{border-left:8px solid var(--pc,var(--trait));background:#fff}
+.podium li.premier{background:var(--pc,var(--encre));color:var(--pc-fg,var(--papier-clair));border-color:var(--pc,var(--encre))}
+.podium li.premier .pts{color:inherit}
+.podium li.premier .place{opacity:.85}
+
+/* plein écran */
+#btn-plein-ecran{margin-left:auto}
+.appbar #btn-plein-ecran ~ .btn-bar{margin-left:0}
+html:fullscreen,body:fullscreen{background:var(--papier)}
+header.appbar{padding-top:calc(7px + env(safe-area-inset-top))}
+
+/* ---------- police en gras ---------- */
+body{font-weight:700}
+.cat,.cat .val,.case,.case .sugg,.tete-joueur .nom,.tete-joueur .cumul,
+tr.total .cat,tr.total .lecture,tr.grand-total .lecture,tr.total-haut .lecture,tr.reste .cat,tr.reste .lecture,
+.puce,.puce-j b,.puce-j em,.puce.calcule small,.podium .place,.podium .j,.podium .pts,
+.note,.chapo,.option,.option small,.regle p,.regle-val,.partie b,.partie span,.variante b,.variante span,
+.appbar .sous,.des-aide,.pave .qui,.pave .aide,.etiquette,.erreur{font-weight:700}
+.case.vide::after,.case.vide:not(.verrouillee)::after{font-weight:800}
+
+/* =====================================================================
+   CHARTE GRAPHIQUE « YATZEE – LE JEU »
+   bleu nuit · bleu électrique · orange-jaune · blanc des dés
+   ===================================================================== */
+:root{
+  --nuit:#030B2E; --nuit-2:#0A1E5A; --nuit-3:#12307A;
+  --cyan:#35C9FF; --bleu:#1E8BFF; --bleu-fonce:#0B5FD6;
+  --orange:#FF8A00; --jaune:#FFC72C; --glace:#F3F7FF;
+  --encre:#0B1B4A;
+  --papier:#030B2E; --papier-clair:#F3F7FF;
+  --feutre:#1E7BFF; --feutre-fonce:#0B4FB3;
+  --moutarde:#FFC72C; --biffe:#D6342C;
+  --trait:rgba(11,27,74,.16);
+  --indigo:#1E8BFF; --indigo-fonce:#0B5FD6;
+  --haut:#F79A12; --haut-fonce:#A04A00; --haut-clair:#FFF0D2; --haut-case:#FFF8EA; --haut-trait:#FFB020;
+  --bas:#1B7FF0;  --bas-fonce:#0B4FB3;  --bas-clair:#DCEBFF;  --bas-case:#EFF6FF;  --bas-trait:#35A0FF;
+  --titre:'Lilita One','Fredoka',ui-rounded,'Arial Rounded MT Bold',system-ui,sans-serif;
+}
+
+/* fond : nuit bleue, halo électrique en haut, bokeh doré comme sur le logo */
+html{background:var(--nuit)}
+body{
+  background:
+    radial-gradient(ellipse 90% 45% at 50% -8%,rgba(30,139,255,.50),transparent 65%),
+    radial-gradient(ellipse 60% 40% at 50% 105%,rgba(30,139,255,.22),transparent 70%),
+    linear-gradient(180deg,#071A4F 0%,#030B2E 55%,#020822 100%);
+  background-attachment:fixed;
+  color:var(--encre);
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(circle,rgba(255,199,44,.55) 0 3px,transparent 4px) 8% 22%/auto no-repeat,
+    radial-gradient(circle,rgba(255,199,44,.40) 0 5px,transparent 6px) 91% 30%/auto no-repeat,
+    radial-gradient(circle,rgba(255,199,44,.35) 0 4px,transparent 5px) 84% 78%/auto no-repeat,
+    radial-gradient(circle,rgba(255,199,44,.30) 0 3px,transparent 4px) 14% 84%/auto no-repeat,
+    radial-gradient(circle,rgba(53,201,255,.35) 0 4px,transparent 5px) 5% 52%/auto no-repeat,
+    radial-gradient(circle,rgba(53,201,255,.30) 0 3px,transparent 4px) 95% 58%/auto no-repeat;
+}
+html:fullscreen,body:fullscreen{background:var(--nuit)}
+
+/* en-tête : verre bleu nuit, filet électrique */
+header.appbar{
+  background:linear-gradient(180deg,#0C2A74 0%,#071B52 100%);
+  border-bottom:2px solid rgba(53,201,255,.7);
+  box-shadow:0 4px 22px rgba(30,139,255,.38);
+  color:#fff;
+}
+.appbar h1{font-family:var(--titre);font-weight:400;font-size:21px;letter-spacing:.02em;color:var(--jaune);text-shadow:0 2px 0 rgba(120,50,0,.55)}
+body.en-partie .appbar h1{font-size:18px}
+.appbar .sous{font-family:var(--corps);font-weight:700;color:#BFE6FF;opacity:1;text-shadow:none}
+.btn-bar{border:1.5px solid rgba(53,201,255,.65);color:#fff;background:rgba(53,201,255,.10)}
+.btn-bar:hover{background:rgba(53,201,255,.28)}
+
+/* titres : lettres orange-jaune comme le mot YATZEE */
+.titre-section{
+  font-family:var(--titre);font-weight:400;font-size:34px;letter-spacing:.01em;line-height:1.1;
+  background:linear-gradient(180deg,#FFE878 0%,#FFB820 52%,#FF8A00 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 0 #8A3A00) drop-shadow(0 0 14px rgba(255,160,0,.35));
+  display:inline-block;
+}
+.chapo{color:#C4DAFF;opacity:1}
+.etiquette{color:var(--cyan);opacity:1;font-weight:800}
+.carte .etiquette,.panneau-des .etiquette,.pave .etiquette{color:var(--nuit-3);opacity:.9}
+.note,.vide-msg{color:#C4DAFF;opacity:1}
+#erreur-creation{color:#FF9A8A}
+.lien{color:var(--cyan)}
+
+/* écran d'accueil : le logo */
+.hero{
+  display:block;width:100%;max-width:540px;margin:-6px auto 2px;
+  -webkit-mask-image:radial-gradient(ellipse 72% 74% at 50% 50%,#000 58%,transparent 100%);
+          mask-image:radial-gradient(ellipse 72% 74% at 50% 50%,#000 58%,transparent 100%);
+}
+
+/* cartes et panneaux : blanc des dés, liseré électrique */
+.carte,.partie,.variante,.panneau-des,.puce-nom,.nav-j,.bascule,.btn-des{
+  background:var(--glace);
+  border:2px solid rgba(53,201,255,.35);
+  box-shadow:0 6px 18px rgba(0,0,0,.30);
+}
+.carte{border-radius:16px}
+.partie:hover,.variante:hover,.puce-nom:hover,.nav-j:hover,.btn-des:hover,.bascule:hover{border-color:var(--cyan)}
+.nav-j{color:var(--nuit-2)}
+.bascule.on{background:var(--bleu);border-color:var(--bleu);color:#fff}
+
+/* choix de la règle */
+.variante{--vc:#F58A07;border-width:2px}
+.variante:nth-child(2){--vc:#1E8BFF}
+.variante:nth-child(3){--vc:#D99A00}
+.variante:nth-child(4){--vc:#0AA5C8}
+.variante[aria-pressed="true"]{border-color:var(--vc);box-shadow:0 0 0 2px var(--vc),0 0 22px color-mix(in srgb,var(--vc) 55%,transparent)}
+.variante .de .pips i{background:#fff}
+
+/* boutons : orange-jaune (action principale) et bleu électrique (secondaire) */
+.btn{
+  font-family:var(--titre);font-weight:400;letter-spacing:.02em;font-size:18px;
+  color:#fff;border-radius:14px;border:0;
+  background:linear-gradient(180deg,#37A3FF 0%,#1566E0 100%);
+  box-shadow:0 4px 0 #0A3C9A,0 8px 18px rgba(30,139,255,.35);
+}
+.btn:hover{background:linear-gradient(180deg,#52B3FF 0%,#1F75F0 100%)}
+.btn.vert{
+  color:#3A1A00;
+  background:linear-gradient(180deg,#FFD84D 0%,#FF9A1F 100%);
+  box-shadow:0 4px 0 #B35400,0 8px 18px rgba(255,138,0,.38);
+}
+.btn.vert:hover{background:linear-gradient(180deg,#FFE066 0%,#FFA733 100%)}
+.btn:active{box-shadow:0 1px 0 rgba(0,0,0,.3);transform:translateY(3px)}
+.btn.fantome{
+  background:rgba(53,201,255,.10);color:#fff;border:2px solid rgba(53,201,255,.65);box-shadow:none;
+}
+.btn.fantome:hover{background:rgba(53,201,255,.25)}
+.panneau-des .btn.fantome:disabled{opacity:.55}
+.carte .btn.fantome,.pave .btn.fantome,.panneau-des .btn.fantome{color:var(--nuit-2);background:#fff;border-color:rgba(11,27,74,.25)}
+body.en-partie #ecran-partie .btn{font-size:17px}
+.principal{background:linear-gradient(to top,#020822 66%,rgba(2,8,34,0))}
+.principal .btn.vert,.principal .btn{min-height:48px}
+
+/* pastilles d'état */
+.badge{background:#DCEBFF;color:#0B4FB3}
+.badge.finie{background:#FFE9B8;color:#8A4B00}
+
+/* joueurs */
+.puce-j{background:var(--glace);border-width:2.5px;box-shadow:0 4px 12px rgba(0,0,0,.28)}
+.puce-j b{font-family:var(--titre);font-weight:400;font-size:20px;letter-spacing:.01em}
+.puce-j.encours{box-shadow:0 0 0 2px #fff,0 0 18px color-mix(in srgb,var(--pc) 75%,transparent)}
+.puce-j.meneur b::after{color:#FFB020}
+
+/* feuille de score */
+.feuille-enveloppe{
+  background:var(--glace);border:2px solid rgba(53,201,255,.65);border-radius:16px;
+  box-shadow:0 0 0 1px rgba(255,255,255,.05),0 0 26px rgba(30,139,255,.35),0 10px 26px rgba(0,0,0,.4);
+}
+tr.entete-bloc td,tr.entete-bloc .col-cat{font-family:var(--titre);font-weight:400;font-size:12.5px;letter-spacing:.12em}
+tr.entete-bloc.entete-haut td,tr.entete-bloc.entete-haut .col-cat{
+  background:linear-gradient(180deg,#FFD84D,#FF9A1F);color:#3A1A00;
+}
+tr.entete-bloc.entete-bas td,tr.entete-bloc.entete-bas .col-cat{
+  background:linear-gradient(180deg,#37A3FF,#1566E0);color:#fff;
+}
+.case:hover{background:rgba(30,139,255,.12)}
+.case .sugg{color:var(--bleu-fonce)}
+.case.vide:not(.verrouillee)::after{color:var(--bleu-fonce)}
+.case.flash{animation:case-flash 2s ease-out both}
+tr.cliquable:hover td,tr.cliquable:hover .col-cat{background-image:linear-gradient(rgba(30,139,255,.09),rgba(30,139,255,.09))}
+tr.cliquable:active td,tr.cliquable:active .col-cat{background-image:linear-gradient(rgba(30,139,255,.2),rgba(30,139,255,.2))}
+tr.total td,tr.total .col-cat{background:#E4ECFB}
+tr.total-bas td,tr.total-bas .col-cat{background:#BBD9FF}
+tr.total-haut td,tr.total-haut .col-cat{background:#FFD58A}
+tr.grand-total td,tr.grand-total .col-cat{border-top:3px solid var(--jaune)}
+tr.grand-total .cat{font-family:var(--titre);font-weight:400;letter-spacing:.03em}
+tr.grand-total .lecture{font-family:var(--titre);font-weight:400}
+.bonus-atteint{color:#0B8A3E}
+.tete-joueur.leader .nom::after{color:var(--orange)}
+.tete-joueur .nom{font-family:var(--titre);font-weight:400;letter-spacing:.01em}
+
+/* dés virtuels : de vrais dés blancs, points bleu nuit */
+.pips i{background:#0B1E5C;opacity:1}
+.de-jeu{
+  background:linear-gradient(145deg,#FFFFFF 0%,#E3ECFB 100%);
+  border:2px solid #C5D3EE;border-radius:15px;
+  box-shadow:0 4px 0 #A9BCE0,0 8px 14px rgba(0,0,0,.25);
+}
+.de-jeu.vierge{background:repeating-linear-gradient(135deg,#F4F8FF,#F4F8FF 6px,#E3ECFB 6px,#E3ECFB 12px)}
+.de-jeu.garde{border-color:var(--orange);background:linear-gradient(145deg,#FFF6DA,#FFE3A0);box-shadow:0 4px 0 #D98A00,0 0 16px rgba(255,160,0,.55)}
+.de-jeu.garde::after{background:var(--orange);color:#3A1A00;font-weight:800}
+.des-etat,.des-aide{color:var(--nuit-3);opacity:.85}
+.puce.calcule{background:linear-gradient(180deg,#37A3FF,#1566E0);border-color:#0A3C9A;color:#fff}
+.puce.calcule.rien{background:linear-gradient(180deg,#F26B5B,#D6342C);border-color:#A32019}
+
+/* pavé de saisie */
+.voile{background:rgba(3,11,46,.74)}
+.pave{border-top:6px solid var(--pc,var(--orange));box-shadow:0 -10px 40px rgba(30,139,255,.35)}
+.pave h2{font-family:var(--titre);font-weight:400;font-size:24px;letter-spacing:.01em}
+.puce{background:#fff;border-color:rgba(11,27,74,.18);box-shadow:0 3px 0 rgba(11,27,74,.12)}
+.puce:hover{border-color:var(--bleu)}
+
+/* confirmation, classement */
+.toast{background:var(--nuit-2);border-left-width:8px;border:1.5px solid rgba(53,201,255,.5);border-left:8px solid var(--pc,var(--jaune));box-shadow:0 8px 26px rgba(0,0,0,.5)}
+.toast-act{color:var(--jaune);border-color:rgba(255,199,44,.6)}
+.podium li{background:var(--glace);border:2px solid rgba(53,201,255,.3);box-shadow:0 5px 14px rgba(0,0,0,.28)}
+.podium .j{font-family:var(--titre);font-weight:400;font-size:20px;letter-spacing:.01em}
+.podium li.premier{box-shadow:0 0 0 2px var(--jaune),0 0 26px rgba(255,199,44,.55)}
+.podium li.premier .j::before{content:"👑 "}
+.podium li.premier .pts{color:inherit}
+
+/* règles */
+.regle h3{font-family:var(--titre);font-weight:400;letter-spacing:.01em;font-size:17px}
+.regle-bonus{color:var(--bas-fonce)}
+.partie b{font-family:var(--titre);font-weight:400;font-size:17px;letter-spacing:.01em}
+.variante b{font-family:var(--titre);font-weight:400;font-size:18px;letter-spacing:.01em}
+input[type=text]{border:2px solid rgba(53,201,255,.45);background:#fff}
+input[type=text]:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(53,201,255,.3)}
+.retirer{color:#FF8A7A}
+.retirer:hover{background:rgba(255,138,122,.18)}
+.option input{accent-color:var(--bleu)}
+
+/* ---- teintes plus tendres : le orange vif laisse place à un doré pastel ---- */
+:root{
+  --orange:#E9B04A; --jaune:#F6D88A;
+  --haut:#F2C879; --haut-fonce:#8A5A12; --haut-clair:#FFF3DA; --haut-case:#FFF9EC; --haut-trait:#E9BE6B;
+}
+.appbar h1{color:#FFE9A8;text-shadow:0 2px 0 rgba(60,40,0,.4)}
+.titre-section{
+  background:linear-gradient(180deg,#FFF3CC 0%,#F7DB92 55%,#EDBC68 100%);
+  -webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(0 2px 0 rgba(90,60,10,.55)) drop-shadow(0 0 12px rgba(246,216,138,.25));
+}
+.btn.vert{
+  color:#4A3410;
+  background:linear-gradient(180deg,#FFEDB5 0%,#F3CC82 100%);
+  box-shadow:0 4px 0 #C49A4C,0 8px 18px rgba(243,204,130,.28);
+}
+.btn.vert:hover{background:linear-gradient(180deg,#FFF3CC 0%,#F7D595 100%)}
+tr.entete-bloc.entete-haut td,tr.entete-bloc.entete-haut .col-cat{
+  background:linear-gradient(180deg,#FBE6B0,#F2CB82);color:#5A3C0B;
+}
+tr.entete-bloc.entete-bas td,tr.entete-bloc.entete-bas .col-cat{
+  background:linear-gradient(180deg,#6DB6FF,#3A86E8);
+}
+.btn{background:linear-gradient(180deg,#5DB0FF 0%,#3A86E8 100%);box-shadow:0 4px 0 #2466BF,0 8px 18px rgba(58,134,232,.3)}
+.btn:hover{background:linear-gradient(180deg,#74BDFF 0%,#4A93F0 100%)}
+.btn.vert{box-shadow:0 4px 0 #C49A4C,0 8px 18px rgba(243,204,130,.28)}
+tr.vedette .col-cat{background:#FBEBC0}
+tr.vedette .cat{border-left-color:#E9BE6B}
+tr.vedette td:not(.col-cat){background:#FFF6DF}
+tr.vedette .case.remplie{color:#8A5A12}
+tr.total-haut td,tr.total-haut .col-cat{background:#F8E0AE}
+tr.total.reste td,tr.total.reste .col-cat{background:#FBEFCF}
+.variante{--vc:#E2A653}
+.variante:nth-child(3){--vc:#C9A24A}
+.de-jeu.garde{border-color:#E9B04A;background:linear-gradient(145deg,#FFF8E3,#FBE7B4);box-shadow:0 4px 0 #D2A24A,0 0 14px rgba(246,216,138,.5)}
+.de-jeu.garde::after{background:#E9B04A;color:#4A3410}
+.tete-joueur.leader .nom::after,.puce-j.meneur b::after{color:#E9B04A}
+.case.flash{animation:case-flash 2s ease-out both}
+@keyframes case-flash{0%{background:rgba(246,216,138,.85)}55%{background:rgba(246,216,138,.5)}100%{background:rgba(246,216,138,.15)}}
+.badge.finie{background:#FBEFCF;color:#7A5210}
+.toast-act{color:#F6D88A;border-color:rgba(246,216,138,.55)}
+</style>
+</head>
+<body>
+
+<header class="appbar">
+  <button class="btn-bar cache" id="btn-retour" aria-label="Retour aux parties"><span aria-hidden="true">‹</span><span class="lib"> Parties</span></button>
+  <h1 id="titre-appli">Bloc de score<span class="sous" id="sous-titre">Yahtzee et ses variantes</span></h1>
+  <button class="btn-bar cache" id="btn-annuler" aria-label="Annuler le dernier score"><span aria-hidden="true">↶</span><span class="lib"> Annuler</span></button>
+  <button class="btn-bar cache" id="btn-regles" aria-label="Règles du jeu"><span aria-hidden="true">?</span><span class="lib"> Règles</span></button>
+  <button class="btn-bar cache" id="btn-plein-ecran" aria-label="Plein écran"><span aria-hidden="true" id="ico-plein-ecran">⛶</span></button>
+</header>
+
+<main>
+
+<!-- ========== ACCUEIL ========== -->
+<section class="ecran actif" id="ecran-accueil">
+  <img class="hero" src="logo-banner.jpg" alt="Yatzee – Le jeu" width="900" height="491">
+  <h2 class="titre-section">Vos parties</h2>
+  <p class="chapo">Reprenez une partie en cours ou lancez-en une nouvelle. Tout reste sur cet appareil.</p>
+  <div id="liste-parties"></div>
+  <details class="carte" id="bloc-transfert">
+    <summary class="etiquette">Changer d’appareil</summary>
+    <p style="margin:0 0 12px;font-size:13.5px;opacity:.7">Exportez vos parties dans un fichier, puis importez-le sur l’autre appareil.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn fantome" id="btn-export" style="flex:1;padding:12px">Exporter</button>
+      <button class="btn fantome" id="btn-import" style="flex:1;padding:12px">Importer</button>
+    </div>
+    <input type="file" id="champ-import" accept="application/json,.json" hidden>
+    <p class="erreur" id="msg-transfert"></p>
+  </details>
+  <div class="principal"><div class="inner">
+    <button class="btn vert" id="btn-nouvelle">Nouvelle partie</button>
+  </div></div>
+</section>
+
+<!-- ========== CRÉATION ========== -->
+<section class="ecran" id="ecran-creation">
+  <h2 class="titre-section">Nouvelle partie</h2>
+
+  <div class="etiquette">1 — Règle du jeu</div>
+  <div id="liste-variantes"></div>
+
+  <div class="etiquette" style="margin-top:22px">2 — Joueurs</div>
+  <div id="liste-joueurs"></div>
+  <div id="carnet-joueurs"></div>
+  <button class="lien" id="btn-ajout-joueur">+ Ajouter un joueur</button>
+
+  <div class="etiquette" style="margin-top:22px">3 — Options</div>
+  <div class="carte" id="liste-options"></div>
+
+  <div class="etiquette" style="margin-top:22px">4 — Parties par manche</div>
+  <div class="carte">
+    <div id="choix-manche" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+    <p class="note" id="note-manche" style="margin:10px 0 0"></p>
+  </div>
+
+  <p class="erreur" id="erreur-creation"></p>
+
+  <div class="principal"><div class="inner">
+    <button class="btn fantome" id="btn-annule-creation">Retour</button>
+    <button class="btn vert" id="btn-lancer">Commencer à compter</button>
+  </div></div>
+</section>
+
+<!-- ========== PARTIE ========== -->
+<section class="ecran" id="ecran-partie">
+  <div class="barre-joueurs" id="barre-joueurs"></div>
+  <div id="panneau-des"></div>
+  <div class="feuille-enveloppe">
+    <table class="feuille"><thead id="tete-feuille"></thead><tbody id="corps-feuille"></tbody></table>
+  </div>
+  <p class="note" id="note-partie"></p>
+  <div class="principal"><div class="inner">
+    <button class="btn fantome" id="btn-supprimer">Supprimer</button>
+    <button class="btn" id="btn-classement">Voir le classement</button>
+  </div></div>
+</section>
+
+<!-- ========== FIN ========== -->
+<section class="ecran" id="ecran-fin">
+  <h2 class="titre-section" id="titre-fin">Classement</h2>
+  <p class="chapo" id="chapo-fin"></p>
+  <ul class="podium" id="podium"></ul>
+  <div class="principal"><div class="inner">
+    <button class="btn fantome" id="btn-revenir-feuille">Feuille</button>
+    <button class="btn vert" id="btn-rejouer">Rejouer avec les mêmes joueurs</button>
+  </div></div>
+</section>
+
+</main>
+
+<!-- ========== RÈGLES ========== -->
+<section class="ecran" id="ecran-regles">
+  <h2 class="titre-section" id="titre-regles">Règles</h2>
+  <p class="chapo" id="chapo-regles"></p>
+  <div id="corps-regles"></div>
+  <div class="principal"><div class="inner">
+    <button class="btn" id="btn-ferme-regles">Retour</button>
+  </div></div>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <span class="toast-txt" id="toast-txt"></span>
+  <button class="toast-act" id="toast-annuler">Annuler</button>
+</div>
+
+<!-- ========== PAVÉ DE SAISIE ========== -->
+<div class="voile" id="voile" hidden>
+  <div class="pave" role="dialog" aria-modal="true" aria-labelledby="pave-titre">
+    <h2 id="pave-titre">Catégorie</h2>
+    <p class="qui" id="pave-qui"></p>
+    <p class="aide" id="pave-aide"></p>
+    <div class="puces" id="pave-puces"></div>
+    <p class="erreur" id="pave-erreur"></p>
+    <div class="pave-actions">
+      <button class="btn fantome" id="pave-fermer" style="flex:1">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* boîtes de dialogue dans la page (confirm/prompt sont bloqués dans certains cadres) */
+function dialogue(texte, saisie){
+  return new Promise(res=>{
+    const d=document.createElement('dialog'), f=document.createElement('form'), p=document.createElement('p'), r=document.createElement('div');
+    d.style.cssText='border:0;border-radius:16px;padding:18px;width:min(320px,90vw);background:#fff;color:#111;font:16px system-ui,sans-serif';
+    f.method='dialog'; p.textContent=texte; p.style.margin='0 0 14px'; f.append(p);
+    let i; if(saisie){ i=document.createElement('input'); i.type='number'; i.style.cssText='width:100%;font:inherit;padding:10px;margin-bottom:14px'; f.append(i); }
+    r.style.cssText='display:flex;gap:8px';
+    for(const [t,v] of [['Annuler','non'],['OK','oui']]){
+      const b=document.createElement('button'); b.textContent=t; b.value=v;
+      b.style.cssText='flex:1;min-height:44px;font:inherit;border-radius:10px;border:1px solid #999;background:'+(v==='oui'?'#111;color:#fff':'#eee;color:#111');
+      r.append(b);
+    }
+    if(i) i.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); d.close('oui'); } };
+    f.append(r); d.append(f); document.body.append(d);
+    d.onclose=()=>{ const ok=d.returnValue==='oui'; d.remove(); res(saisie ? (ok?i.value:null) : ok); };
+    d.showModal();
+  });
+}
+</script>
+<script>
+/* =====================================================================
+   1. RÈGLES DES VARIANTES
+   ===================================================================== */
+const faceNoms = ['As','Deux','Trois','Quatre','Cinq','Six'];
+
+function sectionHaute(nbDes){
+  return faceNoms.map((label,i)=>({
+    id:'h'+(i+1), label, face:i+1, type:'multiple', max:(i+1)*nbDes
+  }));
+}
+
+const VARIANTES = {
+  classique:{
+    nom:'Yahtzee classique',
+    resume:'5 dés · 13 cases · bonus 35 à 63 points',
+    des:5, seuilBonus:63, valeurBonus:35,
+    haute:sectionHaute(5),
+    basse:[
+      {id:'brelan', label:'Brelan',        type:'somme', min:5, max:30, pas:1, aide:'Trois dés identiques — on compte la somme des 5 dés.'},
+      {id:'carre',  label:'Carré',         type:'somme', min:5, max:30, pas:1, aide:'Quatre dés identiques — somme des 5 dés.'},
+      {id:'full',   label:'Full',          type:'fixe',  valeur:25, aide:'Un brelan + une paire.'},
+      {id:'ps',     label:'Petite suite',  type:'fixe',  valeur:30, aide:'Quatre dés qui se suivent.'},
+      {id:'gs',     label:'Grande suite',  type:'fixe',  valeur:40, aide:'Cinq dés qui se suivent.'},
+      {id:'yahtzee',label:'Yahtzee',       type:'fixe',  valeur:50, aide:'Cinq dés identiques.'},
+      {id:'chance', label:'Chance',        type:'somme', min:5, max:30, pas:1, aide:'Somme des 5 dés, quels qu’ils soient.'}
+    ],
+    options:[
+      {id:'bonusYahtzee', label:'Bonus Yahtzee', detail:'+100 points par Yahtzee supplémentaire', defaut:true,
+       ligne:{id:'bonusY', label:'Yahtzee suppl.', type:'multiple', face:100, max:400, aide:'Nombre de Yahtzee supplémentaires × 100.'}}
+    ]
+  },
+  scandinave:{
+    nom:'Yatzy scandinave',
+    resume:'5 dés · 15 cases · bonus 50 à 63 points',
+    des:5, seuilBonus:63, valeurBonus:50,
+    haute:sectionHaute(5),
+    basse:[
+      {id:'paire',  label:'Une paire',     type:'somme', min:2, max:12, pas:2, aide:'Somme de la plus forte paire.'},
+      {id:'2paires',label:'Deux paires',   type:'somme', min:6, max:22, pas:2, aide:'Somme des deux paires.'},
+      {id:'brelan', label:'Brelan',        type:'somme', min:3, max:18, pas:3, aide:'Somme des trois dés identiques.'},
+      {id:'carre',  label:'Carré',         type:'somme', min:4, max:24, pas:4, aide:'Somme des quatre dés identiques.'},
+      {id:'ps',     label:'Petite suite',  type:'fixe',  valeur:15, aide:'1-2-3-4-5 → 15 points.'},
+      {id:'gs',     label:'Grande suite',  type:'fixe',  valeur:20, aide:'2-3-4-5-6 → 20 points.'},
+      {id:'full',   label:'Full',          type:'somme', min:7, max:28, pas:1, aide:'Somme du brelan + de la paire.'},
+      {id:'chance', label:'Chance',        type:'somme', min:5, max:30, pas:1, aide:'Somme des 5 dés.'},
+      {id:'yatzy',  label:'Yatzy',         type:'fixe',  valeur:50, aide:'Cinq dés identiques.'}
+    ],
+    options:[]
+  },
+  maxi:{
+    nom:'Maxi Yatzy',
+    resume:'6 dés · 20 cases · bonus 100 à 84 points',
+    des:6, seuilBonus:84, valeurBonus:100,
+    haute:sectionHaute(6),
+    basse:[
+      {id:'paire',  label:'Une paire',     type:'somme', min:2, max:12, pas:2, aide:'Somme de la plus forte paire.'},
+      {id:'2paires',label:'Deux paires',   type:'somme', min:6, max:22, pas:2, aide:'Somme des deux meilleures paires.'},
+      {id:'3paires',label:'Trois paires',  type:'somme', min:12, max:30, pas:2, aide:'Somme des trois paires.'},
+      {id:'brelan', label:'Brelan',        type:'somme', min:3, max:18, pas:3, aide:'Somme des trois dés identiques.'},
+      {id:'carre',  label:'Carré',         type:'somme', min:4, max:24, pas:4, aide:'Somme des quatre dés identiques.'},
+      {id:'quinte', label:'Quinte',        type:'somme', min:5, max:30, pas:5, aide:'Cinq dés identiques — somme de ces cinq dés.'},
+      {id:'full',   label:'Full',          type:'somme', min:7, max:28, pas:1, aide:'Brelan + paire.'},
+      {id:'villa',  label:'Villa',         type:'somme', min:9, max:33, pas:3, aide:'Deux brelans — somme des six dés.'},
+      {id:'tour',   label:'Tour',          type:'somme', min:6, max:34, pas:2, aide:'Un carré + une paire.'},
+      {id:'ps',     label:'Petite suite',  type:'fixe',  valeur:15, aide:'1-2-3-4-5 → 15 points.'},
+      {id:'gs',     label:'Grande suite',  type:'fixe',  valeur:20, aide:'2-3-4-5-6 → 20 points.'},
+      {id:'suite6',  label:'Suite complète',type:'fixe', valeur:21, aide:'1-2-3-4-5-6 → 21 points.'},
+      {id:'chance', label:'Chance',        type:'somme', min:6, max:36, pas:1, aide:'Somme des 6 dés.'},
+      {id:'maxi',   label:'Maxi Yatzy',    type:'fixe',  valeur:100, aide:'Six dés identiques.'}
+    ],
+    options:[]
+  },
+  yams:{
+    nom:'Yam’s (français)',
+    resume:'5 dés · 12 cases · bonus 30 à 60 points',
+    des:5, seuilBonus:60, valeurBonus:30,
+    haute:sectionHaute(5),
+    basse:[
+      {id:'brelan', label:'Brelan',        type:'somme', min:5, max:30, pas:1, aide:'Somme des 5 dés.'},
+      {id:'carre',  label:'Carré',         type:'somme', min:5, max:30, pas:1, aide:'Somme des 5 dés.'},
+      {id:'full',   label:'Full',          type:'fixe',  valeur:30, aide:'Brelan + paire → 30 points.'},
+      {id:'suite',  label:'Suite',         type:'fixe',  valeur:40, aide:'Cinq dés qui se suivent.'},
+      {id:'yams',   label:'Yam’s',         type:'fixe',  valeur:50, aide:'Cinq dés identiques.'},
+      {id:'chance', label:'Chance',        type:'somme', min:5, max:30, pas:1, aide:'Somme des 5 dés.'}
+    ],
+    options:[
+      {id:'yamsSec', label:'Yam’s sec', detail:'+30 points si le Yam’s tombe au premier lancer', defaut:false,
+       ligne:{id:'yamsSec', label:'Yam’s sec', type:'multiple', face:30, max:90, aide:'Nombre de Yam’s secs × 30.'}}
+    ]
+  }
+};
+
+/* options proposées quelle que soit la variante */
+const OPTIONS_COMMUNES = [
+  {id:'ordreImpose', label:'Ordre imposé', defaut:false,
+   detail:'On remplit la grille de haut en bas, sans choisir sa case. Si le lancer ne donne rien, on barre.'},
+  {id:'jokerObligatoire', label:'Joker obligatoire', defaut:false,
+   detail:'Un Yahtzee refait doit d\u2019abord aller dans sa case de section haute, si elle est libre.'}
+];
+function optionsDe(cle){ return [...OPTIONS_COMMUNES, ...(VARIANTES[cle].options||[])]; }
+
+/* =====================================================================
+   1 bis. RÈGLES CONSULTABLES
+   ===================================================================== */
+const REGLES_COMMUNES = [
+  ['Le tour de jeu','À son tour, on lance tous les dés. On peut ensuite relancer autant de dés qu\u2019on veut, deux fois de plus — soit trois lancers au maximum. On peut relancer un dé qu\u2019on avait gardé, et garder un dé qu\u2019on avait relancé.'],
+  ['Inscrire son score','À la fin du tour, on inscrit obligatoirement un score dans une case libre. Si aucune case ne convient, on est forcé d\u2019en barrer une à zéro. Une case remplie ne se modifie plus.'],
+  ['Fin de la partie','La partie s\u2019arrête quand toutes les cases de tous les joueurs sont remplies. Le plus grand total l\u2019emporte.']
+];
+
+const REGLES = {
+  classique:[
+    ['Section haute','On additionne uniquement les dés de la valeur concernée. Trois quatre inscrits dans la case Quatre valent 12 points.'],
+    ['Le bonus','Si le total de la section haute atteint 63 points, on gagne 35 points de bonus. 63, c\u2019est la moyenne de trois dés par catégorie.'],
+    ['Brelan et Carré','Trois (ou quatre) dés identiques. On inscrit la somme des cinq dés, pas seulement celle des dés identiques.'],
+    ['Full','Un brelan et une paire, soit 25 points quels que soient les dés.'],
+    ['Les suites','Quatre dés qui se suivent valent 30 points, cinq dés qui se suivent en valent 40.'],
+    ['Yahtzee','Cinq dés identiques, 50 points.'],
+    ['Chance','La somme des cinq dés, sans condition. C\u2019est la case de secours.']
+  ],
+  scandinave:[
+    ['Une grille plus longue','Quinze cases au lieu de treize. Les paires et le full se comptent à la somme réelle des dés concernés, pas à une valeur fixe.'],
+    ['Le bonus','63 points en section haute rapportent 50 points de bonus, au lieu de 35.'],
+    ['Une paire, deux paires','On compte la somme de la meilleure paire, ou des deux meilleures paires. Deux paires demandent deux valeurs différentes.'],
+    ['Brelan et Carré','On additionne seulement les dés identiques. Trois cinq valent 15, et non la somme des cinq dés.'],
+    ['Les suites','Elles sont fixes et strictes : 1-2-3-4-5 vaut 15 points, 2-3-4-5-6 en vaut 20.'],
+    ['Full','La somme du brelan et de la paire, donc entre 7 et 28 points.'],
+    ['Yatzy','Cinq dés identiques, 50 points.']
+  ],
+  maxi:[
+    ['Six dés','Tout se joue avec six dés, ce qui ouvre des combinaisons impossibles ailleurs.'],
+    ['Le bonus','Le seuil passe à 84 points — toujours trois dés par catégorie en moyenne — et rapporte 100 points.'],
+    ['Trois paires','Trois paires de valeurs différentes. On additionne les six dés.'],
+    ['Quinte','Cinq dés identiques. On additionne ces cinq dés seulement, le sixième ne compte pas.'],
+    ['Villa','Deux brelans de valeurs différentes. On additionne les six dés.'],
+    ['Tour','Un carré et une paire, de valeurs différentes. On additionne les six dés.'],
+    ['Les suites','1-2-3-4-5 vaut 15, 2-3-4-5-6 vaut 20, et la suite complète 1-2-3-4-5-6 vaut 21 points.'],
+    ['Maxi Yatzy','Six dés identiques, 100 points.']
+  ],
+  yams:[
+    ['La grille française','Douze cases. C\u2019est la version simplifiée du Yam\u2019s : une seule colonne, remplie librement.'],
+    ['Le bonus','60 points en section haute rapportent 30 points.'],
+    ['Full et Suite','Le full vaut 30 points fixes, la suite de cinq dés en vaut 40.'],
+    ['Yam\u2019s','Cinq dés identiques, 50 points.'],
+    ['Yam\u2019s sec','Option : si le Yam\u2019s tombe dès le premier lancer, sans aucune relance, il rapporte 30 points supplémentaires.'],
+    ['Pour aller plus loin','En club, le Yam\u2019s se joue en quatre colonnes — descendante, montante, libre et sèche. Cette appli ne gère que la colonne libre.']
+  ]
+};
+
+const REGLES_OPTIONS = {
+  ordreImpose:['Ordre imposé','On ne choisit plus sa case. On remplit la grille dans l\u2019ordre, de la première ligne à la dernière, et on barre quand le lancer ne donne rien. Seule la prochaine case reste ouverte à la saisie.'],
+  jokerObligatoire:['Joker obligatoire','Quand on refait un Yahtzee alors que la case est déjà remplie, on ne place pas le score où l\u2019on veut : il faut d\u2019abord l\u2019inscrire dans la case de section haute correspondante, si elle est encore libre. Cinq quatre obligent à remplir la case Quatre. Ce n\u2019est que si cette case est prise que le Yahtzee devient un joker, utilisable dans n\u2019importe quelle case de la section basse. Cette règle s\u2019applique entre joueurs : l\u2019appli l\u2019affiche en rappel mais ne connaît pas vos dés.'],
+  bonusYahtzee:['Bonus Yahtzee','Chaque Yahtzee supplémentaire, après le premier inscrit à 50 points, rapporte 100 points. On les compte dans la ligne dédiée de la section basse.'],
+  yamsSec:['Yam\u2019s sec','Un Yam\u2019s obtenu dès le premier lancer rapporte 30 points supplémentaires. On les compte dans la ligne dédiée.']
+};
+
+/* =====================================================================
+   2. STOCKAGE (persistant si disponible, sinon en mémoire)
+   ===================================================================== */
+const CLE = 'yatzee:parties';
+const Store = {
+  memoire:null,
+  async lire(){
+    if(this.memoire) return this.memoire;
+    if(window.storage){
+      try{ const r = await window.storage.get(CLE); this.memoire = r ? JSON.parse(r.value) : []; }
+      catch(e){ this.memoire = []; }
+    } else {
+      try{ this.memoire = JSON.parse(window.localStorage.getItem(CLE)) || []; }
+      catch(e){ this.memoire = []; }
+    }
+    return this.memoire;
+  },
+  async ecrire(parties){
+    this.memoire = parties;
+    const texte = JSON.stringify(parties);
+    if(window.storage){
+      try{ await window.storage.set(CLE, texte); }catch(e){}
+    } else {
+      try{ window.localStorage.setItem(CLE, texte); }catch(e){}
+    }
+  }
+};
+
+/* ---- carnet de joueurs : les noms déjà utilisés, gardés d'une partie à l'autre ---- */
+const CLE_CARNET = 'yatzee:joueurs';
+const Carnet = {
+  donnees:{noms:[], dernier:[], derniersBots:[]},
+  async lire(){
+    let d = null;
+    if(window.storage){
+      try{ const r = await window.storage.get(CLE_CARNET); d = r ? JSON.parse(r.value) : null; }catch(e){}
+    } else {
+      try{ d = JSON.parse(window.localStorage.getItem(CLE_CARNET)); }catch(e){}
+    }
+    if(d && Array.isArray(d.noms)) this.donnees = {
+      noms:d.noms,
+      dernier:Array.isArray(d.dernier)?d.dernier:[],
+      derniersBots:Array.isArray(d.derniersBots)?d.derniersBots:[]
+    };
+    return this.donnees;
+  },
+  async ecrire(){
+    const texte = JSON.stringify(this.donnees);
+    if(window.storage){
+      try{ await window.storage.set(CLE_CARNET, texte); }catch(e){}
+    } else {
+      try{ window.localStorage.setItem(CLE_CARNET, texte); }catch(e){}
+    }
+  },
+  async retenir(dernier, connus, bots){
+    this.donnees.dernier = [...dernier];
+    this.donnees.derniersBots = Array.isArray(bots) ? [...bots] : [];
+    const vus = new Set(connus.map(n=>n.toLowerCase()));
+    this.donnees.noms = [...connus, ...this.donnees.noms.filter(n=>!vus.has(n.toLowerCase()))].slice(0,20);
+    await this.ecrire();
+  },
+  async oublier(nom){
+    this.donnees.noms = this.donnees.noms.filter(n=>n!==nom);
+    this.donnees.dernier = this.donnees.dernier.filter(n=>n!==nom);
+    await this.ecrire();
+  }
+};
+
+/* =====================================================================
+   3. ÉTAT
+   ===================================================================== */
+let parties = [];
+let partie = null;          // partie ouverte
+let brouillon = { variante:'classique', joueurs:['',''], bots:[false,false], options:{}, manche:1 };
+let saisie = null;          // {joueur, ligneId}
+let dernierCoup = null;     // pour Annuler
+
+/* =====================================================================
+   4. OUTILS
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const el = (tag,cls,txt)=>{const n=document.createElement(tag); if(cls)n.className=cls; if(txt!=null)n.textContent=txt; return n;};
+const PIPS = {1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+/* une couleur par joueur : onglet, en-tête de colonne, total, confirmation, classement */
+const PALETTE_JOUEURS = [
+  {bg:'#E9A45A',fg:'#3A2508'}, {bg:'#1E7BFF',fg:'#ffffff'}, {bg:'#7C4DFF',fg:'#ffffff'},
+  {bg:'#FFC72C',fg:'#2A1A00'}, {bg:'#00A896',fg:'#ffffff'}, {bg:'#E8407F',fg:'#ffffff'},
+  {bg:'#8BD02F',fg:'#1a2e05'}, {bg:'#5B6B8C',fg:'#ffffff'}
+];
+function couleurJoueur(j){ return PALETTE_JOUEURS[((j%PALETTE_JOUEURS.length)+PALETTE_JOUEURS.length)%PALETTE_JOUEURS.length]; }
+function teinter(n, j){
+  const c = couleurJoueur(j);
+  n.style.setProperty('--pc', c.bg); n.style.setProperty('--pc-fg', c.fg);
+  return n;
+}
+
+function faireDe(n){
+  const d = el('div','pips'); d.dataset.face = n;
+  const actifs = PIPS[n] || [];
+  for(let i=0;i<9;i++){ const p=el('i'); if(!actifs.includes(i)) p.className='vide'; d.appendChild(p); }
+  return d;
+}
+function id(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+function dateCourte(ts){
+  return new Date(ts).toLocaleDateString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+}
+
+/* lignes actives d'une partie = section haute + basse + lignes d'options cochées */
+function lignesBasses(p){
+  const v = VARIANTES[p.variante];
+  const sup = (v.options||[]).filter(o=>o.ligne && p.options[o.id]).map(o=>o.ligne);
+  return [...v.basse, ...sup];
+}
+function toutesLignes(p){ return [...VARIANTES[p.variante].haute, ...lignesBasses(p)]; }
+
+/* ---- calculs ---- */
+function totalHaut(p,j){
+  return VARIANTES[p.variante].haute.reduce((s,l)=>s+(p.scores[j][l.id] ?? 0),0);
+}
+function bonus(p,j){
+  const v = VARIANTES[p.variante];
+  return totalHaut(p,j) >= v.seuilBonus ? v.valeurBonus : 0;
+}
+function totalBas(p,j){
+  return lignesBasses(p).reduce((s,l)=>s+(p.scores[j][l.id] ?? 0),0);
+}
+function totalGeneral(p,j){ return totalHaut(p,j)+bonus(p,j)+totalBas(p,j); }
+function casesRestantes(p){
+  let n=0;
+  p.joueurs.forEach((_,j)=>toutesLignes(p).forEach(l=>{ if(p.scores[j][l.id]==null) n++; }));
+  return n;
+}
+function casesRestantesJoueur(p,j){
+  return toutesLignes(p).filter(l=>p.scores[j][l.id]==null).length;
+}
+/* ce qu'il reste à marquer en section haute pour décrocher le bonus */
+function resteBonus(p,j){
+  return Math.max(0, VARIANTES[p.variante].seuilBonus - totalHaut(p,j));
+}
+/* le joueur affiché ; on sécurise les parties enregistrées avant cette version */
+function joueurCourant(p){
+  if(typeof p.tour!=='number' || p.tour<0 || p.tour>=p.joueurs.length) p.tour = 0;
+  return p.tour;
+}
+/* joueur suivant qui a encore des cases libres (sinon on tourne simplement) */
+function joueurSuivant(p,depuis,sens){
+  const n = p.joueurs.length;
+  for(let k=1;k<=n;k++){
+    const j = (depuis + sens*k + n*k) % n;
+    if(casesRestantesJoueur(p,j)>0) return j;
+  }
+  return (depuis + sens + n) % n;
+}
+/* En ordre imposé, seule la prochaine case vide de chaque joueur est ouverte. */
+function prochaineCase(p,j){
+  const l = toutesLignes(p).find(x=>p.scores[j][x.id]==null);
+  return l ? l.id : null;
+}
+function caseOuverte(p,j,l){
+  if(!p.options.ordreImpose) return true;
+  if(p.scores[j][l.id]!=null) return true;   // correction toujours possible
+  return prochaineCase(p,j)===l.id;
+}
+
+function classement(p){
+  return p.joueurs
+    .map((nom,j)=>({nom, total:totalGeneral(p,j), j}))
+    .sort((a,b)=>b.total-a.total);
+}
+
+/* =====================================================================
+   5. NAVIGATION
+   ===================================================================== */
+function montrer(nom){
+  document.querySelectorAll('.ecran').forEach(s=>s.classList.remove('actif'));
+  $('#ecran-'+nom).classList.add('actif');
+  const enPartie = (nom==='partie');
+  if(!enPartie){ cacherToast(); annulerBascule(); }
+  $('#btn-retour').classList.toggle('cache', nom!=='partie' && nom!=='fin');
+  $('#btn-annuler').classList.toggle('cache', !enPartie || !dernierCoup);
+  $('#btn-regles').classList.toggle('cache', nom!=='partie' && nom!=='creation');
+  document.body.classList.toggle('en-partie', enPartie);
+  window.scrollTo(0,0);
+  if(enPartie) requestAnimationFrame(ajusterFeuille);
+  if(nom==='partie') planifierBot(); else clearTimeout(minuteurBot);
+}
+
+/* =====================================================================
+   6. ACCUEIL
+   ===================================================================== */
+function rendreAccueil(){
+  $('#titre-appli').firstChild.nodeValue = 'Bloc de score';
+  $('#sous-titre').textContent = 'Yahtzee et ses variantes';
+  const box = $('#liste-parties'); box.innerHTML='';
+  if(!parties.length){
+    box.appendChild(el('p','vide-msg','Aucune partie pour l’instant. Lancez la première.'));
+    return;
+  }
+  parties.slice().sort((a,b)=>b.maj-a.maj).forEach(p=>{
+    const b = el('button','partie');
+    b.appendChild(faireDe(VARIANTES[p.variante].des>5?6:5));
+    const infos = el('div','infos');
+    infos.appendChild(el('b', null, p.joueurs.join(' · ')));
+    const fini = casesRestantes(p)===0;
+    const m = p.manche && p.manche.nb>1 ? p.manche : null;
+    /* manche inachevée : la dernière partie jouée est celle qui permet de reprendre */
+    const derniere = m && !parties.some(q=>q.manche && q.manche.id===m.id && q.manche.numero>m.numero);
+    const enAttente = !!(m && fini && derniere && mancheGagnee(p)<0);
+    let detail = VARIANTES[p.variante].nom+' — '+dateCourte(p.maj);
+    if(m){
+      const v = victoiresManche(p);
+      detail += ' — manche '+p.joueurs.map((n,j)=>v[j]).join('-')+' (partie '+m.numero+'/'+m.nb+')';
+    }
+    infos.appendChild(el('span', null, detail));
+    b.appendChild(infos);
+    b.appendChild(el('span','badge'+(fini&&!enAttente?' finie':''), enAttente?'Manche en cours':(fini?'Terminée':'En cours')));
+    b.onclick = ()=>{
+      partie=p; dernierCoup=null;
+      if(enAttente){ rendreFin(); montrer('fin'); }
+      else { rendrePartie(); montrer('partie'); }
+    };
+    box.appendChild(b);
+  });
+}
+
+/* =====================================================================
+   7. CRÉATION
+   ===================================================================== */
+/* un nom disponible pour un joueur virtuel */
+function nomBotLibre(){
+  const pris = new Set(brouillon.joueurs.map(n=>n.trim().toLowerCase()));
+  const noms = ['Robot','Cléo','Zéro','Pip','Alba'];
+  for(const n of noms) if(!pris.has(n.toLowerCase())) return n;
+  let k=2; while(pris.has(('Robot '+k).toLowerCase())) k++;
+  return 'Robot '+k;
+}
+
+/* manche = série de parties : le premier à cibleManche(nb) victoires gagne */
+function cibleManche(nb){ return Math.floor(nb/2)+1; }
+function vainqueurPartie(p){
+  if(casesRestantes(p)!==0) return -1;
+  const r = classement(p);
+  return (r.length>1 && r[0].total===r[1].total) ? -1 : r[0].j;
+}
+/* victoires de chaque joueur dans la manche, partie en cours incluse si terminée */
+function victoiresManche(p){
+  const v = [...((p.manche&&p.manche.vict)||p.joueurs.map(()=>0))];
+  const w = vainqueurPartie(p);
+  if(w>=0) v[w]++;
+  return v;
+}
+function mancheGagnee(p){
+  if(!p.manche || p.manche.nb<2) return -1;
+  const v = victoiresManche(p), c = cibleManche(p.manche.nb);
+  return v.findIndex(x=>x>=c);
+}
+
+function rendreCreation(){
+  /* on garde bots aligné sur joueurs */
+  if(!Array.isArray(brouillon.bots)) brouillon.bots = [];
+  brouillon.bots.length = brouillon.joueurs.length;
+  for(let i=0;i<brouillon.bots.length;i++) brouillon.bots[i] = !!brouillon.bots[i];
+
+  const boxV = $('#liste-variantes'); boxV.innerHTML='';
+  Object.entries(VARIANTES).forEach(([cle,v])=>{
+    const b = el('button','variante');
+    b.setAttribute('aria-pressed', String(brouillon.variante===cle));
+    const de = el('div','de'); de.appendChild(faireDe(v.des>5?6:5)); b.appendChild(de);
+    const t = el('div');
+    t.appendChild(el('b',null,v.nom));
+    t.appendChild(el('span',null,v.resume));
+    b.appendChild(t);
+    b.onclick = ()=>{ brouillon.variante=cle; brouillon.options={};
+      optionsDe(cle).forEach(o=>brouillon.options[o.id]=o.defaut);
+      rendreCreation(); };
+    boxV.appendChild(b);
+  });
+
+  const boxJ = $('#liste-joueurs'); boxJ.innerHTML='';
+  brouillon.joueurs.forEach((nom,i)=>{
+    const l = el('div','ligne-joueur');
+    l.appendChild(teinter(el('span','rang', String(i+1)), i));
+    const inp = document.createElement('input');
+    inp.type='text'; inp.value=nom; inp.placeholder='Joueur '+(i+1);
+    inp.maxLength=16; inp.autocomplete='off';
+    inp.oninput = e => brouillon.joueurs[i] = e.target.value;
+    l.appendChild(inp);
+    const bot = !!brouillon.bots[i];
+    const bb = el('button','bascule'+(bot?' on':''), bot?'Virtuel':'Humain');
+    bb.setAttribute('aria-pressed', String(bot));
+    bb.setAttribute('title','Joueur virtuel : lance les dés et choisit sa case tout seul');
+    bb.onclick = ()=>{
+      brouillon.bots[i] = !bot;
+      if(brouillon.bots[i] && !brouillon.joueurs[i].trim()) brouillon.joueurs[i] = nomBotLibre();
+      rendreCreation();
+    };
+    l.appendChild(bb);
+    if(brouillon.joueurs.length>1){
+      const r = el('button','retirer','×');
+      r.setAttribute('aria-label','Retirer le joueur '+(i+1));
+      r.onclick = ()=>{ brouillon.joueurs.splice(i,1); brouillon.bots.splice(i,1); rendreCreation(); };
+      l.appendChild(r);
+    }
+    boxJ.appendChild(l);
+  });
+
+  /* carnet : les joueurs déjà rencontrés, à ajouter d'un geste */
+  const boxC = $('#carnet-joueurs'); boxC.innerHTML='';
+  const dejaPris = new Set(brouillon.joueurs.map(n=>n.trim().toLowerCase()).filter(Boolean));
+  const connus = Carnet.donnees.noms.filter(n=>n.trim());
+  if(connus.length){
+    const bloc = el('div','carnet');
+    bloc.appendChild(el('div','etiquette','Joueurs habituels'));
+    const liste = el('div','carnet-liste');
+    connus.forEach(nom=>{
+      const chip = el('div','puce-nom');
+      const b = el('button','nom',nom);
+      const utilise = dejaPris.has(nom.toLowerCase());
+      if(utilise){ b.disabled = true; chip.setAttribute('disabled',''); }
+      b.onclick = ()=>{
+        const libre = brouillon.joueurs.findIndex(n=>!n.trim());
+        if(libre>=0) brouillon.joueurs[libre] = nom;
+        else if(brouillon.joueurs.length<8){ brouillon.joueurs.push(nom); brouillon.bots.push(false); }
+        else { $('#erreur-creation').textContent='Huit joueurs au maximum.'; return; }
+        rendreCreation();
+      };
+      const x = el('button','x','×');
+      x.setAttribute('aria-label','Oublier '+nom);
+      x.onclick = async ()=>{ await Carnet.oublier(nom); rendreCreation(); };
+      chip.appendChild(b); chip.appendChild(x);
+      liste.appendChild(chip);
+    });
+    bloc.appendChild(liste);
+    boxC.appendChild(bloc);
+  }
+
+  const boxO = $('#liste-options'); boxO.innerHTML='';
+  optionsDe(brouillon.variante).forEach(o=>{
+      const lab = el('label','option');
+      const c = document.createElement('input'); c.type='checkbox';
+      c.checked = !!brouillon.options[o.id];
+      c.onchange = e => brouillon.options[o.id] = e.target.checked;
+      const t = el('div');
+      t.appendChild(document.createTextNode(o.label));
+      t.appendChild(el('small',null,o.detail));
+      lab.appendChild(c); lab.appendChild(t);
+      boxO.appendChild(lab);
+  });
+  const boxM = $('#choix-manche'); boxM.innerHTML='';
+  [1,3,5,7].forEach(n=>{
+    const b = el('button','bascule'+(brouillon.manche===n?' on':''), n===1?'1 partie':n+' parties');
+    b.setAttribute('aria-pressed', String(brouillon.manche===n));
+    b.onclick = ()=>{ brouillon.manche=n; rendreCreation(); };
+    boxM.appendChild(b);
+  });
+  $('#note-manche').textContent = brouillon.manche===1
+    ? 'Une seule partie : le meilleur score gagne.'
+    : 'Le gagnant est le premier à remporter '+cibleManche(brouillon.manche)+' parties sur '+brouillon.manche+'.';
+  $('#erreur-creation').textContent='';
+}
+
+async function lancerPartie(opts){
+  /* opts : { premier: index du joueur qui commence, annonce: texte } — ignoré si c'est un événement */
+  opts = (opts && typeof opts.premier==='number') ? opts : {};
+  const mancheOpt = opts.manche || null;
+  const premier = opts.premier || 0;
+  const noms = brouillon.joueurs.map((n,i)=> n.trim() || 'Joueur '+(i+1));
+  if(new Set(noms.map(n=>n.toLowerCase())).size !== noms.length){
+    $('#erreur-creation').textContent = 'Deux joueurs portent le même nom — modifiez-en un.';
+    return;
+  }
+  const p = {
+    id:id(), variante:brouillon.variante, joueurs:noms, bots:[...brouillon.bots],
+    options:{...brouillon.options},
+    scores:noms.map(()=>({})),
+    tour:premier, premier,
+    cree:Date.now(), maj:Date.now()
+  };
+  const nbManche = brouillon.manche||1;
+  if(nbManche>1){
+    p.manche = mancheOpt || { id:id(), nb:nbManche, numero:1, vict:noms.map(()=>0) };
+  }
+  const saisis = brouillon.joueurs.map(n=>n.trim()).filter((n,i)=>n && !brouillon.bots[i]);
+  if(saisis.length || noms.length) await Carnet.retenir(noms, saisis, [...brouillon.bots]);
+  parties.push(p); await Store.ecrire(parties);
+  partie = p; dernierCoup = null;
+  rendrePartie(); montrer('partie');
+  if(opts.annonce){ teinter($('#toast'), premier); afficherToast(opts.annonce, false); }
+}
+
+/* =====================================================================
+   7 bis. DÉS VIRTUELS
+   ===================================================================== */
+function etatDes(p){
+  const n = VARIANTES[p.variante].des;
+  if(!p.des || !Array.isArray(p.des.valeurs) || p.des.valeurs.length!==n){
+    p.des = {valeurs:Array(n).fill(0), gardes:Array(n).fill(false), lancers:0};
+  }
+  return p.des;
+}
+function desLances(p){ return etatDes(p).lancers>0; }
+function reinitDes(p){
+  const n = VARIANTES[p.variante].des;
+  p.des = {valeurs:Array(n).fill(0), gardes:Array(n).fill(false), lancers:0};
+}
+function de6(){ return 1+Math.floor(Math.random()*6); }
+function lancer(p){
+  const d = etatDes(p);
+  if(d.lancers>=3) return [];
+  const bouges = [];
+  d.valeurs = d.valeurs.map((v,i)=>{
+    if(d.lancers>0 && d.gardes[i]) return v;
+    bouges.push(i); return de6();
+  });
+  d.lancers++;
+  return bouges;
+}
+
+/* ---- lecture d'une main de dés ---- */
+function compte(des){ const c=[0,0,0,0,0,0,0]; des.forEach(d=>{ if(d>=1&&d<=6) c[d]++; }); return c; }
+function sommeTout(des){ return des.reduce((a,b)=>a+b,0); }
+function meilleurN(c,n){ for(let f=6;f>=1;f--) if(c[f]>=n) return f; return 0; }
+function listePaires(c){ const r=[]; for(let f=6;f>=1;f--) if(c[f]>=2) r.push(f); return r; }
+function suiteMax(c){ let best=0,cur=0; for(let f=1;f<=6;f++){ if(c[f]>0){cur++; if(cur>best)best=cur;} else cur=0; } return best; }
+function contient(c,faces){ return faces.every(f=>c[f]>=1); }
+
+/* Score d'une ligne pour une main donnée. null = à saisir soi-même. */
+function scoreDe(p,l,des){
+  if(!des || !des.some(d=>d>0)) return null;
+  const c = compte(des), S = sommeTout(des);
+  const exact = (p.variante==='scandinave' || p.variante==='maxi'); /* on ne compte que les dés concernés */
+  if(l.type==='multiple' && l.face<=6) return c[l.face]*l.face;
+  if(l.type==='multiple') return null;            /* bonus Yahtzee, Yam's sec : au joueur de compter */
+  let f, g, pr;
+  switch(l.id){
+    case 'chance': return S;
+    case 'paire':   pr=listePaires(c); return pr.length ? 2*pr[0] : 0;
+    case '2paires': pr=listePaires(c); return pr.length>=2 ? 2*(pr[0]+pr[1]) : 0;
+    case '3paires': pr=listePaires(c); return pr.length>=3 ? 2*(pr[0]+pr[1]+pr[2]) : 0;
+    case 'brelan':  f=meilleurN(c,3); return f ? (exact ? 3*f : S) : 0;
+    case 'carre':   f=meilleurN(c,4); return f ? (exact ? 4*f : S) : 0;
+    case 'quinte':  f=meilleurN(c,5); return f ? 5*f : 0;
+    case 'full':
+      f = meilleurN(c,3);
+      if(!f) return 0;
+      g = 0; for(let x=6;x>=1;x--) if(x!==f && c[x]>=2){ g=x; break; }
+      if(!g) return 0;
+      return l.type==='fixe' ? l.valeur : 3*f+2*g;
+    case 'villa':
+      f = meilleurN(c,3);
+      if(!f) return 0;
+      g = 0; for(let x=6;x>=1;x--) if(x!==f && c[x]>=3){ g=x; break; }
+      return g ? 3*f+3*g : 0;
+    case 'tour':
+      f = meilleurN(c,4);
+      if(!f) return 0;
+      g = 0; for(let x=6;x>=1;x--) if(x!==f && c[x]>=2){ g=x; break; }
+      return g ? 4*f+2*g : 0;
+    case 'ps':
+      return (exact ? contient(c,[1,2,3,4,5]) : suiteMax(c)>=4) ? l.valeur : 0;
+    case 'gs':
+      return (exact ? contient(c,[2,3,4,5,6]) : suiteMax(c)>=5) ? l.valeur : 0;
+    case 'suite':  return suiteMax(c)>=5 ? l.valeur : 0;
+    case 'suite6': return contient(c,[1,2,3,4,5,6]) ? l.valeur : 0;
+    case 'yahtzee': case 'yatzy': case 'yams': return meilleurN(c,5) ? l.valeur : 0;
+    case 'maxi':    return meilleurN(c,6) ? l.valeur : 0;
+  }
+  return null;
+}
+
+/* ---- panneau ---- */
+function rendreDes(){
+  const p = partie, hote = $('#panneau-des'); hote.innerHTML='';
+  if(casesRestantes(p)===0) return;
+  if(p.desCaches){
+    const b = el('button','btn-des','Afficher les dés virtuels');
+    b.onclick = ()=>{ p.desCaches=false; rendrePartie(); };
+    hote.appendChild(b); return;
+  }
+  const jc = joueurAffiche(p), d = etatDes(p), bot = estBot(p,jc), fige = vueFigee!==null;
+  const bloc = el('div','panneau-des');
+
+  const tete = el('div','des-tete');
+  tete.appendChild(el('div','etiquette','Dés — '+p.joueurs[jc]+(bot?' (joueur virtuel)':'')));
+  if((p.bots||[]).some(Boolean)){
+    const auto = p.botAuto!==false;
+    const a = el('button','lien', auto ? 'Auto : oui' : 'Auto : non');
+    a.setAttribute('title','Les joueurs virtuels jouent seuls dès que c’est leur tour');
+    a.onclick = async ()=>{ p.botAuto = !auto; await sauverDiscret(); rendrePartie(); };
+    tete.appendChild(a);
+  }
+  const cacher = el('button','lien','Masquer');
+  cacher.onclick = ()=>{ p.desCaches=true; rendrePartie(); };
+  tete.appendChild(cacher);
+  bloc.appendChild(tete);
+
+  bloc.appendChild(el('p','des-etat', d.lancers===0 ? 'Aucun lancer' : 'Lancer '+d.lancers+' sur 3'));
+
+  const rangee = el('div','des-rangee'); rangee.id='des-rangee';
+  d.valeurs.forEach((v,i)=>{
+    const b = el('button','de-jeu'+(v===0?' vierge':'')+((d.gardes[i]&&d.lancers>0)?' garde':''));
+    if(v>0) b.appendChild(faireDe(v));
+    b.setAttribute('aria-label','Dé '+(i+1)+(v?' — '+v:' — non lancé')+(d.gardes[i]?' — gardé':''));
+    b.disabled = d.lancers===0 || d.lancers>=3 || bot || botJoue || fige;
+    b.onclick = async ()=>{ d.gardes[i]=!d.gardes[i]; await sauverDiscret(); rendrePartie(); };
+    rangee.appendChild(b);
+  });
+  bloc.appendChild(rangee);
+
+  const actions = el('div','des-actions');
+  if(bot){
+    const auto = p.botAuto!==false;
+    const b = el('button','btn vert',
+      botJoue ? p.joueurs[jc]+' joue…' : (auto ? 'À '+p.joueurs[jc]+' de jouer…' : 'Faire jouer '+p.joueurs[jc]));
+    b.disabled = botJoue || auto || fige;
+    b.onclick = jouerBot;
+    actions.appendChild(b);
+  } else {
+    const b = el('button','btn vert',
+      d.lancers===0 ? 'Lancer les dés'
+      : d.lancers<3 ? 'Relancer ('+(3-d.lancers)+' restant'+((3-d.lancers)>1?'s':'')+')'
+      : 'Plus de lancer');
+    b.disabled = d.lancers>=3 || fige;
+    b.onclick = lancerEtAnimer;
+    actions.appendChild(b);
+    if(d.lancers>0){
+      const raz = el('button','btn fantome','Effacer');
+      raz.onclick = async ()=>{ reinitDes(p); await sauverDiscret(); rendrePartie(); };
+      actions.appendChild(raz);
+    }
+  }
+  bloc.appendChild(actions);
+
+  const aide = el('p','des-aide', messageDes || (
+    bot ? (p.botAuto!==false ? 'Ce joueur lance et choisit sa case tout seul.' : 'Mode manuel : touchez le bouton pour dérouler son tour.')
+    : d.lancers===0 ? 'Trois lancers par tour. Vous pouvez aussi jouer avec de vrais dés et saisir le score à la main.'
+    : d.lancers>=3 ? 'Dernier lancer : choisissez une case, les valeurs possibles y sont affichées.'
+    : 'Touchez un dé pour le garder, puis relancez. Les cases libres montrent ce que valent vos dés.'));
+  bloc.appendChild(aide);
+  hote.appendChild(bloc);
+}
+
+let messageDes = '';
+let botJoue = false;
+
+/* Temporisation avant de passer la main : le tour avance tout de suite dans les
+   données (donc sauvegardé), mais l'écran reste 2 s sur le joueur qui vient de jouer. */
+const DELAI_BASCULE = 2000;
+let vueFigee = null;           // index du joueur gardé à l'écran, ou null
+let minuteurBascule = null;
+function joueurAffiche(p){ return vueFigee!==null ? vueFigee : joueurCourant(p); }
+function figerVue(j){
+  clearTimeout(minuteurBascule);
+  vueFigee = j;
+  minuteurBascule = setTimeout(finBascule, DELAI_BASCULE);
+}
+function annulerBascule(){ clearTimeout(minuteurBascule); minuteurBascule = null; vueFigee = null; }
+/* La page glisse : l'ancien joueur sort sur le côté, le suivant entre depuis l'autre. */
+let glisse = false;
+async function glisser(sens, maj){
+  const ecran = $('#ecran-partie');
+  const reduit = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(reduit || !ecran.animate){ maj(); return; }
+  glisse = true;
+  const sauve = document.documentElement.style.overflowX;
+  document.documentElement.style.overflowX = 'hidden';
+  const d = Math.max(ecran.offsetWidth, 320) * (sens<0 ? -1 : 1);
+  try{
+    await ecran.animate(
+      [{transform:'translateX(0)',opacity:1},{transform:'translateX('+(-d)+'px)',opacity:.4}],
+      {duration:220,easing:'cubic-bezier(.4,0,.8,.6)',fill:'forwards'}).finished;
+    maj();
+    await ecran.animate(
+      [{transform:'translateX('+d+'px)',opacity:.4},{transform:'translateX(0)',opacity:1}],
+      {duration:260,easing:'cubic-bezier(.2,.8,.3,1)'}).finished;
+  }catch(e){ maj(); }
+  ecran.getAnimations().forEach(a=>a.cancel());
+  document.documentElement.style.overflowX = sauve;
+  glisse = false;
+}
+function finBascule(){
+  minuteurBascule = null;
+  if(vueFigee===null) return;
+  if(partie && $('#ecran-partie').classList.contains('actif')){
+    glisser(1, ()=>{ vueFigee = null; rendrePartie(); planifierBot(); });
+  } else vueFigee = null;
+}
+
+async function sauverDiscret(){ await Store.ecrire(parties); }
+
+async function lancerEtAnimer(){
+  const bouges = lancer(partie);
+  messageDes = '';
+  await sauverDiscret();
+  rendrePartie();
+  animer(bouges);
+}
+function animer(indices){
+  const r = $('#des-rangee'); if(!r) return;
+  indices.forEach(i=>{
+    const n = r.children[i];
+    if(n){ n.classList.remove('roule'); void n.offsetWidth; n.classList.add('roule'); }
+  });
+}
+
+/* =====================================================================
+   7 ter. JOUEUR VIRTUEL
+   ===================================================================== */
+function estBot(p,j){ return !!(p.bots && p.bots[j]); }
+
+/* ce que « coûte » un zéro dans une case, pour éviter de barrer n'importe quoi */
+function coutBarrer(l){
+  if(l.type==='fixe') return l.valeur*0.6;
+  if(l.type==='multiple') return l.face<=6 ? l.face*3*0.6 : 0;
+  return ((l.min+l.max)/2)*0.5;
+}
+/* meilleure case libre pour une main donnée */
+function meilleurCoup(p,j,des){
+  const v = VARIANTES[p.variante];
+  let best = null;
+  toutesLignes(p).forEach(l=>{
+    if(p.scores[j][l.id]!=null) return;
+    if(!caseOuverte(p,j,l)) return;
+    const s = scoreDe(p,l,des);
+    if(s==null) return;
+    let val = s;
+    if(l.type==='multiple' && l.face<=6){
+      val += (s - 3*l.face)*0.6;                     /* viser trois dés par case */
+      if(s>=3*l.face && totalHaut(p,j)<v.seuilBonus) val += 5;
+    }
+    if(s===0) val = -coutBarrer(l);
+    if(!best || val>best.val) best = {l, s, val};
+  });
+  return best;
+}
+/* espérance d'un jeu de dés gardés, estimée par tirages */
+function evaluerGardes(p,j,valeurs,gardes,tirages){
+  let total = 0;
+  for(let k=0;k<tirages;k++){
+    const d = valeurs.map((v,i)=>gardes[i]?v:de6());
+    const c = meilleurCoup(p,j,d);
+    total += c ? c.val : 0;
+  }
+  return total/tirages;
+}
+function choisirGardes(p,j,valeurs){
+  const n = valeurs.length, tirages = n>5 ? 26 : 34;
+  let best = null;
+  for(let masque=0; masque<(1<<n); masque++){
+    const gardes = [];
+    for(let i=0;i<n;i++) gardes.push(!!(masque & (1<<i)));
+    const note = evaluerGardes(p,j,valeurs,gardes,tirages);
+    if(!best || note>best.note) best = {note, gardes};
+  }
+  return best.gardes;
+}
+const pause = ms => new Promise(r=>setTimeout(r,ms));
+
+/* le joueur virtuel prend la main tout seul dès que c'est son tour */
+let minuteurBot = null;
+let sauterAuto = false;      /* après un « Annuler », on laisse la main à l'humain */
+function planifierBot(delai){
+  clearTimeout(minuteurBot);
+  const p = partie;
+  if(!p || botJoue || vueFigee!==null) return;
+  if(sauterAuto){ sauterAuto = false; return; }
+  if(p.botAuto===false) return;
+  if(!$('#ecran-partie').classList.contains('actif')) return;
+  if(!$('#voile').hidden) return;                       /* pavé de saisie ouvert */
+  const j = joueurCourant(p);
+  if(!estBot(p,j) || casesRestantesJoueur(p,j)===0) return;
+  minuteurBot = setTimeout(jouerBot, delai==null ? 700 : delai);
+}
+
+async function jouerBot(){
+  clearTimeout(minuteurBot);
+  const p = partie, j = joueurCourant(p);
+  if(!p || botJoue || !estBot(p,j) || casesRestantesJoueur(p,j)===0) return;
+  if(!$('#ecran-partie').classList.contains('actif')) return;
+  botJoue = true;
+  reinitDes(p);
+  rendrePartie();
+  const d = etatDes(p);
+
+  for(let tour=1; tour<=3; tour++){
+    messageDes = tour===1 ? 'Lancer…' : 'Relance…';
+    const bouges = lancer(p);
+    rendrePartie(); animer(bouges);
+    await pause(520);
+    if(tour<3){
+      d.gardes = choisirGardes(p,j,d.valeurs);
+      const gardes = d.valeurs.filter((_,i)=>d.gardes[i]);
+      messageDes = gardes.length
+        ? 'Garde '+gardes.slice().sort((a,b)=>a-b).join(', ')+'.'
+        : 'Ne garde rien.';
+      rendrePartie();
+      await pause(650);
+      /* main déjà parfaite : inutile de relancer */
+      if(gardes.length===d.valeurs.length) break;
+    }
+  }
+
+  const coup = meilleurCoup(p,j,d.valeurs);
+  const ligne = coup ? coup.l : toutesLignes(p).find(l=>p.scores[j][l.id]==null);
+  const valeur = coup ? coup.s : 0;
+  messageDes = p.joueurs[j]+' inscrit '+valeur+' en « '+ligne.label+' »'+(valeur===0?' (case barrée)':'')+'.';
+  const nomBot = p.joueurs[j];
+  botJoue = false;
+  await poser(j, ligne, valeur);
+  messageDes = nomBot+' a inscrit '+valeur+' en « '+ligne.label+' ».';
+  rendreDes();
+  planifierBot(1200);
+}
+
+/* =====================================================================
+   8. FEUILLE DE SCORE
+   ===================================================================== */
+function rendrePartie(){
+  const p = partie, v = VARIANTES[p.variante];
+  const jc = joueurAffiche(p), fige = vueFigee!==null;
+  $('#titre-appli').firstChild.nodeValue = v.nom;
+  $('#sous-titre').textContent = p.joueurs[jc]+' · '+casesRestantesJoueur(p,jc)+' case'+(casesRestantesJoueur(p,jc)>1?'s':'')+' à remplir';
+
+  const meneur = p.joueurs.length>1 ? classement(p)[0] : null;
+  const avance = meneur && meneur.total>0 ? meneur.j : -1;
+
+  teinter(document.querySelector('.feuille-enveloppe'), jc);
+  /* barre des joueurs : on choisit qui est à l'écran */
+  const barre = $('#barre-joueurs'); barre.innerHTML='';
+  if(p.joueurs.length>1){
+    const prec = el('button','nav-j','‹');
+    prec.setAttribute('aria-label','Joueur précédent');
+    prec.onclick = ()=>changerJoueur(-1);
+    barre.appendChild(prec);
+    const bande = el('div','puces-joueurs');
+    [jc].forEach(j=>{
+      const nom = p.joueurs[j];
+      const fini = casesRestantesJoueur(p,j)===0;
+      const b = el('button','puce-j'+(j===jc?' encours':'')+(j===avance?' meneur':'')+(fini&&j!==jc?' fini':''));
+      b.setAttribute('aria-pressed', String(j===jc)); teinter(b,j);
+      b.appendChild(el('b',null,nom));
+      if(estBot(p,j)) b.appendChild(el('i','tag','IA'));
+      b.appendChild(el('em',null,String(totalGeneral(p,j))));
+      b.disabled = botJoue || fige;
+      b.onclick = ()=>{ if(j===p.tour) return; p.tour=j; reinitDes(p); messageDes=''; sauverDiscret(); rendrePartie(); };
+      bande.appendChild(b);
+    });
+    barre.appendChild(bande);
+    requestAnimationFrame(()=>{ const a=bande.querySelector('.encours'); if(a) bande.scrollTo({left:a.offsetLeft-(bande.clientWidth-a.offsetWidth)/2, behavior:'smooth'}); });
+    const suiv = el('button','nav-j','›');
+    suiv.setAttribute('aria-label','Joueur suivant');
+    suiv.onclick = ()=>changerJoueur(1);
+    barre.appendChild(suiv);
+  }
+
+  rendreDes();
+
+  /* en-tête : uniquement le joueur en cours */
+  const thead = $('#tete-feuille'); thead.innerHTML='';
+  const tr = el('tr');
+  const th0 = el('th','col-cat');
+  th0.appendChild(el('div','cat','Catégorie'));
+  tr.appendChild(th0);
+  const th = el('th','tete-joueur'+(jc===avance?' leader':''));
+  th.appendChild(el('div','nom',p.joueurs[jc]));
+  th.appendChild(el('div','cumul',String(totalGeneral(p,jc))));
+  tr.appendChild(th);
+  thead.appendChild(tr);
+
+  /* corps */
+  const tb = $('#corps-feuille'); tb.innerHTML='';
+
+  const blocTitre = (txt)=>{
+    const r = el('tr','entete-bloc '+(/haute/i.test(txt)?'entete-haut':'entete-bas'));
+    const c = el('td','col-cat',txt); r.appendChild(c);
+    r.appendChild(el('td'));
+    tb.appendChild(r);
+  };
+  const vedettes = ['yahtzee','yatzy','maxi','yams'];
+  const ligneSaisie = (l, bloc)=>{
+    const r = el('tr','bloc-'+bloc+(vedettes.includes(l.id)?' vedette':''));
+    const c = el('td','col-cat');
+    const cat = el('div','cat');
+    if(l.face && l.face<=6) cat.appendChild(faireDe(l.face));
+    cat.appendChild(document.createTextNode(l.label));
+    if(l.type==='fixe') cat.appendChild(el('span','val',l.valeur+' pts'));
+    c.appendChild(cat); r.appendChild(c);
+    const j = jc, nom = p.joueurs[j];
+    const td = el('td');
+    const val = p.scores[j][l.id];
+    const ouverte = caseOuverte(p,j,l);
+    /* une case déjà remplie n'est plus modifiable (sauf les compteurs : bonus Yahtzee, Yam's sec) ;
+       pour se corriger, il reste « Annuler » sur le dernier coup */
+    const figee = val!=null && !(l.type==='multiple' && l.face>6);
+    /* proposition calculée à partir des dés lancés */
+    const sugg = (val==null && ouverte && !p.desCaches && desLances(p)) ? scoreDe(p,l,etatDes(p).valeurs) : null;
+    const b = el('button','case'+(val==null?(sugg==null?' vide':''):(val===0?' zero':' remplie'))+(ouverte?'':' verrouillee')+(fige && dernierCoup && dernierCoup.j===j && dernierCoup.id===l.id ? ' flash':''));
+    b.textContent = val==null ? '' : String(val);
+    if(val==null && sugg!=null) b.appendChild(el('span','sugg'+(sugg===0?' nul':''), String(sugg)));
+    b.disabled = !ouverte || figee || botJoue || fige;
+    if(figee) b.classList.add('figee');
+    b.setAttribute('aria-label', nom+' — '+l.label+' — '+(val==null?(ouverte?'vide':'verrouillée'):val+' points'));
+    if(ouverte && !figee && !botJoue && !fige){ r.classList.add('cliquable'); r.onclick = ()=>ouvrirPave(j,l); }
+    td.appendChild(b); r.appendChild(td);
+    tb.appendChild(r);
+  };
+  const ligneTotal = (label, fn, cls, marqueBonus)=>{
+    const r = el('tr', cls||'total');
+    const c = el('td','col-cat'); c.appendChild(el('div','cat',label)); r.appendChild(c);
+    const td = el('td','lecture');
+    const val = fn(jc);
+    td.textContent = val;
+    if(marqueBonus && val>0) td.className='lecture bonus-atteint';
+    r.appendChild(td);
+    tb.appendChild(r);
+  };
+
+  blocTitre('Section haute');
+  v.haute.forEach(l=>ligneSaisie(l,'haut'));
+  ligneTotal('Sous-total', j=>totalHaut(p,j));
+  /* reste à faire pour décrocher le bonus */
+  (()=>{
+    const r = el('tr','total reste');
+    const c = el('td','col-cat');
+    c.appendChild(el('div','cat','Reste à faire'));
+    c.querySelector('.cat').appendChild(el('span','val','pour le bonus'));
+    r.appendChild(c);
+    const manque = resteBonus(p,jc);
+    const td = el('td','lecture'+(manque===0?' ok':''));
+    td.textContent = manque===0 ? 'Bonus acquis' : '−'+manque;
+    if(manque===0) td.style.fontSize='14px';
+    r.appendChild(td);
+    tb.appendChild(r);
+  })();
+  ligneTotal('Bonus ('+v.seuilBonus+' → '+v.valeurBonus+')', j=>bonus(p,j), 'total', true);
+  ligneTotal('Total haut', j=>totalHaut(p,j)+bonus(p,j), 'total total-haut');
+
+  blocTitre('Section basse');
+  lignesBasses(p).forEach(l=>ligneSaisie(l,'bas'));
+  ligneTotal('Total section basse', j=>totalBas(p,j), 'total total-bas');
+  ligneTotal('Total', j=>totalGeneral(p,j), 'grand-total');
+
+  const reste = casesRestantes(p);
+  const resteJ = casesRestantesJoueur(p,jc);
+  const rappels = [];
+  if(reste===0) rappels.push('Partie terminée. Consultez le classement.');
+  else {
+    rappels.push(p.options.ordreImpose
+      ? 'Ordre imposé : seule la prochaine case est ouverte. Il reste '+resteJ+' case'+(resteJ>1?'s':'')+' à '+p.joueurs[jc]+' ('+reste+' en tout).'
+      : 'Touchez une case pour inscrire le score de '+p.joueurs[jc]+'. Il lui reste '+resteJ+' case'+(resteJ>1?'s':'')+' ('+reste+' en tout).');
+    if(p.options.jokerObligatoire) rappels.push('Joker obligatoire : un Yahtzee refait va d\u2019abord dans sa case de section haute, si elle est libre.');
+  }
+  $('#note-partie').textContent = rappels.join(' ');
+  $('#btn-annuler').classList.toggle('cache', !dernierCoup);
+  ajusterFeuille();
+  $('#btn-classement').textContent = reste===0 ? 'Voir le classement' : 'Classement provisoire';
+  planifierBot();
+}
+
+/* Calcule la hauteur de ligne pour que toute la feuille tienne à l'écran. */
+function ajusterFeuille(){
+  const ecran = $('#ecran-partie');
+  if(!ecran.classList.contains('actif') || !partie) return;
+  const env = document.querySelector('.feuille-enveloppe');
+  const lignes = [...$('#corps-feuille').rows];
+  const nBloc = lignes.filter(r=>r.classList.contains('entete-bloc')).length;
+  const nNormales = lignes.length - nBloc;
+  const unites = nNormales + nBloc*0.55 + 1.5;          // + en-tête des joueurs
+  const haut = env.getBoundingClientRect().top + window.scrollY;
+  const bas  = document.querySelector('#ecran-partie .principal').offsetHeight;
+  const note = $('#note-partie').offsetHeight + 8;
+  const dispo = window.innerHeight - haut - bas - note - 22;
+  const h = Math.max(21, Math.min(52, Math.floor(dispo/unites)));
+  const st = env.style;
+  st.setProperty('--h',  h+'px');
+  st.setProperty('--f1', Math.max(13, Math.min(21, Math.round(h*0.46)))+'px');
+  st.setProperty('--f2', Math.max(16, Math.min(27, Math.round(h*0.56)))+'px');
+  st.setProperty('--f4', Math.max(18, Math.min(30, Math.round(h*0.62)))+'px');
+  st.setProperty('--ps', Math.max(.55, Math.min(1, (h-4)/20)).toFixed(2));
+  st.setProperty('--pad', Math.max(3, Math.round(h*0.14))+'px');
+  st.setProperty('--padb', Math.max(2, Math.round(h*0.1))+'px');
+  st.setProperty('--wcat', (window.innerWidth<560 ? 136 : 180)+'px');
+}
+window.addEventListener('resize', ajusterFeuille);
+window.addEventListener('orientationchange', ()=>setTimeout(ajusterFeuille,200));
+
+/* =====================================================================
+   9. PAVÉ DE SAISIE
+   ===================================================================== */
+function ouvrirPave(j,l){
+  saisie = {j, l};
+  teinter(document.querySelector('.pave'), j);
+  $('#pave-titre').textContent = l.label;
+  $('#pave-qui').textContent = partie.joueurs[j];
+  $('#pave-aide').textContent = l.aide || '';
+  $('#pave-erreur').textContent = '';
+  const puces = $('#pave-puces'); puces.innerHTML='';
+
+  const inscrire = v => { poser(j,l,v); fermerPave(); };
+
+  /* ce que valent les dés en cours, s'il y en a */
+  if(!partie.desCaches && desLances(partie)){
+    const s = scoreDe(partie, l, etatDes(partie).valeurs);
+    if(s!=null){
+      const b = el('button','puce calcule'+(s===0?' rien':''));
+      b.appendChild(document.createTextNode(s===0 ? 'Barrer (0)' : s+(s>1?' points':' point')));
+      b.appendChild(el('small',null, s===0 ? 'la combinaison n’y est pas' : 'd’après vos dés'));
+      b.onclick = ()=>inscrire(s);
+      puces.appendChild(b);
+    }
+  }
+
+  if(l.type==='multiple'){
+    for(let k=0;k<=Math.round(l.max/l.face);k++){
+      const b = el('button','puce', String(k*l.face));
+      b.onclick = ()=>inscrire(k*l.face);
+      puces.appendChild(b);
+    }
+  } else if(l.type==='fixe'){
+    const b = el('button','puce', String(l.valeur));
+    b.onclick = ()=>inscrire(l.valeur); puces.appendChild(b);
+    const z = el('button','puce barrer','Barrer (0)');
+    z.onclick = ()=>inscrire(0); puces.appendChild(z);
+  } else { /* somme */
+    for(let v=l.min; v<=l.max; v+=l.pas){
+      const b = el('button','puce', String(v));
+      b.onclick = ()=>inscrire(v);
+      puces.appendChild(b);
+    }
+    const z = el('button','puce barrer','Barrer (0)');
+    z.onclick = ()=>inscrire(0); puces.appendChild(z);
+  }
+
+  $('#voile').hidden = false;
+}
+function fermerPave(){ $('#voile').hidden = true; saisie=null; planifierBot(); }
+
+function changerJoueur(sens){
+  if(botJoue || vueFigee!==null || glisse) return;
+  partie.tour = joueurSuivant(partie, joueurCourant(partie), sens);
+  reinitDes(partie); messageDes='';
+  sauverDiscret();
+  glisser(sens, rendrePartie);
+}
+
+async function poser(j,l,valeur){
+  const nouvelle = partie.scores[j][l.id]==null;
+  dernierCoup = { j, id:l.id, avant: partie.scores[j][l.id] ?? null, label:l.label, tourAvant: joueurCourant(partie) };
+  partie.scores[j][l.id] = valeur;
+  messageDes = '';
+  reinitDes(partie);
+  /* on passe la main au joueur suivant après une case nouvellement remplie */
+  if(nouvelle && partie.joueurs.length>1 && casesRestantes(partie)>0){
+    partie.tour = joueurSuivant(partie, j, 1);
+    if(partie.tour!==j) figerVue(j);
+  }
+  partie.maj = Date.now();
+  await Store.ecrire(parties);
+  rendrePartie();
+  if(casesRestantes(partie)===0){ cacherToast(); setTimeout(()=>{ rendreFin(); montrer('fin'); }, 400); }
+  else {
+    const qui = partie.joueurs[j];
+    let msg = qui+' · '+l.label+' : '+(valeur===0 ? 'barré' : valeur+' pt'+(valeur>1?'s':''));
+    if(nouvelle && partie.joueurs.length>1) msg += ' — à '+partie.joueurs[joueurCourant(partie)]+' de jouer';
+    teinter($('#toast'), j);
+    afficherToast(msg, !estBot(partie,j));
+  }
+}
+
+/* ---- confirmation discrète, avec annulation à portée de pouce ---- */
+let minuteurToast = null;
+function afficherToast(msg, avecAnnuler){
+  const t = $('#toast');
+  $('#toast-txt').textContent = msg;
+  $('#toast-annuler').style.display = avecAnnuler ? '' : 'none';
+  t.hidden = false;
+  t.classList.remove('visible'); void t.offsetWidth; t.classList.add('visible');
+  clearTimeout(minuteurToast);
+  minuteurToast = setTimeout(cacherToast, 5000);
+}
+function cacherToast(){
+  clearTimeout(minuteurToast);
+  const t = $('#toast'); if(t){ t.hidden = true; t.classList.remove('visible'); }
+}
+
+async function annulerDernier(){
+  if(!dernierCoup) return;
+  cacherToast(); annulerBascule();
+  const {j,id:lid,avant,tourAvant} = dernierCoup;
+  if(avant==null) delete partie.scores[j][lid];
+  else partie.scores[j][lid] = avant;
+  if(typeof tourAvant==='number') partie.tour = tourAvant;
+  dernierCoup = null;
+  reinitDes(partie); messageDes=''; sauterAuto = true;
+  partie.maj = Date.now();
+  await Store.ecrire(parties);
+  rendrePartie();
+}
+
+/* =====================================================================
+   9 bis. RÈGLES
+   ===================================================================== */
+let retourDepuisRegles = 'accueil';
+
+function rendreRegles(cle, options){
+  const v = VARIANTES[cle];
+  $('#titre-regles').textContent = v.nom;
+  $('#chapo-regles').textContent = v.resume;
+  const box = $('#corps-regles'); box.innerHTML='';
+
+  const bloc = (titre, entrees)=>{
+    if(!entrees.length) return;
+    box.appendChild(el('div','etiquette', titre));
+    const c = el('div','carte');
+    entrees.forEach(([t,txt],i)=>{
+      const item = el('div','regle');
+      item.appendChild(el('h3',null,t));
+      item.appendChild(el('p',null,txt));
+      c.appendChild(item);
+    });
+    box.appendChild(c);
+  };
+
+  bloc('Le déroulement, commun à toutes les variantes', REGLES_COMMUNES);
+  bloc('Ce qui est propre à cette variante', REGLES[cle] || []);
+
+  const actives = Object.keys(options||{})
+    .filter(id=>options[id] && REGLES_OPTIONS[id])
+    .map(id=>REGLES_OPTIONS[id]);
+  bloc('Options activées', actives);
+
+  box.appendChild(el('div','etiquette','Le détail des cases'));
+  const tableau = el('div','carte');
+  const p = {variante:cle, options:options||{}};
+  toutesLignes(p).forEach(l=>{
+    const r = el('div','regle-case');
+    const g = el('span','regle-nom');
+    if(l.face && l.face<=6) g.appendChild(faireDe(l.face));
+    g.appendChild(document.createTextNode(l.label));
+    r.appendChild(g);
+    let d;
+    if(l.type==='fixe') d = l.valeur+' points';
+    else if(l.type==='multiple' && l.face<=6) d = '0 à '+l.max+', par '+l.face;
+    else if(l.type==='multiple') d = 'par '+l.face;
+    else d = l.min+' à '+l.max+(l.pas>1?', par '+l.pas:'');
+    r.appendChild(el('span','regle-val', d));
+    tableau.appendChild(r);
+  });
+  tableau.appendChild(el('div','regle-case regle-bonus'));
+  const bl = tableau.lastChild;
+  bl.appendChild(el('span','regle-nom','Bonus section haute'));
+  bl.appendChild(el('span','regle-val', v.valeurBonus+' points à '+v.seuilBonus));
+  box.appendChild(tableau);
+}
+
+function ouvrirRegles(){
+  const enPartie = $('#ecran-partie').classList.contains('actif');
+  retourDepuisRegles = enPartie ? 'partie' : 'creation';
+  rendreRegles(enPartie ? partie.variante : brouillon.variante,
+               enPartie ? partie.options   : brouillon.options);
+  montrer('regles');
+}
+
+/* =====================================================================
+   10. CLASSEMENT
+   ===================================================================== */
+function rendreFin(){
+  const p = partie, fini = casesRestantes(p)===0;
+  const rang = classement(p);
+  $('#titre-fin').textContent = fini ? 'Partie terminée' : 'Classement provisoire';
+  $('#chapo-fin').textContent = fini
+    ? (rang.length>1 && rang[0].total===rang[1].total
+        ? 'Égalité en tête à '+rang[0].total+' points.'
+        : rang[0].nom+' l’emporte avec '+rang[0].total+' points.')
+    : 'Il reste '+casesRestantes(p)+' case(s) à remplir.';
+  const gm = mancheGagnee(p);
+  if(p.manche && p.manche.nb>1){
+    const v = victoiresManche(p), c = cibleManche(p.manche.nb);
+    const score = p.joueurs.map((n,j)=>n+' '+v[j]).join(' · ');
+    let txt = 'Manche en '+p.manche.nb+' parties (premier à '+c+') — partie '+p.manche.numero+'. '+score+'.';
+    if(gm>=0) txt = '🏆 '+p.joueurs[gm]+' remporte la manche ('+v[gm]+' parties sur '+p.manche.nb+'). '+score+'.';
+    $('#chapo-fin').textContent += ' '+txt;
+  }
+  $('#btn-rejouer').textContent = gm>=0 ? 'Nouvelle manche, mêmes joueurs'
+    : (p.manche && p.manche.nb>1 ? 'Partie suivante' : 'Rejouer avec les mêmes joueurs');
+  const ul = $('#podium'); ul.innerHTML='';
+  rang.forEach((r,i)=>{
+    const li = teinter(el('li', i===0 && fini ? 'premier' : ''), r.j);
+    li.appendChild(el('span','place', String(i+1)));
+    li.appendChild(el('span','j', r.nom));
+    li.appendChild(el('span','pts', String(r.total)));
+    ul.appendChild(li);
+  });
+}
+
+/* =====================================================================
+   11. ÉVÉNEMENTS
+   ===================================================================== */
+$('#btn-nouvelle').onclick = ()=>{
+  const v = VARIANTES[brouillon.variante];
+  brouillon.options = {};
+  optionsDe(brouillon.variante).forEach(o=>brouillon.options[o.id]=o.defaut);
+  /* on repart avec les joueurs de la dernière partie */
+  const vides = !brouillon.joueurs.some(n=>n.trim());
+  if(vides && Carnet.donnees.dernier.length){
+    brouillon.joueurs = [...Carnet.donnees.dernier];
+    brouillon.bots = [...(Carnet.donnees.derniersBots||[])];
+  }
+  if(!brouillon.joueurs.length) brouillon.joueurs=['',''];
+  $('#titre-appli').firstChild.nodeValue='Nouvelle partie';
+  $('#sous-titre').textContent='Règle, joueurs, options';
+  rendreCreation(); montrer('creation');
+};
+$('#btn-ajout-joueur').onclick = ()=>{
+  if(brouillon.joueurs.length>=8){ $('#erreur-creation').textContent='Huit joueurs au maximum.'; return; }
+  brouillon.joueurs.push(''); brouillon.bots.push(false); rendreCreation();
+  const inputs = $('#liste-joueurs').querySelectorAll('input');
+  inputs[inputs.length-1].focus();
+};
+$('#btn-annule-creation').onclick = ()=>{ rendreAccueil(); montrer('accueil'); };
+$('#btn-lancer').onclick = ()=>lancerPartie();
+$('#btn-retour').onclick = ()=>{ partie=null; dernierCoup=null; rendreAccueil(); montrer('accueil'); };
+$('#btn-annuler').onclick = annulerDernier;
+$('#toast-annuler').onclick = annulerDernier;
+$('#btn-classement').onclick = ()=>{ rendreFin(); montrer('fin'); };
+$('#btn-revenir-feuille').onclick = ()=>{ rendrePartie(); montrer('partie'); };
+$('#btn-rejouer').onclick = ()=>{
+  const prec = partie;
+  brouillon = { variante:prec.variante, joueurs:[...prec.joueurs], bots:[...(prec.bots||[])], options:{...prec.options}, manche:(prec.manche?prec.manche.nb:1) };
+  /* à deux joueurs, le vainqueur de la partie terminée commence la suivante ;
+     en cas d'égalité, c'est l'autre joueur qui n'avait pas commencé */
+  let opts;
+  if(prec.joueurs.length===2 && casesRestantes(prec)===0){
+    const r = classement(prec);
+    if(r[0].total!==r[1].total){
+      opts = { premier:r[0].j, annonce:r[0].nom+' commence : vainqueur de la partie précédente' };
+    } else {
+      const autre = 1-(prec.premier||0);
+      opts = { premier:autre, annonce:'Égalité : '+prec.joueurs[autre]+' commence, l’autre a commencé la partie précédente' };
+    }
+  }
+  /* manche en cours : on enchaîne la partie suivante en reportant les victoires */
+  if(prec.manche && prec.manche.nb>1 && casesRestantes(prec)===0 && mancheGagnee(prec)<0){
+    opts = opts || { premier:prec.premier||0 };
+    opts.manche = { id:prec.manche.id, nb:prec.manche.nb, numero:prec.manche.numero+1, vict:victoiresManche(prec) };
+  }
+  lancerPartie(opts);
+};
+$('#btn-supprimer').onclick = async ()=>{
+  if(!await dialogue('Supprimer définitivement cette partie ?')) return;
+  parties = parties.filter(x=>x.id!==partie.id);
+  await Store.ecrire(parties);
+  partie=null; dernierCoup=null; rendreAccueil(); montrer('accueil');
+};
+$('#btn-regles').onclick = ouvrirRegles;
+
+/* ---------- plein écran ---------- */
+(function(){
+  const btn = $('#btn-plein-ecran'), ico = $('#ico-plein-ecran');
+  const racine = document.documentElement;
+  const peutPleinEcran = !!(racine.requestFullscreen || racine.webkitRequestFullscreen);
+  if(!peutPleinEcran) return; // iPhone : utiliser « Sur l'écran d'accueil »
+  btn.classList.remove('cache');
+  const actif = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+  const maj = () => {
+    ico.textContent = actif() ? '✕' : '⛶';
+    btn.setAttribute('aria-label', actif() ? 'Quitter le plein écran' : 'Plein écran');
+  };
+  btn.onclick = () => {
+    try{
+      if(actif()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      else (racine.requestFullscreen || racine.webkitRequestFullscreen).call(racine);
+    }catch(e){}
+  };
+  document.addEventListener('fullscreenchange', maj);
+  document.addEventListener('webkitfullscreenchange', maj);
+  maj();
+})();
+$('#btn-ferme-regles').onclick = ()=>{
+  if(retourDepuisRegles==='partie'){ rendrePartie(); montrer('partie'); }
+  else { rendreCreation(); montrer('creation'); }
+};
+$('#pave-fermer').onclick = fermerPave;
+$('#voile').onclick = e => { if(e.target.id==='voile') fermerPave(); };
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !$('#voile').hidden) fermerPave(); });
+
+/* ---- export / import ---- */
+function messageTransfert(txt, ok){
+  const p = $('#msg-transfert');
+  p.textContent = txt;
+  p.style.color = ok ? 'var(--feutre)' : 'var(--biffe)';
+  if(ok) setTimeout(()=>{ p.textContent=''; }, 5000);
+}
+
+$('#btn-export').onclick = ()=>{
+  if(!parties.length){ messageTransfert('Aucune partie à exporter pour l’instant.', false); return; }
+  const paquet = { appli:'bloc-de-score', version:1, exporte:Date.now(), parties, carnet:Carnet.donnees };
+  const url = URL.createObjectURL(new Blob([JSON.stringify(paquet,null,2)],{type:'application/json'}));
+  const a = document.createElement('a');
+  const d = new Date();
+  const jour = d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  a.href = url; a.download = 'parties-yatzee-'+jour+'.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 1000);
+  messageTransfert(parties.length+' partie(s) exportée(s).', true);
+};
+
+$('#btn-import').onclick = ()=>{ $('#champ-import').value=''; $('#champ-import').click(); };
+
+$('#champ-import').onchange = async e => {
+  const fichier = e.target.files[0];
+  if(!fichier) return;
+  let paquet;
+  try{ paquet = JSON.parse(await fichier.text()); }
+  catch(err){ messageTransfert('Fichier illisible — ce n’est pas un export valide.', false); return; }
+  if(paquet.appli!=='bloc-de-score' || !Array.isArray(paquet.parties)){
+    messageTransfert('Ce fichier ne vient pas du bloc de score.', false); return;
+  }
+  let ajoutees=0, majs=0;
+  paquet.parties.forEach(p=>{
+    if(!p || !p.id || !VARIANTES[p.variante] || !Array.isArray(p.joueurs)) return;
+    const i = parties.findIndex(x=>x.id===p.id);
+    if(i===-1){ parties.push(p); ajoutees++; }
+    else if((p.maj||0) > (parties[i].maj||0)){ parties[i]=p; majs++; }
+  });
+  if(paquet.carnet && Array.isArray(paquet.carnet.noms)){
+    const vus = new Set(Carnet.donnees.noms.map(n=>n.toLowerCase()));
+    Carnet.donnees.noms = [...Carnet.donnees.noms, ...paquet.carnet.noms.filter(n=>n && !vus.has(n.toLowerCase()))].slice(0,20);
+    if(!Carnet.donnees.dernier.length && Array.isArray(paquet.carnet.dernier)) Carnet.donnees.dernier = paquet.carnet.dernier;
+    await Carnet.ecrire();
+  }
+  await Store.ecrire(parties);
+  rendreAccueil();
+  messageTransfert(ajoutees+' partie(s) ajoutée(s), '+majs+' mise(s) à jour.', true);
+};
+
+/* =====================================================================
+   12. DÉMARRAGE
+   ===================================================================== */
+(async ()=>{
+  parties = await Store.lire();
+  await Carnet.lire();
+  rendreAccueil();
+  montrer('accueil');
+})();
+</script>
+</body>
+</html>

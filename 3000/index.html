@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le 3000 — compteur de points</title>
+
+<!-- Installation sur l'écran d'accueil -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Le 3000">
+<meta name="application-name" content="Le 3000">
+<meta name="theme-color" content="#12402F">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="icon" href="./icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Karla:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --felt:#12402F;
+  --felt-2:#17513B;
+  --felt-3:#0C2C20;
+  --bone:#F2EDE1;
+  --brass:#D8A82B;
+  --pip:#A82F27;
+  --ink:#081C15;
+  --muted:rgba(242,237,225,.62);
+  --line:rgba(242,237,225,.16);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(120% 80% at 50% -10%, var(--felt-2) 0%, var(--felt) 45%, var(--felt-3) 100%);
+  background-attachment:fixed;
+  color:var(--bone);
+  font-family:"Karla",system-ui,sans-serif;
+  font-size:16px;line-height:1.45;
+  min-height:100dvh;
+  -webkit-tap-highlight-color:transparent;
+}
+.wrap{max-width:560px;margin:0 auto;padding:20px 16px 48px}
+
+/* ---------- type ---------- */
+h1,h2,.num{font-family:"Anton",Impact,sans-serif;font-weight:400;letter-spacing:.01em;text-transform:uppercase}
+h1{font-size:clamp(38px,13vw,60px);line-height:.92;margin:0}
+h1 .thin{display:block;font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.34em;color:var(--brass);text-transform:uppercase;margin-bottom:10px}
+h2{font-size:14px;letter-spacing:.18em;color:var(--muted);margin:0 0 10px}
+.mono{font-family:"Space Mono",monospace}
+.hint{font-size:13px;color:var(--muted)}
+
+/* ---------- surfaces ---------- */
+.card{
+  background:rgba(255,255,255,.05);
+  border:1px solid var(--line);
+  border-radius:14px;padding:16px;margin-bottom:14px;
+}
+.rule{height:1px;background:var(--line);margin:16px 0}
+
+/* ---------- controls ---------- */
+button{font-family:inherit;font-size:15px;cursor:pointer;border-radius:10px;border:1px solid var(--line);
+  background:rgba(255,255,255,.06);color:var(--bone);padding:12px 14px;transition:transform .08s ease,background .15s ease}
+button:active{transform:scale(.97)}
+button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.btn-brass{background:var(--brass);color:#20180A;border-color:var(--brass);font-weight:700}
+.btn-danger{background:var(--pip);border-color:var(--pip);color:#fff;font-weight:700}
+.btn-ghost{background:transparent}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>*{flex:1}
+input[type=text],input[type=number]{
+  font-family:inherit;font-size:16px;width:100%;padding:12px;border-radius:10px;
+  border:1px solid var(--line);background:rgba(0,0,0,.22);color:var(--bone)}
+input:focus{outline:2px solid var(--brass);outline-offset:1px}
+label.opt{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:14px;cursor:pointer}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;padding:9px 4px;font-size:13px}
+.seg button[aria-pressed=true]{background:var(--bone);color:var(--ink);border-color:var(--bone);font-weight:700}
+
+/* ---------- dice ---------- */
+.dice-row{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+.die{
+  position:relative;aspect-ratio:1;border-radius:12px;padding:0;overflow:hidden;
+  background:var(--bone);border:1px solid rgba(0,0,0,.2);
+  box-shadow:0 3px 0 rgba(0,0,0,.28);
+  display:block;
+}
+.die:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.28)}
+
+/* ---------- pot ---------- */
+.pot{text-align:center;padding:22px 16px 18px;border:1px solid var(--line);border-radius:14px;
+  background:linear-gradient(180deg,rgba(216,168,43,.14),rgba(216,168,43,0));margin-bottom:14px}
+.pot .num{font-size:76px;line-height:.85;color:var(--brass);display:block}
+.pot.risk .num{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.62}}
+.pot small{font-family:"Space Mono",monospace;font-size:10.5px;letter-spacing:.28em;color:var(--muted);text-transform:uppercase}
+.turnlog{font-family:"Space Mono",monospace;font-size:12px;color:var(--muted);margin-top:10px;min-height:18px;word-break:break-word}
+
+/* ---------- scoreboard ---------- */
+.player{display:flex;align-items:baseline;gap:12px;padding:11px 12px;border-radius:10px;margin-bottom:6px;
+  background:rgba(0,0,0,.16);border-left:3px solid transparent}
+.player.active{background:rgba(216,168,43,.13);border-left-color:var(--brass)}
+.player .nm{flex:1;font-weight:700;font-size:15px}
+.player .sc{font-family:"Anton",sans-serif;font-size:24px}
+.player .bar{height:3px;background:var(--brass);border-radius:2px;margin-top:6px}
+.tag{font-family:"Space Mono",monospace;font-size:10px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+
+.banner{background:var(--pip);color:#fff;padding:10px 12px;border-radius:10px;font-size:14px;margin-bottom:12px}
+.banner.info{background:rgba(216,168,43,.16);border:1px solid rgba(216,168,43,.4);color:var(--bone)}
+.win{text-align:center;padding:26px 16px}
+.win .num{font-size:54px;color:var(--brass);display:block;margin:8px 0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- feuille de règles ---------- */
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(6,22,16,.94);backdrop-filter:blur(6px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.sheet[hidden]{display:none}
+.sheet-inner{max-width:560px;margin:0 auto;padding:0 16px 56px}
+.sheet-head{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;
+  padding:14px 0;background:rgba(6,22,16,.96);border-bottom:1px solid var(--line);margin-bottom:20px}
+.sheet-body h2{color:var(--brass);font-size:13px;letter-spacing:.2em;margin-bottom:10px}
+.sheet-body h3{font-family:"Karla",sans-serif;font-size:15px;font-weight:700;margin:0 0 4px}
+.sheet-body p{margin:0 0 10px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:12px}
+.tbl td{padding:8px 0;border-bottom:1px solid var(--line)}
+.tbl td:last-child{text-align:right;font-family:"Space Mono",monospace;color:var(--brass);white-space:nowrap}
+.steps{margin:0;padding-left:20px;font-size:14.5px;color:var(--muted)}
+.steps li{margin-bottom:9px}
+.steps strong{color:var(--bone)}
+.var{border-left:2px solid var(--brass);padding:2px 0 2px 14px;margin-bottom:18px}
+.var p{font-size:14px;color:var(--muted);margin:0}
+
+/* ---------- table de jeu ---------- */
+.roll{width:100%;padding:20px;font-size:19px;margin-bottom:12px}
+.table{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;background:rgba(0,0,0,.14)}
+.hand{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-bottom:14px}
+.die.big{flex:0 0 auto;width:62px;height:62px;aspect-ratio:auto;padding:0}
+.die.big.sel{background:var(--brass);transform:translateY(-6px);box-shadow:0 8px 0 rgba(0,0,0,.3)}
+
+.die[disabled]{opacity:.55}
+.verdict{text-align:center;font-size:14.5px;color:var(--muted);margin:0 0 12px;min-height:21px}
+.verdict strong{color:var(--brass);font-family:"Space Mono",monospace}
+.verdict.bad{color:#F0A9A4;font-weight:700}
+button[disabled]{opacity:.4;cursor:not-allowed}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<div id="sheet" class="sheet" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Règles du jeu">
+  <div class="sheet-inner">
+    <div class="sheet-head">
+      <span class="tag">Règles</span>
+      <button id="sheetClose" class="btn-ghost" style="padding:8px 14px">Fermer</button>
+    </div>
+    <div class="sheet-body">
+      <h1 style="font-size:34px;margin-bottom:14px">Le 3000</h1>
+      <p class="hint">Cinq dés, un pot qui grossit à chaque lancer, et une seule question&nbsp;: on encaisse, ou on relance&nbsp;? Premier joueur à atteindre l'objectif.</p>
+
+      <h2 style="margin-top:26px">Ce qui marque</h2>
+      <table class="tbl">
+        <tr><td>Chaque 1</td><td>100</td></tr>
+        <tr><td>Chaque 5</td><td>50</td></tr>
+        <tr><td>2, 3, 4, 6 isolés</td><td>0</td></tr>
+        <tr><td>Brelan de 1</td><td>1000</td></tr>
+        <tr><td>Brelan de 2</td><td>200</td></tr>
+        <tr><td>Brelan de 3</td><td>300</td></tr>
+        <tr><td>Brelan de 4</td><td>400</td></tr>
+        <tr><td>Brelan de 5</td><td>500</td></tr>
+        <tr><td>Brelan de 6</td><td>600</td></tr>
+        <tr><td>Carré (4 identiques)</td><td>brelan ×2</td></tr>
+        <tr><td>Quinté (5 identiques)</td><td>brelan ×4</td></tr>
+        <tr><td>Suite 1-2-3-4-5 ou 2-3-4-5-6</td><td>500</td></tr>
+      </table>
+      <p class="hint" style="font-size:13px">Une combinaison ne compte que si elle sort <em>en un seul lancer</em>. Trois 1 obtenus en deux jets valent 300, pas 1000.</p>
+
+      <h2 style="margin-top:26px">Le déroulement d'un tour</h2>
+      <ol class="steps">
+        <li>Vous lancez les cinq dés.</li>
+        <li>Vous mettez de côté <strong>au moins un dé qui marque</strong>, et ses points vont dans le pot du tour.</li>
+        <li>Vous choisissez&nbsp;: <strong>banquer</strong> (le pot rejoint votre score, définitivement) ou <strong>relancer</strong> les dés restants pour faire grossir le pot.</li>
+        <li>Si un lancer ne sort <strong>aucun dé qui marque</strong>, le tour s'arrête et tout le pot est perdu.</li>
+        <li>Si les cinq dés marquent, vous récupérez les cinq dés et continuez à cumuler sur le même tour.</li>
+      </ol>
+
+      <h2 style="margin-top:26px">L'ouverture</h2>
+      <p class="hint">Tant qu'un joueur n'a pas marqué, il doit réunir un montant minimum <em>en un seul tour</em> pour entrer en jeu. En dessous, il ne peut pas banquer et repart à zéro. 300 et 500 sont les seuils les plus courants&nbsp;; l'application vous laisse fixer le vôtre, ou le désactiver avec 0.</p>
+
+      <h2 style="margin-top:26px">La fin de partie</h2>
+      <p class="hint">Par défaut, le premier joueur qui atteint ou dépasse l'objectif gagne immédiatement. C'est le point à trancher avant de commencer, car les tables ne jouent pas toutes pareil — voir les variantes.</p>
+
+      <div class="rule"></div>
+      <h2>Les variantes</h2>
+      <p class="hint" style="margin-bottom:18px">Ce jeu appartient à la famille du 5000 et du 10&nbsp;000, et chaque table a ses habitudes. Mettez-vous d'accord au premier tour plutôt qu'au moment où quelqu'un s'approche de la victoire.</p>
+
+      <div class="var">
+        <h3>Le score exact</h3>
+        <p>Il faut tomber pile sur l'objectif. Un tour qui ferait dépasser ne compte pas et les points sont perdus&nbsp;: la fin de partie devient un exercice de dosage, où l'on s'arrête volontairement sur un petit 50. Activable dans les réglages.</p>
+      </div>
+      <div class="var">
+        <h3>Le tour de riposte</h3>
+        <p>Quand un joueur atteint l'objectif, les autres ont droit à un dernier tour pour le dépasser. Le plus haut score l'emporte. Ça évite qu'un joueur gagne juste parce qu'il jouait en premier.</p>
+      </div>
+      <div class="var">
+        <h3>Le vol du pot</h3>
+        <p>Le joueur suivant peut reprendre les dés restants du joueur précédent, avec son pot, au lieu de repartir de cinq dés. Très risqué, très rapide&nbsp;: la partie s'accélère beaucoup.</p>
+      </div>
+      <div class="var">
+        <h3>Le troisième échec</h3>
+        <p>Trois tours perdus d'affilée coûtent 500 points au score déjà banqué. De quoi calmer ceux qui relancent toujours.</p>
+      </div>
+      <div class="var">
+        <h3>Le rebond à zéro</h3>
+        <p>Si les cinq dés sortent sans rien marquer, le joueur perd non seulement son pot mais aussi la totalité de son score. Brutal, à réserver aux parties courtes.</p>
+      </div>
+      <div class="var">
+        <h3>La relance obligatoire</h3>
+        <p>Tant qu'il reste un seul dé en main, on ne peut pas banquer&nbsp;: il faut le relancer. Le dernier dé qui marque relance les cinq.</p>
+      </div>
+      <div class="var">
+        <h3>Les paires</h3>
+        <p>Trois paires en un lancer valent 750, et deux brelans 1500. Variantes fréquentes chez ceux qui viennent du 10&nbsp;000.</p>
+      </div>
+      <div class="var">
+        <h3>L'objectif</h3>
+        <p>3000 fait une partie d'environ vingt minutes à quatre. 5000 et 10&nbsp;000 allongent nettement, et rendent l'ouverture presque anecdotique.</p>
+      </div>
+      <p class="hint" style="margin-top:22px;font-size:13px">L'application compte les points&nbsp;: les variantes qui modifient le calcul (paires, malus) se saisissent avec le bouton «&nbsp;Saisir un montant&nbsp;», en mode dés réels.</p>
+
+      <div class="rule"></div>
+      <h2>Dés virtuels ou dés réels</h2>
+      <p class="hint">Deux modes, au choix dans les réglages.</p>
+      <div class="var">
+        <h3>Dés virtuels</h3>
+        <p>L'application lance les dés. Vous touchez ceux que vous gardez&nbsp;: elle calcule la combinaison, refuse une sélection qui contient un dé sans valeur, relance automatiquement les cinq dés quand tous ont marqué, et déclare le tour perdu quand rien ne sort.</p>
+      </div>
+      <div class="var">
+        <h3>Dés réels</h3>
+        <p>Vous lancez vos propres dés autour de la table&nbsp;; l'application ne fait que tenir les comptes, avec les boutons de saisie. C'est le mode à choisir pour les variantes qu'elle ne calcule pas.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* boîtes de dialogue dans la page (confirm/prompt sont bloqués dans certains cadres) */
+function dialogue(texte, saisie){
+  return new Promise(res=>{
+    const d=document.createElement('dialog'), f=document.createElement('form'), p=document.createElement('p'), r=document.createElement('div');
+    d.style.cssText='border:0;border-radius:16px;padding:18px;width:min(320px,90vw);background:#fff;color:#111;font:16px system-ui,sans-serif';
+    f.method='dialog'; p.textContent=texte; p.style.margin='0 0 14px'; f.append(p);
+    let i; if(saisie){ i=document.createElement('input'); i.type='number'; i.style.cssText='width:100%;font:inherit;padding:10px;margin-bottom:14px'; f.append(i); }
+    r.style.cssText='display:flex;gap:8px';
+    for(const [t,v] of [['Annuler','non'],['OK','oui']]){
+      const b=document.createElement('button'); b.textContent=t; b.value=v;
+      b.style.cssText='flex:1;min-height:44px;font:inherit;border-radius:10px;border:1px solid #999;background:'+(v==='oui'?'#111;color:#fff':'#eee;color:#111');
+      r.append(b);
+    }
+    if(i) i.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); d.close('oui'); } };
+    f.append(r); d.append(f); document.body.append(d);
+    d.onclose=()=>{ const ok=d.returnValue==='oui'; d.remove(); res(saisie ? (ok?i.value:null) : ok); };
+    d.showModal();
+  });
+}
+</script>
+<script>
+const app = document.getElementById('app');
+let MULT = 1;
+
+/* ---------- sauvegarde locale ---------- */
+const KEY = 'les3000:v1';
+function save(){
+  try{
+    localStorage.setItem(KEY, JSON.stringify({
+      phase:S.phase, names:S.names, players:S.players,
+      target:S.target, entry:S.entry, exact:S.exact,
+      current:S.current, pot:S.pot, log:S.log,
+      virtual:S.virtual, pending:S.pending, hand:S.hand, sel:S.sel, dead:S.dead,
+      winner:S.winner, snapshots:S.snapshots
+    }));
+  }catch(e){/* stockage indisponible : la partie reste en mémoire */}
+}
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(!raw) return false;
+    const d = JSON.parse(raw);
+    if(!d || !d.phase || !Array.isArray(d.players)) return false;
+    Object.assign(S, d);
+    S.msg = d.phase === 'play' ? 'Partie reprise là où vous l\'aviez laissée.' : '';
+    S.msgKind = 'info';
+    return true;
+  }catch(e){ return false }
+}
+function clearSave(){ try{ localStorage.removeItem(KEY) }catch(e){} }
+const S = {
+  phase:'setup',
+  names:['',''],
+  players:[],
+  target:3000, entry:0, exact:false, virtual:true,
+  pending:5, hand:null, sel:[], dead:false, hot:false,
+  current:0, pot:0, log:[], msg:'', msgKind:'', winner:null,
+  snapshots:[]
+};
+const PIPS = {1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]};
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* Les points sont des pastilles positionnées en pourcentage du dé, styles en ligne :
+   aucun héritage de feuille de style, aucune grille, aucune hauteur relative en cascade. */
+function dieSVG(v, dark){
+  const C = [22,40,58];            // bord gauche/haut de la pastille, en %
+  const size = 20;                 // diamètre en %
+  const col = dark ? '#20180A' : '#A82F27';
+  return PIPS[v].map(i => {
+    const x = C[(i-1)%3], y = C[Math.floor((i-1)/3)];
+    return `<i style="position:absolute;left:${x}%;top:${y}%;width:${size}%;height:${size}%;`
+         + `background:${col};border-radius:50%;display:block"></i>`;
+  }).join('');
+}
+
+/* ---------- setup ---------- */
+function renderSetup(){
+  app.innerHTML = `
+  <h1><span class="thin">Compteur de points</span>Le 3000</h1>
+  <p class="hint" style="margin:14px 0 20px">Cinq dés, un pot qui grossit, et la question à chaque lancer&nbsp;: on banque ou on relance&nbsp;?</p>
+
+  <div class="card">
+    <h2>Joueurs</h2>
+    <div id="names"></div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn-ghost" id="addP">Ajouter un joueur</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Règles de la partie</h2>
+    <p class="hint" style="margin:0 0 6px">Objectif</p>
+    <div class="seg" data-seg="target">
+      ${[3000,5000,10000].map(v=>`<button data-v="${v}" aria-pressed="${S.target===v}">${v}</button>`).join('')}
+    </div>
+    <p class="hint" style="margin:14px 0 6px">Ouverture — points minimum à faire en un tour pour entrer en jeu</p>
+    <input type="number" id="entryVal" min="0" step="50" inputmode="numeric" value="${S.entry}" aria-label="Montant de l'ouverture">
+    <div class="seg" data-seg="entry" style="margin-top:8px">
+      ${[0,300,500,1000].map(v=>`<button data-v="${v}" aria-pressed="${S.entry===v}">${v===0?'Aucune':v}</button>`).join('')}
+    </div>
+    <p class="hint" style="margin:8px 0 0;font-size:12px">Mettez 0 pour que chacun marque dès le premier tour.</p>
+    <label class="opt"><input type="checkbox" id="exact" ${S.exact?'checked':''}> Il faut tomber exactement sur ${S.target} pour gagner</label>
+    <div class="rule"></div>
+    <p class="hint" style="margin:0 0 6px">Les dés</p>
+    <div class="seg" data-seg3="virtual">
+      <button data-v="1" aria-pressed="${S.virtual}">Dés virtuels</button>
+      <button data-v="0" aria-pressed="${!S.virtual}">Dés réels</button>
+    </div>
+    <p class="hint" style="margin:8px 0 0;font-size:12px">${S.virtual?'L\'application lance les dés, calcule ce qui marque et détecte les tours perdus.':'Vous lancez vos propres dés, l\'application ne fait que compter.'}</p>
+  </div>
+
+  <button class="btn-brass" style="width:100%;padding:16px;font-size:17px" id="start">Commencer la partie</button>
+  <button class="btn-ghost" style="width:100%;margin-top:10px" data-rules>Lire les règles et les variantes</button>
+  <p class="hint" style="text-align:center;margin-top:14px">1&nbsp;=&nbsp;100 · 5&nbsp;=&nbsp;50 · brelan de 1&nbsp;=&nbsp;1000 · brelan de X&nbsp;=&nbsp;X00 · carré&nbsp;=&nbsp;×2 · quinté&nbsp;=&nbsp;×4 · suite&nbsp;=&nbsp;500</p>`;
+
+  const nb = document.getElementById('names');
+  nb.innerHTML = S.names.map((n,i)=>`
+    <div class="row" style="margin-bottom:8px">
+      <input type="text" placeholder="Joueur ${i+1}" value="${esc(n)}" data-i="${i}">
+      ${S.names.length>2?`<button class="btn-ghost" style="flex:0 0 46px" data-del="${i}" aria-label="Retirer">×</button>`:''}
+    </div>`).join('');
+  nb.querySelectorAll('input').forEach(inp=>inp.oninput=e=>{S.names[+e.target.dataset.i]=e.target.value});
+  nb.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{S.names.splice(+b.dataset.del,1);renderSetup()});
+
+  document.getElementById('addP').onclick=()=>{if(S.names.length<8){S.names.push('');renderSetup()}};
+  document.querySelectorAll('[data-seg]').forEach(seg=>seg.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    S[seg.dataset.seg]=+b.dataset.v;renderSetup();
+  }));
+  document.getElementById('exact').onchange=e=>S.exact=e.target.checked;
+  document.querySelectorAll('[data-seg3] button').forEach(b=>b.onclick=()=>{S.virtual=b.dataset.v==='1';renderSetup()});
+  const ev = document.getElementById('entryVal');
+  ev.oninput = e => {
+    const n = parseInt(e.target.value,10);
+    S.entry = isNaN(n) || n < 0 ? 0 : n;
+    document.querySelectorAll('[data-seg=entry] button').forEach(b=>b.setAttribute('aria-pressed', +b.dataset.v===S.entry));
+    save();
+  };
+  document.getElementById('start').onclick=()=>{
+    S.players = S.names.map((n,i)=>({name:(n||'').trim()||`Joueur ${i+1}`,score:0,in:S.entry===0}));
+    S.phase='play';S.current=0;S.pot=0;S.log=[];S.msg='';S.snapshots=[];
+    S.pending=5;S.hand=null;S.sel=[];S.dead=false;S.hot=false;
+    render();
+  };
+}
+
+/* ---------- jeu ---------- */
+function add(pts,label){
+  S.pot += pts;
+  S.log.push({pts,label});
+  S.msg='';
+  render();
+}
+function undoRoll(){ if(S.log.length){const l=S.log.pop();S.pot-=l.pts;render()} }
+
+function snapshot(){
+  S.snapshots.push(JSON.stringify({players:S.players,current:S.current,pot:S.pot,log:S.log,winner:S.winner,
+    pending:S.pending,hand:S.hand,sel:S.sel,dead:S.dead,hot:S.hot}));
+  if(S.snapshots.length>30) S.snapshots.shift();
+}
+function undoTurn(){
+  if(!S.snapshots.length) return;
+  const s = JSON.parse(S.snapshots.pop());
+  Object.assign(S,s);S.msg='';render();
+}
+function nextPlayer(){ S.current=(S.current+1)%S.players.length;S.pot=0;S.log=[];S.pending=5;S.hand=null;S.sel=[];S.dead=false;S.hot=false; }
+
+function bank(){
+  const p = S.players[S.current];
+  if(!p.in && S.pot < S.entry){
+    S.msg = `${p.name} n'est pas encore entré en jeu : il faut ${S.entry} points en un seul tour. Le tour est perdu.`; S.msgKind='';
+    snapshot(); nextPlayer(); render(); return;
+  }
+  const total = p.score + S.pot;
+  if(S.exact && total > S.target){
+    S.msg = `${total} dépasse ${S.target} : le tour ne compte pas, il faut tomber juste.`; S.msgKind='';
+    snapshot(); nextPlayer(); render(); return;
+  }
+  snapshot();
+  p.in = true;
+  p.score = total;
+  if(p.score >= S.target){ S.winner = p.name; S.phase='win'; render(); return; }
+  S.msg = `${p.name} banque ${S.pot}.`; S.msgKind='info';
+  nextPlayer(); render();
+}
+function bust(){
+  snapshot();
+  S.msg = `${S.players[S.current].name} perd ${S.pot} points.`; S.msgKind='';
+  nextPlayer(); render();
+}
+
+/* ---------- dés virtuels ---------- */
+const BASE = v => v===1 ? 1000 : v*100;
+const NOFAKIND = {3:1, 4:2, 5:4};
+
+/* Évalue une sélection de dés. Renvoie les points et la validité :
+   une sélection n'est valide que si chaque dé retenu rapporte quelque chose. */
+function scoreSet(vals){
+  if(!vals.length) return {pts:0, ok:false, label:''};
+  const sorted = [...vals].sort().join('');
+  if(sorted === '12345' || sorted === '23456') return {pts:500, ok:true, label:'suite'};
+
+  const c = {}; vals.forEach(v => c[v] = (c[v]||0)+1);
+  let pts = 0; const parts = [];
+  for(const k in c){
+    const v = +k, n = c[k];
+    if(n >= 3){
+      const p = BASE(v) * NOFAKIND[n];
+      pts += p;
+      parts.push(`${n===3?'brelan':n===4?'carré':'quinté'} de ${v}`);
+    } else if(v === 1){
+      pts += 100*n; parts.push(n>1?`${n} as`:'un 1');
+    } else if(v === 5){
+      pts += 50*n; parts.push(n>1?`${n} cinq`:'un 5');
+    } else {
+      return {pts:0, ok:false, label:`le ${v} ne rapporte rien`};
+    }
+  }
+  return {pts, ok:true, label:parts.join(' + ')};
+}
+
+/* Un lancer marque-t-il quelque chose ? */
+function canScore(vals){
+  if(vals.includes(1) || vals.includes(5)) return true;
+  const c = {}; vals.forEach(v => c[v] = (c[v]||0)+1);
+  if(Object.values(c).some(n => n >= 3)) return true;
+  const sorted = [...vals].sort().join('');
+  return sorted === '12345' || sorted === '23456';
+}
+
+function rollDice(){
+  const n = S.pending;
+  S.hand = Array.from({length:n}, () => 1 + Math.floor(Math.random()*6));
+  S.sel = [];
+  if(!canScore(S.hand)){
+    S.msg = `Aucun dé ne marque. ${S.players[S.current].name} perd ${S.pot} points.`;
+    S.msgKind = '';
+    S.dead = true;
+  } else {
+    S.msg = ''; S.dead = false;
+  }
+  render();
+}
+
+function toggleDie(i){
+  if(S.dead) return;
+  const k = S.sel.indexOf(i);
+  if(k === -1) S.sel.push(i); else S.sel.splice(k,1);
+  render();
+}
+
+function keepSelection(thenBank){
+  const vals = S.sel.map(i => S.hand[i]);
+  const r = scoreSet(vals);
+  if(!r.ok || !r.pts) return;
+  S.pot += r.pts;
+  S.log.push({pts:r.pts, label:`${r.label} +${r.pts}`});
+  const rest = S.hand.filter((_,i) => !S.sel.includes(i));
+  S.pending = rest.length === 0 ? 5 : rest.length;
+  S.hot = rest.length === 0;
+  S.hand = null; S.sel = [];
+  if(thenBank){ bank(); return; }
+  S.msg = S.hot ? 'Les cinq dés ont marqué : vous repartez avec les cinq.' : '';
+  S.msgKind = 'info';
+  render();
+}
+
+function virtualPanel(){
+  const p = S.players[S.current];
+  const rolled = S.hand !== null;
+
+  if(!rolled){
+    const first = S.pot === 0;
+    return `
+    <button class="btn-brass roll" id="roll">Lancer ${S.pending} dé${S.pending>1?'s':''}</button>
+    <div class="row" style="margin-bottom:14px">
+      <button class="btn-brass" id="bank" ${first?'disabled':''} style="padding:16px">Banquer ${S.pot||''}</button>
+    </div>
+    <p class="hint" style="text-align:center;margin:-4px 0 16px;font-size:13px">
+      ${first ? 'Rien à banquer pour l&rsquo;instant : lancez les dés.' : 'Banquez maintenant, ou relancez pour faire grossir le pot.'}
+    </p>`;
+  }
+
+  const sel = S.sel.map(i => S.hand[i]);
+  const r = scoreSet(sel);
+  const canKeep = r.ok && r.pts > 0;
+
+  return `
+  <div class="table">
+    <div class="hand">
+      ${S.hand.map((v,i)=>`
+        <button class="die big ${S.sel.includes(i)?'sel':''}" data-die="${i}" aria-pressed="${S.sel.includes(i)}" aria-label="Dé ${v}">${dieSVG(v, S.sel.includes(i))}</button>`).join('')}
+    </div>
+    ${S.dead ? `
+      <p class="verdict bad">Aucun dé ne marque</p>
+      <button class="btn-danger" id="bust" style="width:100%;padding:16px">Passer au joueur suivant</button>
+    ` : `
+      <p class="verdict">${S.sel.length === 0
+        ? 'Touchez les dés que vous gardez'
+        : (canKeep ? `${r.label} — <strong>${r.pts} pts</strong>` : `Sélection impossible : ${r.label}`)}</p>
+      <div class="row">
+        <button id="keep" ${canKeep?'':'disabled'}>Garder et relancer</button>
+        <button class="btn-brass" id="keepBank" ${canKeep?'':'disabled'}>Garder et banquer</button>
+      </div>
+    `}
+  </div>`;
+}
+
+function renderPlay(){
+  const p = S.players[S.current];
+  const need = S.target - p.score;
+  app.innerHTML = `
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+    <span class="tag">Objectif ${S.target}</span>
+    <button class="btn-ghost" style="padding:7px 12px;font-size:13px" id="undoT" ${S.snapshots.length?'':'disabled'}>Annuler le tour précédent</button>
+  </div>
+
+  ${S.msg?`<div class="banner ${S.msgKind==='info'?'info':''}">${esc(S.msg)}</div>`:''}
+
+  <div style="text-align:center;margin-bottom:10px">
+    <span class="tag">Au tour de</span>
+    <h1 style="font-size:34px;margin-top:4px">${esc(p.name)}</h1>
+    <p class="hint mono" style="margin:6px 0 0">${p.score} pts · ${need} pour gagner${p.in?'':` · pas encore entré (${S.entry})`}</p>
+  </div>
+
+  <div class="pot ${S.pot>0?'risk':''}">
+    <small>Points en jeu ce tour</small>
+    <span class="num">${S.pot}</span>
+    <div class="turnlog">${S.log.length?S.log.map(l=>l.label).join('  ·  '):'Lancez les dés, puis enregistrez ce qui marque.'}</div>
+  </div>
+
+  ${S.virtual ? virtualPanel() : `
+  <div class="row" style="margin-bottom:14px">
+    <button class="btn-brass" id="bank" style="padding:16px">Banquer ${S.pot||''}</button>
+    <button class="btn-danger" id="bust" style="padding:16px">Rien ne marque</button>
+  </div>` }
+
+  ${S.virtual ? '' : `
+  <div class="card">
+    <h2>Dés isolés</h2>
+    <div class="row">
+      <button data-add="100" data-l="un 1">Un 1 · +100</button>
+      <button data-add="50" data-l="un 5">Un 5 · +50</button>
+    </div>
+
+    <div class="rule"></div>
+    <h2>Combinaison — choisissez le dé</h2>
+    <div class="seg" data-seg2="mult" style="margin-bottom:10px">
+      <button data-v="1" aria-pressed="${MULT===1}">Brelan ×3</button>
+      <button data-v="2" aria-pressed="${MULT===2}">Carré ×4</button>
+      <button data-v="4" aria-pressed="${MULT===4}">Quinté ×5</button>
+    </div>
+    <div class="dice-row">
+      ${[1,2,3,4,5,6].map(v=>`<button class="die" data-face="${v}" aria-label="${v}">${dieSVG(v)}</button>`).join('')}
+    </div>
+
+    <div class="rule"></div>
+    <div class="row">
+      <button data-add="500" data-l="suite">Suite · +500</button>
+      <button class="btn-ghost" id="manual">Saisir un montant</button>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn-ghost" id="undoR" ${S.log.length?'':'disabled'}>Annuler la dernière saisie</button>
+    </div>
+  </div>` }
+
+  <div class="card">
+    <h2>Scores</h2>
+    ${S.players.map((q,i)=>`
+      <div class="player ${i===S.current?'active':''}">
+        <span class="nm">${esc(q.name)}${q.in?'':' <span class="tag">· hors jeu</span>'}</span>
+        <span class="sc">${q.score}</span>
+      </div>
+      <div class="bar" style="width:${Math.min(100,q.score/S.target*100)}%;height:3px;background:var(--brass);border-radius:2px;margin:-4px 0 8px 12px"></div>`).join('')}
+  </div>
+
+  <div class="row">
+    <button class="btn-ghost" data-rules>Règles</button>
+    <button class="btn-ghost" id="reset">Nouvelle partie</button>
+  </div>
+  <p class="tag" style="text-align:center;margin-top:18px;opacity:.5">version 6</p>`;
+
+  const on = (id,fn)=>{const el=document.getElementById(id); if(el) el.onclick=fn};
+  on('bank', bank);
+  on('bust', bust);
+  on('undoR', undoRoll);
+  on('undoT', undoTurn);
+  on('roll', rollDice);
+  on('keep', ()=>keepSelection(false));
+  on('keepBank', ()=>keepSelection(true));
+  app.querySelectorAll('[data-die]').forEach(b=>b.onclick=()=>toggleDie(+b.dataset.die));
+  on('reset', async ()=>{if(await dialogue('Terminer cette partie et repartir de zéro ?')){clearSave();S.phase='setup';S.msg='';render()}});
+  app.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>add(+b.dataset.add, `${b.dataset.l} +${b.dataset.add}`));
+  app.querySelectorAll('[data-seg2] button').forEach(b=>b.onclick=()=>{MULT=+b.dataset.v;render()});
+  app.querySelectorAll('[data-face]').forEach(b=>b.onclick=()=>{
+    const v=+b.dataset.face, base = v===1?1000:v*100, pts = base*MULT;
+    const nom = MULT===1?'brelan':MULT===2?'carré':'quinté';
+    add(pts, `${nom} de ${v} +${pts}`);
+  });
+  on('manual', async ()=>{
+    const v = await dialogue('Points à ajouter au pot', true);
+    const n = parseInt(v,10);
+    if(!isNaN(n)) add(n, `saisie +${n}`);
+  });
+}
+
+function renderWin(){
+  app.innerHTML = `
+  <div class="win">
+    <span class="tag">Partie terminée</span>
+    <h1 style="font-size:44px;margin-top:10px">${esc(S.winner)}</h1>
+    <span class="num">${S.players.find(p=>p.name===S.winner).score}</span>
+    <p class="hint">atteint ${S.target}.</p>
+  </div>
+  <div class="card">
+    <h2>Classement</h2>
+    ${[...S.players].sort((a,b)=>b.score-a.score).map(q=>`
+      <div class="player"><span class="nm">${esc(q.name)}</span><span class="sc">${q.score}</span></div>`).join('')}
+  </div>
+  <div class="row">
+    <button class="btn-ghost" id="undoT">Annuler le dernier tour</button>
+    <button class="btn-brass" id="again">Rejouer</button>
+  </div>`;
+  document.getElementById('again').onclick=()=>{
+    S.players.forEach(p=>{p.score=0;p.in=S.entry===0});
+    S.current=0;S.pot=0;S.log=[];S.msg='';S.winner=null;S.snapshots=[];S.phase='play';render();
+  };
+  document.getElementById('undoT').onclick=()=>{S.phase='play';undoTurn()};
+}
+
+/* ---------- feuille de règles ---------- */
+const sheet = document.getElementById('sheet');
+function openRules(){
+  sheet.hidden = false;
+  sheet.setAttribute('aria-hidden','false');
+  document.body.style.overflow = 'hidden';
+  sheet.scrollTop = 0;
+  document.getElementById('sheetClose').focus();
+}
+function closeRules(){
+  sheet.hidden = true;
+  sheet.setAttribute('aria-hidden','true');
+  document.body.style.overflow = '';
+}
+document.getElementById('sheetClose').onclick = closeRules;
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && !sheet.hidden) closeRules() });
+
+function render(){
+  save();
+  if(S.phase==='setup') renderSetup();
+  else if(S.phase==='win') renderWin();
+  else renderPlay();
+  app.querySelectorAll('[data-rules]').forEach(b => b.onclick = openRules);
+  window.scrollTo({top:0,behavior:'instant'});
+}
+load();
+render();
+</script>
+</body>
+</html>

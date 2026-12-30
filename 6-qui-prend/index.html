@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compteur 6 qui prend</title>
+<meta name="claude:search" content="Compteur de points pour le jeu de cartes 6 qui prend. On ajoute les joueurs, on saisit les têtes de bœuf de chaque manche, les totaux et le classement se calculent seuls. Feuille de score avec alerte de fin de partie.">
+<style>
+:root{--bg:#f6f1e7;--card:#fff;--ink:#2a2118;--mut:#7a6d5f;--acc:#a32e22;--line:#e2d8c6}
+@media(prefers-color-scheme:dark){:root{--bg:#1c1814;--card:#29231d;--ink:#f3ecdf;--mut:#b3a593;--acc:#e8685a;--line:#40372d}}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:560px;padding:16px;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif}
+h1{margin:0 0 12px;font-size:1.5rem;color:var(--acc)}h2{font-size:1.05rem;margin:20px 0 8px}
+input,button{font:inherit;color:inherit;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px;min-height:44px}
+button{cursor:pointer}.main{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600;width:100%}
+.row{display:flex;gap:8px;align-items:center;margin-bottom:8px}.row>.n{flex:1;min-width:0;overflow-wrap:anywhere}
+.p{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}
+.p .row{margin:0}.tot{font-size:1.6rem;font-weight:700;font-variant-numeric:tabular-nums}
+.mut{color:var(--mut);font-size:.9rem}input[type=number]{width:76px;text-align:center}
+.q{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:8px}.q button{padding:6px 0}
+#end{background:var(--acc);color:#fff;border-radius:12px;padding:12px;margin-bottom:12px;font-weight:600}
+.sc{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid var(--line);padding:6px;text-align:center}
+</style>
+</head>
+<body>
+<h1>🐮 6 qui prend</h1>
+<div id="end" hidden></div>
+<form id="add" class="row"><input id="name" class="n" placeholder="Nom du joueur" maxlength="20" autocomplete="off"><button>Ajouter</button></form>
+<div class="row mut"><label class="n" for="lim">Fin de partie à (têtes de bœuf)</label><input type="number" id="lim" min="1"></div>
+<div id="players"></div>
+<button class="main" id="ok">Valider la manche</button>
+<p class="mut" id="msg" role="status"></p>
+<h2>Feuille de score</h2>
+<div class="sc"><table id="hist"></table></div>
+<div class="row" style="margin-top:12px"><button class="n" id="undo">Annuler la dernière manche</button><button class="n" id="new">Nouvelle partie</button></div>
+<button id="reset" style="width:100%">Effacer les joueurs</button>
+<h2>Valeur des cartes</h2>
+<p class="mut">Carte 55 : 7 têtes · Doublons (11, 22, 33…) : 5 · Dizaines (10, 20…) : 3 · Finissant par 5 (5, 15…) : 2 · Autres : 1</p>
+<script>
+const $=i=>document.getElementById(i),K='sixquiprend';
+let s={players:[],rounds:[],limit:66,draft:{}};
+try{Object.assign(s,JSON.parse(localStorage.getItem(K))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const total=id=>s.rounds.reduce((a,r)=>a+(r[id]||0),0);
+let armed=null;
+function twice(b,fn){b.onclick=()=>{if(armed===b){armed=null;b.textContent=b.dataset.t;fn();return}
+armed=b;b.dataset.t=b.textContent;b.textContent='Confirmer ?';setTimeout(()=>{if(armed===b){armed=null;b.textContent=b.dataset.t}},3000)}}
+function render(){
+ $('lim').value=s.limit;
+ const box=$('players');box.textContent='';
+ const min=Math.min(...s.players.map(p=>total(p.id)));
+ s.players.forEach(p=>{
+  const d=el('div','p'),r=el('div','row'),n=el('div','n');
+  n.append(el('strong',null,(s.rounds.length&&total(p.id)===min?'👑 ':'')+p.name),el('div','mut','Cette manche :'));
+  const i=el('input');i.type='number';i.min=0;i.inputMode='numeric';i.placeholder='0';i.value=s.draft[p.id]??'';i.setAttribute('aria-label','Points de la manche pour '+p.name);
+  i.oninput=()=>{s.draft[p.id]=i.value;save()};
+  r.append(n,el('span','tot',total(p.id)),i);
+  const q=el('div','q');
+  [1,2,3,5,7,0].forEach(v=>{const b=el('button',null,v?'+'+v:'C');b.onclick=()=>{i.value=v?(+i.value||0)+v:'';i.oninput()};q.append(b)});
+  d.append(r,q);box.append(d)});
+ const t=$('hist');t.textContent='';
+ const line=(a,tag)=>{const tr=el('tr');a.forEach(x=>tr.append(el(tag,null,x)));t.append(tr)};
+ if(s.players.length){line(['Manche',...s.players.map(p=>p.name)],'th');
+  s.rounds.forEach((r,k)=>line([k+1,...s.players.map(p=>r[p.id]??'–')],'td'));
+  line(['Total',...s.players.map(p=>total(p.id))],'th')}
+ const over=s.players.some(p=>total(p.id)>=s.limit);
+ $('end').hidden=!over;
+ if(over)$('end').textContent='Partie terminée ! Victoire : '+s.players.filter(p=>total(p.id)===min).map(p=>p.name).join(' et ')+' ('+min+' têtes)';
+ $('ok').disabled=over||!s.players.length;
+}
+$('add').onsubmit=e=>{e.preventDefault();const n=$('name').value.trim();if(!n)return;
+ s.players.push({id:'p'+Date.now(),name:n});$('name').value='';save();render()};
+$('lim').onchange=()=>{s.limit=Math.max(1,parseInt($('lim').value)||66);save();render()};
+$('ok').onclick=()=>{const r={};for(const p of s.players){const v=Number(s.draft[p.id]||0);
+ if(!Number.isInteger(v)||v<0){$('msg').textContent='Saisissez un nombre entier positif pour '+p.name+'.';return}r[p.id]=v}
+ s.rounds.push(r);s.draft={};$('msg').textContent='Manche '+s.rounds.length+' enregistrée.';save();render()};
+twice($('undo'),()=>{const r=s.rounds.pop();if(r)s.draft=r;$('msg').textContent='';save();render()});
+twice($('new'),()=>{s.rounds=[];s.draft={};$('msg').textContent='';save();render()});
+twice($('reset'),()=>{s.players=[];s.rounds=[];s.draft={};$('msg').textContent='';save();render()});
+const start=d=>{if(d&&d.players)s=d;render()};
+window.claude?.hot?.snapshot?.(()=>s);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>La boîte à scores</title>
+<meta name="claude:search" content="Compteurs de points pour jeux de société réunis dans une seule appli : Yahtzee, Le 3000, 6 qui prend et Flip 7. On choisit un jeu sur l'écran d'accueil puis on note les scores.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="apple-touch-icon" href="yahtzee/apple-touch-icon.png">
+<style>
+:root{--bg:#f4f1ec;--card:#fff;--ink:#231f26;--mut:#6d6672;--line:#ded7cf}
+@media(prefers-color-scheme:dark){:root{--bg:#19171c;--card:#26232a;--ink:#f3f0f5;--mut:#aba4b2;--line:#3d3843}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+[hidden]{display:none!important}
+#menu{max-width:520px;margin:auto;padding:24px 16px}
+h1{margin:0 0 4px;font-size:1.8rem}p{margin:0 0 20px;color:var(--mut)}
+.jeu{display:flex;gap:14px;align-items:center;padding:16px;margin-bottom:10px;background:var(--card);border:1px solid var(--line);border-left:8px solid var(--c);border-radius:14px;color:inherit;text-decoration:none}
+.jeu b{display:block;font-size:1.15rem}.jeu small{color:var(--mut)}.ico{font-size:2rem}
+#partie{display:flex;flex-direction:column;height:100%}
+#barre{display:flex;align-items:center;gap:12px;padding:6px 10px;border-bottom:1px solid var(--line);background:var(--card)}
+#barre a{color:inherit;text-decoration:none;font-weight:700;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
+iframe{flex:1;width:100%;border:0;min-height:0}
+</style>
+</head>
+<body>
+<main id="menu">
+<h1>La boîte à scores</h1>
+<p>À quoi joue-t-on ?</p>
+<a class="jeu" style="--c:#2456c9" href="#yahtzee"><span class="ico">🎲</span><span><b>Yahtzee</b><small>et ses variantes</small></span></a>
+<a class="jeu" style="--c:#17805a" href="#3000"><span class="ico">🎯</span><span><b>Le 3000</b><small>jeu de 5 dés</small></span></a>
+<a class="jeu" style="--c:#c4372a" href="#6-qui-prend"><span class="ico">🐮</span><span><b>6 qui prend</b><small>têtes de bœuf</small></span></a>
+<a class="jeu" style="--c:#8a3fb0" href="#flip7"><span class="ico">🃏</span><span><b>Flip 7</b><small>Soif de vengeance</small></span></a>
+</main>
+<div id="partie" hidden>
+<nav id="barre"><a href="#">‹ Jeux</a><strong id="nom"></strong></nav>
+<iframe id="cadre" title="Compteur de points" allow="fullscreen"></iframe>
+</div>
+<script>
+const JEUX={'yahtzee':'Yahtzee','3000':'Le 3000','6-qui-prend':'6 qui prend','flip7':'Flip 7'};
+const $=i=>document.getElementById(i);
+function afficher(){
+  const id=location.hash.slice(1), ok=Object.hasOwn(JEUX,id);
+  $('menu').hidden=ok; $('partie').hidden=!ok;
+  $('nom').textContent=ok?JEUX[id]:'';
+  // replace : le bouton retour revient au menu en un seul appui
+  $('cadre').contentWindow.location.replace(ok?id+'/index.html':'about:blank');
+}
+addEventListener('hashchange',afficher); afficher();
+</script>
+</body>
+</html>

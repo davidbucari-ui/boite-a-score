@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Décompte Flip 7 Vengeance</title>
+<meta name="claude:search" content="Feuille de score pour le jeu de cartes Flip 7 Soif de vengeance. On ajoute les joueurs, on touche les cartes de chacun et les points de la manche sont calculés, avec classement jusqu'à 200 points et mode sans pitié.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#f6f1ea;--card:#fff;--ink:#221b24;--mut:#6f6473;--acc:#b4233c;--on:#fff;--line:#ddd2c8}
+@media(prefers-color-scheme:dark){:root{--bg:#18131a;--card:#241d27;--ink:#f3ecf4;--mut:#ab9fb0;--acc:#ff5d73;--on:#1a0d10;--line:#41364a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:14px}h1{font-size:1.35rem;margin:4px 0 12px}h2{font-size:1rem;margin:0 0 8px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+button,input{font:inherit;color:inherit;border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:44px;padding:6px 10px}
+button{cursor:pointer}button.on{background:var(--acc);color:var(--on);border-color:var(--acc);font-weight:700}button:disabled{opacity:.3}
+.main{background:var(--acc);color:var(--on);border:0;font-weight:700;width:100%}
+.g{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0}.row{display:flex;gap:8px;align-items:center}.row>.grow{flex:1;min-width:0}
+.mut{color:var(--mut);font-size:.85rem}.tot{font-size:1.5rem;font-weight:800}
+.rank{width:100%;display:flex;justify-content:space-between;margin-bottom:6px;text-align:left}.rank.sel{border:2px solid var(--acc)}
+</style></head><body><main><h1>Décompte Flip 7 · Soif de vengeance</h1><div id="app"></div></main>
+<script>
+const KEY='flip7v',MODS=['÷2','−2','−4','−6','−8','−10'];
+const blank=()=>({players:[],rounds:[],hands:[],cur:0,brutal:false,arm:false});
+let S=blank();
+const hand=()=>({nums:[],lucky:false,mods:[],bust:false,pen:null});
+function start(d){try{S=Object.assign(blank(),(d&&d.players)?d:JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}render()}
+const count=h=>h.nums.length+(h.lucky?1:0);
+const flip=h=>!h.bust&&count(h)===7;
+function score(i){const h=S.hands[i];let s=0;
+ if(!h.bust){s=h.nums.reduce((a,b)=>a+b,0)+(h.lucky?13:0);if(h.nums.includes(0)&&!flip(h))s=0}
+ if(h.mods.includes('÷2'))s=Math.floor(s/2);
+ h.mods.forEach(m=>{if(m!=='÷2')s-=+m.slice(1)});
+ if(!S.brutal)s=Math.max(0,s);
+ if(flip(h)&&h.pen===null)s+=15;
+ S.hands.forEach((o,j)=>{if(j!==i&&S.brutal&&flip(o)&&o.pen===i)s-=15});
+ return s}
+const total=i=>S.rounds.reduce((a,r)=>a+r[i],0);
+const esc=t=>t.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const btn=(label,act,on,off)=>`<button data-a="${act}" class="${on?'on':''}" ${off?'disabled':''}>${label}</button>`;
+function render(){
+ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+ const n=S.players.length;let h='';
+ if(!S.rounds.length)h+=`<div class="box"><h2>Joueurs</h2><form class="row"><input id="name" class="grow" placeholder="Prénom" maxlength="20"><button>Ajouter</button></form>
+ ${S.players.map((p,i)=>`<div class="row" style="margin-top:6px"><span class="grow">${esc(p)}</span>${btn('Retirer','del:'+i)}</div>`).join('')}
+ <p class="mut">3 joueurs minimum d'après la règle.</p></div>`;
+ h+=`<div class="box">${btn('Mode sans pitié : '+(S.brutal?'activé':'désactivé'),'brutal',S.brutal)}</div>`;
+ if(n){
+  const tots=S.players.map((_,i)=>total(i)),best=Math.max(...tots);
+  if(best>=200){const w=S.players.filter((_,i)=>tots[i]===best).map(esc);h+=`<div class="box"><h2>🏆 ${w.length>1?'Ex aequo : ':'Victoire : '}${w.join(', ')} (${best} points)</h2></div>`}
+  h+=`<div class="box"><h2>Manche ${S.rounds.length+1} <span class="mut">· touchez un joueur</span></h2>`+
+  S.players.map((p,i)=>`<button class="rank ${i===S.cur?'sel':''}" data-a="cur:${i}"><span>${esc(p)}<br><span class="mut">manche : ${score(i)}${S.hands[i].bust?' · sauté':''}${flip(S.hands[i])?' · FLIP 7':''}</span></span><span class="tot">${tots[i]}</span></button>`).join('')+`</div>`;
+  const i=S.cur,c=S.hands[i],full=count(c)>=7;
+  h+=`<div class="box"><h2>Cartes de ${esc(S.players[i])} : ${score(i)} pts</h2>${btn('💥 A sauté (doublon)','bust',c.bust)}
+  <p class="mut">Cartes numéro</p><div class="g">${[...Array(14).keys()].map(v=>btn(v,'num:'+v,c.nums.includes(v),c.bust||(full&&!c.nums.includes(v))||(v===0&&S.hands.some((o,j)=>j!==i&&o.nums.includes(0))))).join('')}
+  ${btn('13 🍀','lucky',c.lucky,c.bust||(!c.lucky&&(full||S.hands.some(o=>o.lucky))))}</div>
+  <p class="mut">13 🍀 = le 13 chanceux, qui se cumule avec un autre 13.<br>7 malchanceux : ne gardez que ce 7, plus les cartes reçues ensuite.</p>
+  <p class="mut">Malus reçus</p><div class="g">${MODS.map(m=>btn(m,'mod:'+m,c.mods.includes(m),(!c.mods.includes(m)&&S.hands.some(o=>o.mods.includes(m)))||(c.bust&&!S.brutal))).join('')}</div>`;
+  if(flip(c)&&S.brutal)h+=`<p class="mut">Flip 7 : prendre +15, ou retirer 15 à un adversaire</p><div class="g" style="grid-template-columns:1fr 1fr">${btn('+15 pour moi','pen:-1',c.pen===null)}${S.players.map((p,j)=>j===i?'':btn('−15 à '+esc(p),'pen:'+j,c.pen===j)).join('')}</div>`;
+  h+=`</div><button class="main" data-a="end">Valider la manche ${S.rounds.length+1}</button>`;
+  if(S.rounds.length)h+=`<div class="box" style="margin-top:12px"><h2>Historique</h2>${S.rounds.map((r,k)=>`<div class="mut">M${k+1} : ${r.map((v,j)=>esc(S.players[j])+' '+v).join(' · ')}</div>`).join('')}<p>${btn('Annuler la dernière manche','undo')}</p></div>`;
+  h+=`<p>${btn(S.arm?'Confirmer : effacer les scores':'Nouvelle partie','new',S.arm)}</p>`;
+ }
+ app.innerHTML=h}
+const toggle=(a,v)=>a.includes(v)?a.filter(x=>x!==v):[...a,v];
+app.addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('name').value.trim();if(v){S.players.push(v);S.hands.push(hand());render();document.getElementById('name').focus()}});
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const [a,v]=b.dataset.a.split(':'),c=S.hands[S.cur];
+ if(a!=='new')S.arm=false;
+ if(a==='del'){S.players.splice(+v,1);S.hands=S.players.map(hand);S.cur=0}
+ if(a==='brutal'){S.brutal=!S.brutal;S.hands.forEach(h=>{h.pen=null;if(!S.brutal&&h.bust)h.mods=[]})}
+ if(a==='cur')S.cur=+v;
+ if(a==='bust'){c.bust=!c.bust;c.nums=[];c.lucky=false;c.pen=null;if(!S.brutal)c.mods=[]}
+ if(a==='num'){c.nums=toggle(c.nums,+v);c.pen=null}
+ if(a==='lucky'){c.lucky=!c.lucky;c.pen=null}
+ if(a==='mod')c.mods=toggle(c.mods,v);
+ if(a==='pen')c.pen=+v<0?null:+v;
+ if(a==='end'){S.rounds.push(S.players.map((_,i)=>score(i)));S.hands=S.players.map(hand);S.cur=0;scrollTo(0,0)}
+ if(a==='undo')S.rounds.pop();
+ if(a==='new'){if(S.arm){S.rounds=[];S.hands=S.players.map(hand);S.cur=0;S.arm=false}else S.arm=true}
+ render()});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
+</script></body></html>
