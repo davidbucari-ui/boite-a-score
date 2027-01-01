@@ -64,7 +64,7 @@ label{display:flex;justify-content:space-between;align-items:center;gap:10px;mar
  <p class="info" id="copie" role="status"></p>
  <div id="qr" style="text-align:center"></div>
  <ul id="presents"></ul>
- <div id="hote"><label>Adversaires ordinateur<input type="number" id="no" min="0" max="9" value="0"></label><label>Poser plusieurs cartes du même chiffre<input type="checkbox" id="multi" style="width:26px;height:26px;min-height:0;flex:none"></label><label>Niveau des robots<select id="niveau" style="font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;min-height:44px"><option value="1">🙂 Facile</option><option value="2" selected>😐 Normal</option><option value="3">😈 Difficile</option></select></label><button class="main" id="lancer">Lancer la partie</button></div>
+ <div id="hote"><div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><span style="flex:1;font-weight:700">🤖 Joueurs virtuels</span><button type="button" id="moins" aria-label="Retirer un joueur virtuel" style="width:48px;min-height:48px;flex:none;font-size:1.4rem;font-weight:800;padding:0">−</button><input type="number" id="no" min="0" max="9" value="0" aria-label="Nombre de joueurs virtuels" style="width:56px;flex:none;text-align:center"><button type="button" id="plus" aria-label="Ajouter un joueur virtuel" style="width:48px;min-height:48px;flex:none;font-size:1.4rem;font-weight:800;padding:0">+</button></div><label>Poser plusieurs cartes du même chiffre<input type="checkbox" id="multi" style="width:26px;height:26px;min-height:0;flex:none"></label><label>Niveau des joueurs virtuels<select id="niveau" style="font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;min-height:44px"><option value="1">🙂 Facile</option><option value="2" selected>😐 Normal</option><option value="3">😈 Difficile</option></select></label><button class="main" id="lancer">Lancer la partie</button></div>
  <p class="info" id="attente">En attente du créateur de la partie…</p>
 </section>
 <section id="table" hidden>
@@ -146,6 +146,7 @@ function montrer(id){for(const s of ['accueil','salon','table'])$(s).hidden=s!==
 async function action(f){erreur('');try{await f();signature='';await rafraichir()}catch(e){erreur(e.message);signature=''}}
 $('creer').onclick=()=>action(async()=>{moi=await rpc('dc_creer',{p_nom:$('nom').value});garder()});
 $('rejoindre').onclick=()=>action(async()=>{moi=await rpc('dc_rejoindre',{p_code:$('code').value,p_nom:$('nom').value});garder()});
+for(const [id,pas] of [['moins',-1],['plus',1]])$(id).onclick=()=>{$('no').value=Math.max(0,Math.min(9,(Math.trunc(+$('no').value)||0)+pas))};
 $('lancer').onclick=()=>action(async()=>{await rpc('dc_niveau',moiArgs({p_niveau:+$('niveau').value}));await rpc('dc_demarrer',moiArgs({p_ordis:Math.trunc(+$('no').value||0),p_multi:$('multi').checked}))});
 $('passer').onclick=()=>action(()=>rpc('dc_passer',moiArgs()));
 $('suite').onclick=()=>action(()=>rpc('dc_suite',moiArgs()));
