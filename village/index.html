@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gare aux loups</title>
+<style>
+:root{--bg:#eef6f6;--card:#fff;--ink:#132a2e;--mut:#54707a;--acc:#0f7481;--on:#fff;--line:#cfe3e5}
+@media(prefers-color-scheme:dark){:root{--bg:#0e191b;--card:#172729;--ink:#e8f5f6;--mut:#9bb8bd;--acc:#57c7d4;--line:#2b4448}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0 auto;max-width:560px;padding:12px;background:var(--bg);color:var(--ink);font:16px/1.35 system-ui,sans-serif}
+input,button{font:inherit;color:inherit;border:1px solid var(--line);background:var(--card);padding:10px;min-height:44px;cursor:pointer}
+button:disabled{opacity:.5}.main{width:100%;background:var(--acc);border-color:var(--acc);color:var(--on);margin-bottom:8px}
+input.nom{width:100%;margin-bottom:8px}
+label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+label input{width:26px;height:26px;min-height:0;flex:none}
+.info{font-size:.85rem;color:var(--mut);text-align:center}
+#rangs{display:flex;flex-direction:column;gap:8px;padding:8px}
+.joueur{background:#00000030;border:2px solid #ffffff30;border-radius:14px;padding:6px 8px}
+.joueur.tour{border-color:#ffcf3f;box-shadow:0 0 0 2px #ffcf3f}
+.tete{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:.9rem;margin-bottom:4px}
+.tete span:last-child{font-weight:600;text-align:right}
+.cartes{display:flex;flex-wrap:wrap;gap:5px;min-height:74px;align-items:center}
+.carte{position:relative;width:50px;height:72px;min-height:0;flex:none;padding:1px;border:2px solid #fff;border-radius:9px;background:var(--k,#2b2552);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:1.4rem;line-height:1;text-shadow:0 2px 0 #0008;box-shadow:0 2px 5px #0006}
+.carte em{font-style:normal;font-size:1.05rem;text-shadow:none}
+.carte small{font-size:.5rem;font-weight:800;text-align:center;line-height:1.05;margin-top:2px}
+.carte.dos{background:repeating-linear-gradient(45deg,#1d2b4a 0 6px,#25365c 6px 12px);font-size:1.5rem;text-shadow:none}
+.carte .badge{position:absolute;top:-8px;right:-6px;font-size:.9rem;text-shadow:none}
+button.carte:disabled{opacity:1}
+.carte.visable{outline:3px dashed #ffcf3f;outline-offset:1px}
+.carte.sel{transform:translateY(-6px);outline:3px solid #ffcf3f}
+#centre{display:flex;justify-content:center;gap:18px;padding:8px 0 2px;color:#fff;font-size:.75rem;font-weight:700;text-align:center}
+#centre figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px}
+#secret{background:var(--card);border:3px solid #ffcf3f;border-radius:14px;padding:10px;margin:10px 0;text-align:center}
+#secret .cartes{justify-content:center;gap:14px;margin:8px 0}#secret figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.75rem}
+#msg{min-height:2.7em;text-align:center;font-weight:700;margin:10px 0 6px}
+#aide{text-align:center;font-size:.85rem;color:var(--mut);margin:0 0 8px}
+#boutons{display:flex;flex-wrap:wrap;gap:8px}#boutons button{flex:1 1 44%;font-weight:700}
+#boutons .fort{background:var(--acc);border-color:var(--acc);color:var(--on)}
+#journal{list-style:none;padding:0;margin:10px 0;font-size:.85rem;color:var(--mut);text-align:center}
+#journal li:first-child{color:var(--ink);font-weight:600}
+#regles{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px;margin:12px 0;font-size:.92rem}
+#regles summary{padding:12px 0;font-weight:700;cursor:pointer}#regles h3{font-size:1rem;margin:12px 0 4px}#regles p,#regles ul{margin:4px 0 10px}#regles ul{padding-left:20px}
+</style>
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="../sixieme/tapis.css">
+<style>body.violet #rangs,body.violet #tapis{--feutre:#2f5d46;--ombre:#0d2418}body.violet #rangs{display:flex}#tapis{background:#1c3d2e;border-radius:14px;margin-bottom:8px}</style>
+</head>
+<body class="violet">
+<h1>Gare aux loups</h1>
+<p class="info" id="err" role="alert"></p>
+<section id="accueil">
+ <p class="info">Un jeu de mémoire inspiré de Silver, de 2 à 4 joueurs.</p>
+ <input class="nom" id="nom" maxlength="14" placeholder="Votre prénom" aria-label="Votre prénom">
+ <button class="main" id="creer">Créer une partie</button>
+ <h2>Rejoindre la famille</h2>
+ <input class="nom" id="code" maxlength="5" placeholder="Code à 5 caractères" aria-label="Code du salon" autocapitalize="characters" autocomplete="off">
+ <button class="main" id="rejoindre">Rejoindre</button>
+</section>
+<section id="salon" hidden>
+ <p class="info">Code de la partie :</p>
+ <p id="lecode" style="font-size:2.6rem;font-weight:800;letter-spacing:.2em;text-align:center;margin:4px 0"></p>
+ <button class="main" id="inviter">📨 Inviter</button>
+ <p class="info" id="copie" role="status"></p>
+ <div id="qr" style="text-align:center"></div>
+ <ul id="presents"></ul>
+ <div id="hote"><button id="ordi" style="width:100%;margin-bottom:8px">🤖 Ajouter un joueur virtuel</button><label>Niveau des joueurs virtuels<select id="niveau" style="font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;min-height:44px"><option value="1">🙂 Facile</option><option value="2" selected>😐 Normal</option><option value="3">😈 Difficile</option></select></label><button class="main" id="lancer">Lancer la partie</button></div>
+ <p class="info" id="attente">En attente du créateur de la partie…</p>
+</section>
+<section id="table" hidden>
+ <p class="info" id="infos"></p>
+ <div id="tapis"><div id="centre"></div></div>
+ <div id="secret" role="status" hidden></div>
+ <div id="msg" role="status"></div>
+ <p id="aide"></p>
+ <div id="boutons"></div>
+ <div id="rangs" style="margin-top:10px"></div>
+ <ul id="journal" aria-label="Derniers coups"></ul>
+</section>
+<details id="regles">
+<summary>📖 Règles du jeu</summary>
+<h3>But</h3>
+<p>Chaque carte amène autant de loups au village que son chiffre. Après 4 manches, le joueur qui en a eu le moins gagne.</p>
+<h3>Départ</h3>
+<p>Chacun a 5 cartes cachées et en regarde 2, une seule fois : il faut les retenir !</p>
+<h3>À votre tour, au choix</h3>
+<ul>
+<li><b>Piocher</b> : échangez la carte contre une de vos cartes, ou défaussez-la. De 5 à 12, la défausser permet d'utiliser son pouvoir.</li>
+<li><b>Prendre la défausse</b> : il faut l'échanger, et elle reste visible dans votre village.</li>
+<li><b>Appeler au vote</b> (4 cartes ou moins) : les autres jouent encore une fois, puis on compte.</li>
+</ul>
+<h3>Se débarrasser de plusieurs cartes</h3>
+<p>Échangez en une fois plusieurs cartes du <b>même chiffre</b> : elles partent toutes. En cas d'erreur, vous les gardez et ajoutez la nouvelle ; avec 3 cartes ou plus, vous en prenez encore une.</p>
+<h3>Le vote</h3>
+<p>Celui qui appelle marque 0 s'il a le moins de loups (ou à égalité) et reçoit l'<b>amulette</b> pour la manche suivante. Sinon, il marque son total + 10. Les autres marquent leur total. La manche s'arrête aussi quand la pioche est vide.</p>
+<h3>L'amulette d'argent</h3>
+<p>À votre tour, posez-la sur une de vos cartes : plus personne ne peut la regarder ni la déplacer.</p>
+<h3>Les habitants</h3>
+<ul id="habitants"></ul>
+</details>
+<p><button id="quitter" style="width:100%" hidden>Quitter la partie</button></p>
+<script src="../sixieme/qrcode.js"></script>
+<script>
+const API='https://fjueoqoyiuegetivluoi.supabase.co/functions/v1/village';
+const PAGE='https://davidbucari-ui.github.io/boite-a-score/village/index.html',K='boite:village';
+const $=i=>document.getElementById(i);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+let moi=null,vu=null,signature='',sel=[],seq=-1,vuSecret=0,occupe=false,enCours=false,qrDe='';
+try{moi=JSON.parse(localStorage.getItem(K))}catch(e){}
+const invite=new URLSearchParams(location.search).get('salon');
+if(invite){$('code').value=invite.toUpperCase().slice(0,5);if(moi&&moi.code!==$('code').value)moi=null}
+const garder=()=>{try{moi?localStorage.setItem(K,JSON.stringify(moi)):localStorage.removeItem(K)}catch(e){}};
+const erreur=t=>$('err').textContent=t||'';
+const NOMS=['Villageois','Éclaireur','Confidente','Garde','Chapardeur','Crieur','Veilleur','Curieux','Apprentie voyante','Voyante','Marchand de sable','Sorcière','Voleur','Sosie'];
+const DESSINS=['🧑‍🌾','🔭','👂','🛡️','🧤','📣','🕯️','👀','🔮','🌙','⏳','🧹','🥷','🎭'];
+const TEINTES=['#2f8f5b','#3a8f86','#2f7fa8','#3f63d1','#5b53c4','#7b49b8','#9a44a8','#b23f8c','#c23f6a','#c94848','#cf5f2c','#bd7a10','#8f6a14','#5b5560'];
+const POUVOIRS=[
+ 'Si les deux Villageois sont visibles, la manche s’arrête.',
+ 'Tant qu’il est visible, tout le monde voit la prochaine carte de la pioche.',
+ 'Visible chez vous : à chaque tour, regardez une de vos cartes cachées.',
+ 'Visible chez vous : les autres ne peuvent toucher ni lui ni ses deux voisines.',
+ 'Visible chez vous : piochez deux cartes et gardez-en une.',
+ 'Défaussé : retournez face visible une de vos cartes.',
+ 'Défaussé : retournez face visible une carte, chez n’importe qui.',
+ 'Défaussé : regardez deux de vos cartes.',
+ 'Défaussé : regardez une carte chez un adversaire.',
+ 'Défaussé : regardez une de vos cartes et une d’un adversaire.',
+ 'Défaussé : recachez une carte visible, chez n’importe qui.',
+ 'Défaussé : remplacez n’importe quelle carte par celle du dessus de la pioche, et regardez-la.',
+ 'Défaussé : échangez une de vos cartes avec celle d’un adversaire.',
+ 'Lors d’un échange, il compte comme n’importe quel chiffre.'];
+$('habitants').replaceChildren(...NOMS.map((n,i)=>{const li=el('li');li.append(el('b',null,i+' · '+DESSINS[i]+' '+n+' : '),POUVOIRS[i]);return li}));
+function carte(v,tag='span'){
+ const e=el(tag,'carte'+(v===null?' dos':''));
+ if(v===null){e.textContent='🐺';e.setAttribute('aria-label','carte cachée')}
+ else{e.style.setProperty('--k',TEINTES[v]);e.append(el('span',null,v),el('em',null,DESSINS[v]),el('small',null,NOMS[v]));e.setAttribute('aria-label',v+', '+NOMS[v])}
+ return e}
+async function appel(op,x){
+ let r,d;try{r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op,code:moi&&moi.code,jeton:moi&&moi.jeton,...x})});d=await r.json()}
+ catch(e){throw new Error('Connexion impossible. Le jeu fonctionne depuis '+PAGE)}
+ if(!r.ok){const x=new Error(d&&d.message||'Erreur du serveur.');x.statut=r.status;throw x}
+ if(d.jeton){moi={code:d.code,jeton:d.jeton};garder()}
+ return d}
+function montrer(id){for(const s of ['accueil','salon','table'])$(s).hidden=s!==id;$('quitter').hidden=id==='accueil'}
+function recevoir(d){if(!moi||d.code!==moi.code||(vu&&d.code===vu.code&&d.version<vu.version))return;vu=d;rendre()}
+async function action(op,x){if(occupe)return;occupe=true;erreur('');
+ try{const d=await appel(op,x);occupe=false;recevoir(d)}catch(e){occupe=false;erreur(e.message);signature='';if(vu)rendre()}}
+function quitterSalon(){moi=null;vu=null;signature='';sel=[];seq=-1;garder();montrer('accueil')}
+async function rafraichir(){if(!moi||occupe||enCours)return;enCours=true;
+ try{recevoir(await appel('etat'));if($('err').textContent.startsWith('Connexion'))erreur('')}
+ catch(e){if(e.statut===400){quitterSalon();erreur(e.message)}else erreur(e.message)}
+ enCours=false}
+$('creer').onclick=()=>{moi=null;vu=null;action('creer',{nom:$('nom').value})};
+$('rejoindre').onclick=()=>{moi={code:$('code').value.trim().toUpperCase()};vu=null;occupe=true;erreur('');
+ appel('rejoindre',{nom:$('nom').value}).then(d=>{occupe=false;recevoir(d)}).catch(e=>{occupe=false;moi=null;erreur(e.message)})};
+$('lancer').onclick=()=>action('demarrer',{niveau:+$('niveau').value});
+$('ordi').onclick=()=>action('ordi');
+$('quitter').onclick=()=>{const b=$('quitter');if(b.dataset.ok){delete b.dataset.ok;b.textContent='Quitter la partie';erreur('');quitterSalon()}else{b.dataset.ok=1;b.textContent='Confirmer : quitter ?';setTimeout(()=>{delete b.dataset.ok;b.textContent='Quitter la partie'},3000)}};
+const lien=()=>PAGE+'?salon='+moi.code;
+function dessinerQr(){if(qrDe===moi.code)return;qrDe=moi.code;const q=qrcode(0,'M');q.addData(lien());q.make();
+ const i=new Image();i.src=q.createDataURL(6,24);i.alt='QR code pour rejoindre la partie '+moi.code;i.style.cssText='width:min(220px,100%);border-radius:12px';$('qr').replaceChildren(i);$('copie').textContent=''}
+$('inviter').onclick=async()=>{const texte='Une partie de « Gare aux loups » ? Rejoins le salon '+moi.code+' : ';
+ try{if(navigator.share){await navigator.share({title:'Gare aux loups',text:texte,url:lien()});return}}catch(e){if(e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(texte+lien());$('copie').textContent='Invitation copiée : collez-la dans un message.'}catch(e){$('copie').textContent=lien()}};
+const jouer=x=>{sel=[];vuSecret=vu.partie.moi.secret?.n??vuSecret;action('jouer',{seq:vu.partie.seq,x})};
+const CIBLES={5:'Touchez une de vos cartes cachées à montrer.',6:'Touchez une carte cachée à retourner, chez n’importe qui.',7:'Touchez une ou deux de vos cartes à regarder.',8:'Touchez une carte d’un adversaire à regarder.',9:'Touchez une de vos cartes et/ou une carte d’un adversaire.',10:'Touchez une carte visible à recacher.',11:'Touchez la carte à remplacer par celle de la pioche.',12:'Touchez une de vos cartes et celle d’un adversaire.'};
+function rendre(){
+ const d=vu,e=d.partie,tard=d.attente>20000;
+ const sig=JSON.stringify([d.version,d.inscrits.length,tard,sel,vuSecret]);if(sig===signature)return;signature=sig;
+ if(!e){montrer('salon');$('lecode').textContent=d.code;dessinerQr();
+  $('presents').replaceChildren(...d.inscrits.map((j,i)=>el('li',null,j.nom+(i===d.moi?' (vous)':'')+(j.ia?' 🤖':''))));
+  $('hote').hidden=!d.hote;$('attente').hidden=d.hote;$('lancer').disabled=d.inscrits.length<2;$('ordi').disabled=d.inscrits.length>=4;return}
+ montrer('table');
+ if(e.seq!==seq){seq=e.seq;if(e.phase!=='regard')sel=[]}
+ const a=e.att,aMoi=!!a&&a.qui===d.moi,regard=e.phase==='regard'&&!e.prets[d.moi],moiJ=e.J[d.moi],s=e.moi.secret;
+ const fin=e.phase==='fin_manche'||e.phase==='fini';
+ $('infos').textContent='Code '+d.code+' · manche '+e.manche+' sur 4';
+ // la pioche, la carte en main, la défausse
+ const fig=(c,t)=>{const f=el('figure');f.append(c,el('figcaption',null,t));return f};
+ const centre=[fig(carte(e.dessus),'Pioche : '+e.pioche)];
+ if(a&&a.t==='carte'&&a.carte!==null)centre.push(fig(carte(a.carte),aMoi?'En main':'Prise par '+e.J[a.qui].nom));
+ if(a&&a.choix)a.choix.forEach(v=>centre.push(fig(carte(v),'Au choix')));
+ centre.push(fig(e.defausse===null?carte(null):carte(e.defausse),'Défausse'));
+ $('centre').replaceChildren(...centre);
+ // ce que je viens de regarder en secret
+ const montre=s&&s.n>vuSecret;$('secret').hidden=!montre;
+ if(montre){const z=el('div','cartes');
+  s.cartes.forEach(c=>z.append(fig(carte(c.v),(c.j===d.moi?'Votre carte ':e.J[c.j].nom+', carte ')+(c.k+1))));
+  const ok=el('button','',"J'ai retenu");ok.onclick=()=>{vuSecret=s.n;rendre()};
+  $('secret').replaceChildren(el('b',null,'Pour vos yeux seulement'),z,ok)}
+ // quelles cartes peut-on toucher ?
+ const t=aMoi&&a.t,v=a&&a.pouvoir;
+ const touchable=(i,k,c)=>{const mien=i===d.moi;
+  if(regard)return mien;
+  if(t==='carte')return mien&&!c.amu;
+  if(t==='tour')return mien&&((sel[0]==='confidente'&&!c.up&&!c.amu)||sel[0]==='amulette');
+  if(t!=='pouvoir'||(mien?c.amu:c.protege))return false;
+  return v===5?mien&&!c.up:v===6?!c.up:v===7?mien:v===8?!mien:v===10?c.up:true};
+ const choisir=(i,k)=>{
+  if(t==='tour'){const quoi=sel[0];return jouer({a:quoi,k})}
+  const cle=i+':'+k,p=sel.indexOf(cle);
+  if(p>=0)sel.splice(p,1);else{sel.push(cle);
+   const max=regard?2:t==='carte'?9:[7,9,12].includes(v)?2:1;
+   if([9,12].includes(v)&&t==='pouvoir')sel=sel.filter(x=>x===cle||(+x.split(':')[0]===d.moi)!==(i===d.moi));
+   while(sel.length>max)sel.shift()}
+  rendre()};
+ const ordre=e.J.map((p,i)=>(d.moi+i)%e.J.length);
+ $('rangs').replaceChildren(...ordre.map(i=>{const p=e.J[i],z=el('div','joueur'+(a&&a.qui===i?' tour':''));
+  const tete=el('div','tete');
+  tete.append(el('span',null,(p.ia?'🤖 ':'')+p.nom+(i===d.moi?' (vous)':'')+(e.appel===i?' 🗳':'')),el('span',null,(fin?'manche : '+p.manche+' · ':'')+'total : '+p.total));
+  const l=el('div','cartes');
+  p.v.forEach((c,k)=>{const ok=touchable(i,k,c),x=carte(c.v,ok?'button':'span');
+   if(ok){x.classList.add('visable');x.setAttribute('aria-label',p.nom+', carte '+(k+1)+', '+x.getAttribute('aria-label'));
+    const cle=i+':'+k;if(sel.includes(cle))x.classList.add('sel');x.onclick=()=>choisir(i,k)}
+   if(c.amu)x.append(el('span','badge','🧿'));else if(c.protege)x.append(el('span','badge','🛡️'));
+   l.append(x)});
+  z.append(tete,l);return z}));
+ const b=[],bouton=(texte,f,fort)=>{const x=el('button',fort?'fort':'',texte);x.onclick=f;b.push(x);return x};
+ const places=()=>sel.map(x=>x.split(':').map(Number));
+ let msg='',aide='';
+ if(e.phase==='fini'){msg='🏆 '+e.J[e.gagnant].nom+' gagne la partie !';if(d.hote)bouton('Nouvelle partie',()=>action('demarrer'),true)}
+ else if(e.phase==='fin_manche'){msg='Manche '+e.manche+' terminée.';bouton('Manche suivante',()=>action('suite',{manche:e.manche}),true)}
+ else if(e.phase==='regard'){
+  if(regard){msg='À vous : choisissez 2 de vos cartes à regarder.';bouton('👀 Regarder',()=>jouer({a:'regard',ks:places().map(p=>p[1])}),true).disabled=sel.length!==2}
+  else{msg='En attente des autres joueurs…';if(d.hote&&tard)bouton('Continuer sans attendre',()=>action('relais'))}}
+ else if(a&&!aMoi){msg='Au tour de '+e.J[a.qui].nom+'…';
+  if(d.hote&&tard&&!e.J[a.qui].ia)bouton('🤖 Faire jouer l’ordinateur à sa place',()=>action('relais'))}
+ else if(a){
+  if(a.t==='tour'){
+   if(sel[0]==='confidente'||sel[0]==='amulette'){msg=sel[0]==='amulette'?'Touchez la carte à protéger.':'Touchez la carte à regarder.';bouton('Annuler',()=>{sel=[];rendre()})}
+   else{msg='À vous !'+(e.appel!==null?' Dernier tour avant le vote.':'');
+    bouton('🂠 Piocher',()=>jouer({a:'pioche'}),true);
+    bouton('↩ Prendre la défausse',()=>jouer({a:'prendre'})).disabled=e.defausse===null;
+    if(e.moi.vote)bouton('🗳 Appeler au vote',()=>jouer({a:'vote'}));
+    if(e.moi.confidente&&!a.confidente)bouton('👂 Confidente',()=>{sel=['confidente'];rendre()});
+    if(e.moi.amulette)bouton('🧿 Poser l’amulette',()=>{sel=['amulette'];rendre()})}}
+  else if(a.t==='choix'){msg='Chapardeur : choisissez une carte à garder.';a.choix.forEach((c,n)=>bouton(c+' · '+NOMS[c],()=>jouer({a:'choisir',n}),true))}
+  else if(a.t==='carte'){msg='Vous avez un '+a.carte+' · '+NOMS[a.carte]+'.';
+   aide='Pour la garder, touchez la ou les cartes (même chiffre) qu’elle remplace.'+(a.de==='pioche'&&a.carte>=5&&a.carte<=12?' Pouvoir : '+POUVOIRS[a.carte].replace('Défaussé : ',''):'');
+   bouton(sel.length>1?'Échanger '+sel.length+' cartes':'Échanger',()=>jouer({a:'echanger',ks:places().map(p=>p[1])}),true).disabled=!sel.length;
+   if(a.de==='pioche'){const pouvoir=a.carte>=5&&a.carte<=12;
+    if(pouvoir)bouton('✨ Défausser et utiliser le pouvoir',()=>jouer({a:'jeter',pouvoir:true}));
+    bouton('Défausser',()=>jouer({a:'jeter'}))}}
+  else{msg=NOMS[v]+' : '+CIBLES[v];
+   bouton('Valider',()=>jouer({a:'cibles',c:places()}),true).disabled=!sel.length||(v===12&&sel.length!==2);
+   bouton('Ne rien faire',()=>jouer({a:'passer'}))}}
+ $('msg').textContent=msg;$('aide').textContent=aide;$('boutons').replaceChildren(...b);
+ $('journal').replaceChildren(...e.journal.slice(-6).reverse().map(x=>el('li',null,x)))}
+if(moi)rafraichir();else montrer('accueil');
+setInterval(rafraichir,window.DELAI??1500);
+</script>
+<script src="../son.js"></script>
+</body>
+</html>
